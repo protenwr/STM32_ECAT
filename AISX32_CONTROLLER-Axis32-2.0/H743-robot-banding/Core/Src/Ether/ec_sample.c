@@ -170,7 +170,8 @@ void smart_auto_pdo_config(uint16_t slave) {
     uint8_t op_mode = 8;
     sdo_write_log(slave, 0x6060, 0, 1, &op_mode);
 
-    printf("[PDO_CFG] Custom Zynq PDO Map 0x1601/0x1A01 Configured & Assigned
+    printf("[PDO_CFG] Custom Zynq PDO Map 0x1601/0x1A01 Configured & Assigned
+
 ");
     osal_usleep(50000);
 
@@ -376,6 +377,10 @@ void ec_sample_init(void) {
     printf("\r\nSTM32 EtherCAT Master - RAW MAC/DMA (Expert Mode)\r\n");
 
     if (!ecx_init(&ctx, "st_eth")) { printf("Init failed\n"); return; }
+
+    // [ZYNQ DC] 강제 상태 전환 방지 (수동 PDO 맵핑 및 DC 제어를 위한 필수 권한 획득)
+    ctx.manualstatechange = 1;
+
     if (ecx_config_init(&ctx) <= 0) { 
         printf("No slaves found.\r\n");
         return; 
@@ -475,13 +480,23 @@ void ec_sample_init(void) {
     // 3. DC Config
     ecx_configdc(&ctx); // Enable DC for CSP mode
 
-    printf("Requesting SAFE_OP...\r\n");
-    ec_slave[0].state = EC_STATE_SAFE_OP;
-    ecx_writestate(&ctx, 0);
-
+    // [ZYNQ DC] 모든 슬레이브의 DC Sync0 인터럽트 명시적 하드웨어 활성화 (1ms 주기)
     for (int i = 1; i <= ec_slavecount; i++) {
-        ecx_statecheck(&ctx, i, EC_STATE_SAFE_OP, 3000000);
+        ecx_dcsync0(&ctx, i, TRUE, cycletime, 0);
     }
+
+    printf("Requesting SAFE_OP...\r\n");
+    // [ZYNQ DC] 통신 권한을 PDI로 넘기고 하드웨어 레지스터(ALCTL) 직접 제어를 통한 SAFE-OP 진입
+    for (int i = 1; i <= ec_slavecount; i++) {
+        // EEPROM에서 PDI(Process Data Interface)로 제어 권한 전환 (DC 필수 조건)
+        ecx_eeprom2pdi(&ctx, i);
+
+        // 하드웨어 레지스터에 직접 SAFE-OP 상태 강제 기록
+        ecx_FPWRw(&ctx.port, ec_slave[i].configadr, ECT_REG_ALCTL, htoes(EC_STATE_SAFE_OP), EC_TIMEOUTRET3);
+    }
+    
+    // SAFE-OP 상태 도달 대기
+    ecx_statecheck(&ctx, 0, EC_STATE_SAFE_OP, EC_TIMEOUTSTATE);
     CacheInvalidate(&ctx, sizeof(ctx));
 
     for (int i = 1; i <= ec_slavecount; i++) {
