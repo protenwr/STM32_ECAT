@@ -1,0 +1,2 @@
+../Core/Src/adc.c:13:11:Get_IN_Temperture	1
+../Core/Src/adc.c:27:14:GetAdcValue	3

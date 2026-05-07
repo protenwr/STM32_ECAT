@@ -1,0 +1,12 @@
+../Core/Src/Wiznet/Ethernet/socket.c:305:8:connect	11
+../Core/Src/Wiznet/Ethernet/socket.c:538:9:sendto	20
+../Core/Src/Wiznet/Ethernet/socket.c:227:8:close	8
+../Core/Src/Wiznet/Ethernet/socket.c:105:8:socket	16
+../Core/Src/Wiznet/Ethernet/socket.c:289:8:listen	6
+../Core/Src/Wiznet/Ethernet/socket.c:345:8:disconnect	7
+../Core/Src/Wiznet/Ethernet/socket.c:365:9:send	15
+../Core/Src/Wiznet/Ethernet/socket.c:433:9:recv	24
+../Core/Src/Wiznet/Ethernet/socket.c:642:9:recvfrom	28
+../Core/Src/Wiznet/Ethernet/socket.c:824:9:ctlsocket	14
+../Core/Src/Wiznet/Ethernet/socket.c:870:9:setsockopt	14
+../Core/Src/Wiznet/Ethernet/socket.c:923:9:getsockopt	16

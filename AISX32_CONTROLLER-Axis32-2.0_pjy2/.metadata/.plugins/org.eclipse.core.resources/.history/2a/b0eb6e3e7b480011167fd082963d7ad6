@@ -1,0 +1,6 @@
+../Core/Src/Ether/soem_core_lib/src/ec_eoe.c:53:5:ecx_EOEdefinehook	1
+../Core/Src/Ether/soem_core_lib/src/ec_eoe.c:68:5:ecx_EOEsetIp	14
+../Core/Src/Ether/soem_core_lib/src/ec_eoe.c:187:5:ecx_EOEgetIp	14
+../Core/Src/Ether/soem_core_lib/src/ec_eoe.c:332:5:ecx_EOEsend	7
+../Core/Src/Ether/soem_core_lib/src/ec_eoe.c:437:5:ecx_EOErecv	15
+../Core/Src/Ether/soem_core_lib/src/ec_eoe.c:559:5:ecx_EOEreadfragment	13

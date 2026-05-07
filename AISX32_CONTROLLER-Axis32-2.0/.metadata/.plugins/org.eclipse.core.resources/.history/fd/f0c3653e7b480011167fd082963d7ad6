@@ -1,0 +1,13 @@
+../Core/Src/Ether/port_stm32/nicdrv.c:224:5:ecx_outframe.part.0	24	static,ignoring_inline_asm
+../Core/Src/Ether/port_stm32/nicdrv.c:92:6:HAL_ETH_RxAllocateCallback	0	static
+../Core/Src/Ether/port_stm32/nicdrv.c:98:6:HAL_ETH_RxLinkCallback	0	static
+../Core/Src/Ether/port_stm32/nicdrv.c:116:6:ec_setupheader	8	static
+../Core/Src/Ether/port_stm32/nicdrv.c:128:5:ecx_setupnic	32	static
+../Core/Src/Ether/port_stm32/nicdrv.c:183:5:ecx_closenic	0	static
+../Core/Src/Ether/port_stm32/nicdrv.c:189:7:ecx_getindex	16	static,ignoring_inline_asm
+../Core/Src/Ether/port_stm32/nicdrv.c:219:6:ecx_setbufstat	0	static
+../Core/Src/Ether/port_stm32/nicdrv.c:224:5:ecx_outframe	4	static
+../Core/Src/Ether/port_stm32/nicdrv.c:297:5:ecx_outframe_red	24	static,ignoring_inline_asm
+../Core/Src/Ether/port_stm32/nicdrv.c:324:5:ecx_inframe	40	static,ignoring_inline_asm
+../Core/Src/Ether/port_stm32/nicdrv.c:399:5:ecx_waitinframe	72	static,ignoring_inline_asm
+../Core/Src/Ether/port_stm32/nicdrv.c:406:5:ecx_srconfirm	104	static,ignoring_inline_asm

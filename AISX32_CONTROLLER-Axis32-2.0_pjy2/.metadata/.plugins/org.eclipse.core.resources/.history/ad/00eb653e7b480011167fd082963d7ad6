@@ -1,0 +1,16 @@
+../Core/Src/Ether/port_stm32/osal.c:10:6:osal_dwt_init	2
+../Core/Src/Ether/port_stm32/osal.c:43:6:osal_get_monotonic_time	2
+../Core/Src/Ether/port_stm32/osal.c:48:10:osal_current_time	1
+../Core/Src/Ether/port_stm32/osal.c:55:6:osal_time_diff	4
+../Core/Src/Ether/port_stm32/osal.c:70:6:osal_timer_start	2
+../Core/Src/Ether/port_stm32/osal.c:84:9:osal_timer_is_expired	3
+../Core/Src/Ether/port_stm32/osal.c:98:5:osal_usleep	4
+../Core/Src/Ether/port_stm32/osal.c:119:5:osal_monotonic_sleep	7
+../Core/Src/Ether/port_stm32/osal.c:132:7:osal_malloc	1
+../Core/Src/Ether/port_stm32/osal.c:137:6:osal_free	1
+../Core/Src/Ether/port_stm32/osal.c:142:5:osal_thread_create	1
+../Core/Src/Ether/port_stm32/osal.c:151:5:osal_thread_create_rt	1
+../Core/Src/Ether/port_stm32/osal.c:156:7:osal_mutex_create	2
+../Core/Src/Ether/port_stm32/osal.c:166:6:osal_mutex_destroy	2
+../Core/Src/Ether/port_stm32/osal.c:174:6:osal_mutex_lock	4
+../Core/Src/Ether/port_stm32/osal.c:195:6:osal_mutex_unlock	2

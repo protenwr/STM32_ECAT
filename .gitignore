@@ -1,0 +1,14 @@
+*.o
+*.elf
+*.bin
+*.hex
+*.map
+*.list
+*.su
+*.cyclo
+*.d
+.DS_Store
+Debug/
+Release/
+.vscode/
+.vs/

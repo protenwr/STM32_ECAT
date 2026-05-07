@@ -1,0 +1,11 @@
+../Core/Src/Ether/soem_core_lib/src/ec_config.c:892:13:ecx_config_create_output_mappings	96	static
+../Core/Src/Ether/soem_core_lib/src/ec_config.c:756:13:ecx_config_create_input_mappings	96	static
+../Core/Src/Ether/soem_core_lib/src/ec_config.c:1023:13:ecx_config_create_mbxstatus_mappings	72	static
+../Core/Src/Ether/soem_core_lib/src/ec_config.c:555:12:ecx_map_sii.isra	3128	static
+../Core/Src/Ether/soem_core_lib/src/ec_config.c:704:13:ecx_config_find_mappings	72	static
+../Core/Src/Ether/soem_core_lib/src/ec_config.c:41:6:ecx_init_context	16	static
+../Core/Src/Ether/soem_core_lib/src/ec_config.c:58:5:ecx_detect_slaves	40	static
+../Core/Src/Ether/soem_core_lib/src/ec_config.c:172:5:ecx_config_init	144	static
+../Core/Src/Ether/soem_core_lib/src/ec_config.c:1522:5:ecx_config_map_group	104	static
+../Core/Src/Ether/soem_core_lib/src/ec_config.c:1538:5:ecx_recover_slave	56	static
+../Core/Src/Ether/soem_core_lib/src/ec_config.c:1601:5:ecx_reconfig_slave	40	static

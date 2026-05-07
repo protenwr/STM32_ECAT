@@ -1,0 +1,137 @@
+14:13:34 **** Incremental Build of configuration Release for project H743-robot-banding ****
+make -j12 all 
+arm-none-eabi-size  H743-robot-banding.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 200408	      8	 369920	 570336	  8b3e0	H743-robot-banding.elf
+Finished building: default.size.stdout
+ 
+14:30:16 **** Incremental Build of configuration Release for project H743-robot-banding ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/Ether/ServoOn.c" -mcpu=cortex-m7 -std=gnu11 -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/BSP/Components/lan8742 -I../FATFS/Target -I../FATFS/App -I../USB_HOST/App -I../USB_HOST/Target -I../Middlewares/Third_Party/FatFs/src -I../Middlewares/ST/STM32_USB_Host_Library/Core/Inc -I../Middlewares/ST/STM32_USB_Host_Library/Class/MSC/Inc -I../Core/Src/Ether/soem_core_lib/include -I../Core/Src/Ether/port_stm32 -I../Core/src/wiznet/ethernet/ -I"Q:/Antigravity_projects/KIM_ECAT/AISX32_CONTROLLER-Axis32-2.0/H743-robot-banding/Core/Src/Ether" -I"Q:/Antigravity_projects/KIM_ECAT/AISX32_CONTROLLER-Axis32-2.0/H743-robot-banding/Drivers/STM32H7xx_HAL_Driver/Inc/Legacy" -I"Q:/Antigravity_projects/KIM_ECAT/AISX32_CONTROLLER-Axis32-2.0/H743-robot-banding/Core/Src" -O3 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/Ether/ServoOn.d" -MT"Core/Src/Ether/ServoOn.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/Ether/ServoOn.o"
+arm-none-eabi-gcc "../Core/Src/Ether/ec_sample.c" -mcpu=cortex-m7 -std=gnu11 -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/BSP/Components/lan8742 -I../FATFS/Target -I../FATFS/App -I../USB_HOST/App -I../USB_HOST/Target -I../Middlewares/Third_Party/FatFs/src -I../Middlewares/ST/STM32_USB_Host_Library/Core/Inc -I../Middlewares/ST/STM32_USB_Host_Library/Class/MSC/Inc -I../Core/Src/Ether/soem_core_lib/include -I../Core/Src/Ether/port_stm32 -I../Core/src/wiznet/ethernet/ -I"Q:/Antigravity_projects/KIM_ECAT/AISX32_CONTROLLER-Axis32-2.0/H743-robot-banding/Core/Src/Ether" -I"Q:/Antigravity_projects/KIM_ECAT/AISX32_CONTROLLER-Axis32-2.0/H743-robot-banding/Drivers/STM32H7xx_HAL_Driver/Inc/Legacy" -I"Q:/Antigravity_projects/KIM_ECAT/AISX32_CONTROLLER-Axis32-2.0/H743-robot-banding/Core/Src" -O3 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/Ether/ec_sample.d" -MT"Core/Src/Ether/ec_sample.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/Ether/ec_sample.o"
+../Core/Src/Ether/ec_sample.c:79:12: warning: 'sdo_write_log' defined but not used [-Wunused-function]
+   79 | static int sdo_write_log(uint16_t slave, uint16_t idx, uint8_t sub, int psize, void *p) {
+      |            ^~~~~~~~~~~~~
+arm-none-eabi-gcc -o "H743-robot-banding.elf" @"objects.list"   -mcpu=cortex-m7 -T"Q:\Antigravity_projects\KIM_ECAT\AISX32_CONTROLLER-Axis32-2.0\H743-robot-banding\STM32H743IITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="H743-robot-banding.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: H743-robot-banding.elf
+ 
+arm-none-eabi-size  H743-robot-banding.elf 
+arm-none-eabi-objdump -h -S H743-robot-banding.elf  > "H743-robot-banding.list"
+   text	   data	    bss	    dec	    hex	filename
+ 200488	      8	 369920	 570416	  8b430	H743-robot-banding.elf
+Finished building: default.size.stdout
+ 
+Finished building: H743-robot-banding.list
+ 
+14:31:54 **** Incremental Build of configuration Release for project H743-robot-banding ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/Ether/ServoOn.c" -mcpu=cortex-m7 -std=gnu11 -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/BSP/Components/lan8742 -I../FATFS/Target -I../FATFS/App -I../USB_HOST/App -I../USB_HOST/Target -I../Middlewares/Third_Party/FatFs/src -I../Middlewares/ST/STM32_USB_Host_Library/Core/Inc -I../Middlewares/ST/STM32_USB_Host_Library/Class/MSC/Inc -I../Core/Src/Ether/soem_core_lib/include -I../Core/Src/Ether/port_stm32 -I../Core/src/wiznet/ethernet/ -I"Q:/Antigravity_projects/KIM_ECAT/AISX32_CONTROLLER-Axis32-2.0/H743-robot-banding/Core/Src/Ether" -I"Q:/Antigravity_projects/KIM_ECAT/AISX32_CONTROLLER-Axis32-2.0/H743-robot-banding/Drivers/STM32H7xx_HAL_Driver/Inc/Legacy" -I"Q:/Antigravity_projects/KIM_ECAT/AISX32_CONTROLLER-Axis32-2.0/H743-robot-banding/Core/Src" -O3 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/Ether/ServoOn.d" -MT"Core/Src/Ether/ServoOn.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/Ether/ServoOn.o"
+arm-none-eabi-gcc -o "H743-robot-banding.elf" @"objects.list"   -mcpu=cortex-m7 -T"Q:\Antigravity_projects\KIM_ECAT\AISX32_CONTROLLER-Axis32-2.0\H743-robot-banding\STM32H743IITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="H743-robot-banding.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: H743-robot-banding.elf
+ 
+arm-none-eabi-size  H743-robot-banding.elf 
+arm-none-eabi-objdump -h -S H743-robot-banding.elf  > "H743-robot-banding.list"
+   text	   data	    bss	    dec	    hex	filename
+ 200488	      8	 369920	 570416	  8b430	H743-robot-banding.elf
+Finished building: default.size.stdout
+ 
+Finished building: H743-robot-banding.list
+ 
+14:33:55 **** Incremental Build of configuration Release for project H743-robot-banding ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/Ether/ServoOn.c" -mcpu=cortex-m7 -std=gnu11 -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/BSP/Components/lan8742 -I../FATFS/Target -I../FATFS/App -I../USB_HOST/App -I../USB_HOST/Target -I../Middlewares/Third_Party/FatFs/src -I../Middlewares/ST/STM32_USB_Host_Library/Core/Inc -I../Middlewares/ST/STM32_USB_Host_Library/Class/MSC/Inc -I../Core/Src/Ether/soem_core_lib/include -I../Core/Src/Ether/port_stm32 -I../Core/src/wiznet/ethernet/ -I"Q:/Antigravity_projects/KIM_ECAT/AISX32_CONTROLLER-Axis32-2.0/H743-robot-banding/Core/Src/Ether" -I"Q:/Antigravity_projects/KIM_ECAT/AISX32_CONTROLLER-Axis32-2.0/H743-robot-banding/Drivers/STM32H7xx_HAL_Driver/Inc/Legacy" -I"Q:/Antigravity_projects/KIM_ECAT/AISX32_CONTROLLER-Axis32-2.0/H743-robot-banding/Core/Src" -O3 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/Ether/ServoOn.d" -MT"Core/Src/Ether/ServoOn.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/Ether/ServoOn.o"
+arm-none-eabi-gcc -o "H743-robot-banding.elf" @"objects.list"   -mcpu=cortex-m7 -T"Q:\Antigravity_projects\KIM_ECAT\AISX32_CONTROLLER-Axis32-2.0\H743-robot-banding\STM32H743IITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="H743-robot-banding.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: H743-robot-banding.elf
+ 
+arm-none-eabi-size  H743-robot-banding.elf 
+arm-none-eabi-objdump -h -S H743-robot-banding.elf  > "H743-robot-banding.list"
+   text	   data	    bss	    dec	    hex	filename
+ 200488	      8	 369920	 570416	  8b430	H743-robot-banding.elf
+Finished building: default.size.stdout
+ 
+Finished building: H743-robot-banding.list
+ 
+14:59:37 **** Incremental Build of configuration Release for project H743-robot-banding ****
+make -j12 all 
+arm-none-eabi-size  H743-robot-banding.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 200488	      8	 369920	 570416	  8b430	H743-robot-banding.elf
+Finished building: default.size.stdout
+ 
+15:04:55 **** Incremental Build of configuration Release for project H743-robot-banding ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/Ether/ec_sample.c" -mcpu=cortex-m7 -std=gnu11 -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/BSP/Components/lan8742 -I../FATFS/Target -I../FATFS/App -I../USB_HOST/App -I../USB_HOST/Target -I../Middlewares/Third_Party/FatFs/src -I../Middlewares/ST/STM32_USB_Host_Library/Core/Inc -I../Middlewares/ST/STM32_USB_Host_Library/Class/MSC/Inc -I../Core/Src/Ether/soem_core_lib/include -I../Core/Src/Ether/port_stm32 -I../Core/src/wiznet/ethernet/ -I"Q:/Antigravity_projects/KIM_ECAT/AISX32_CONTROLLER-Axis32-2.0/H743-robot-banding/Core/Src/Ether" -I"Q:/Antigravity_projects/KIM_ECAT/AISX32_CONTROLLER-Axis32-2.0/H743-robot-banding/Drivers/STM32H7xx_HAL_Driver/Inc/Legacy" -I"Q:/Antigravity_projects/KIM_ECAT/AISX32_CONTROLLER-Axis32-2.0/H743-robot-banding/Core/Src" -O3 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/Ether/ec_sample.d" -MT"Core/Src/Ether/ec_sample.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/Ether/ec_sample.o"
+../Core/Src/Ether/ec_sample.c:79:12: warning: 'sdo_write_log' defined but not used [-Wunused-function]
+   79 | static int sdo_write_log(uint16_t slave, uint16_t idx, uint8_t sub, int psize, void *p) {
+      |            ^~~~~~~~~~~~~
+arm-none-eabi-gcc -o "H743-robot-banding.elf" @"objects.list"   -mcpu=cortex-m7 -T"Q:\Antigravity_projects\KIM_ECAT\AISX32_CONTROLLER-Axis32-2.0\H743-robot-banding\STM32H743IITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="H743-robot-banding.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: H743-robot-banding.elf
+ 
+arm-none-eabi-size  H743-robot-banding.elf 
+arm-none-eabi-objdump -h -S H743-robot-banding.elf  > "H743-robot-banding.list"
+   text	   data	    bss	    dec	    hex	filename
+ 200488	      8	 369920	 570416	  8b430	H743-robot-banding.elf
+Finished building: default.size.stdout
+ 
+Finished building: H743-robot-banding.list
+ 
+15:05:39 **** Incremental Build of configuration Release for project H743-robot-banding ****
+make -j12 all 
+arm-none-eabi-size  H743-robot-banding.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 200488	      8	 369920	 570416	  8b430	H743-robot-banding.elf
+Finished building: default.size.stdout
+ 
+15:06:27 **** Incremental Build of configuration Release for project H743-robot-banding ****
+make -j12 all 
+arm-none-eabi-size  H743-robot-banding.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 200488	      8	 369920	 570416	  8b430	H743-robot-banding.elf
+Finished building: default.size.stdout
+ 
+15:12:46 **** Incremental Build of configuration Release for project H743-robot-banding ****
+make -j12 all 
+arm-none-eabi-size  H743-robot-banding.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 200336	      8	 369920	 570264	  8b398	H743-robot-banding.elf
+Finished building: default.size.stdout
+ 
+15:13:05 **** Incremental Build of configuration Release for project H743-robot-banding ****
+make -j12 all 
+arm-none-eabi-size  H743-robot-banding.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 200336	      8	 369920	 570264	  8b398	H743-robot-banding.elf
+Finished building: default.size.stdout
+ 
+15:23:24 **** Incremental Build of configuration Release for project H743-robot-banding ****
+make -j12 all 
+arm-none-eabi-size  H743-robot-banding.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 200336	      8	 369920	 570264	  8b398	H743-robot-banding.elf
+Finished building: default.size.stdout
+ 
+15:23:46 **** Incremental Build of configuration Release for project H743-robot-banding ****
+make -j12 all 
+arm-none-eabi-size  H743-robot-banding.elf 
+   text	   data	    bss	    dec	    hex	filename
+ 200336	      8	 369920	 570264	  8b398	H743-robot-banding.elf
+Finished building: default.size.stdout
+ 
+15:36:01 **** Incremental Build of configuration Release for project H743-robot-banding ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/Ether/ServoOn.c" -mcpu=cortex-m7 -std=gnu11 -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/BSP/Components/lan8742 -I../FATFS/Target -I../FATFS/App -I../USB_HOST/App -I../USB_HOST/Target -I../Middlewares/Third_Party/FatFs/src -I../Middlewares/ST/STM32_USB_Host_Library/Core/Inc -I../Middlewares/ST/STM32_USB_Host_Library/Class/MSC/Inc -I../Core/Src/Ether/soem_core_lib/include -I../Core/Src/Ether/port_stm32 -I../Core/src/wiznet/ethernet/ -I"Q:/Antigravity_projects/KIM_ECAT/AISX32_CONTROLLER-Axis32-2.0/H743-robot-banding/Core/Src/Ether" -I"Q:/Antigravity_projects/KIM_ECAT/AISX32_CONTROLLER-Axis32-2.0/H743-robot-banding/Drivers/STM32H7xx_HAL_Driver/Inc/Legacy" -I"Q:/Antigravity_projects/KIM_ECAT/AISX32_CONTROLLER-Axis32-2.0/H743-robot-banding/Core/Src" -O3 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/Ether/ServoOn.d" -MT"Core/Src/Ether/ServoOn.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/Ether/ServoOn.o"
+arm-none-eabi-gcc "../Core/Src/Ether/ec_sample.c" -mcpu=cortex-m7 -std=gnu11 -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../Drivers/BSP/Components/lan8742 -I../FATFS/Target -I../FATFS/App -I../USB_HOST/App -I../USB_HOST/Target -I../Middlewares/Third_Party/FatFs/src -I../Middlewares/ST/STM32_USB_Host_Library/Core/Inc -I../Middlewares/ST/STM32_USB_Host_Library/Class/MSC/Inc -I../Core/Src/Ether/soem_core_lib/include -I../Core/Src/Ether/port_stm32 -I../Core/src/wiznet/ethernet/ -I"Q:/Antigravity_projects/KIM_ECAT/AISX32_CONTROLLER-Axis32-2.0/H743-robot-banding/Core/Src/Ether" -I"Q:/Antigravity_projects/KIM_ECAT/AISX32_CONTROLLER-Axis32-2.0/H743-robot-banding/Drivers/STM32H7xx_HAL_Driver/Inc/Legacy" -I"Q:/Antigravity_projects/KIM_ECAT/AISX32_CONTROLLER-Axis32-2.0/H743-robot-banding/Core/Src" -O3 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/Ether/ec_sample.d" -MT"Core/Src/Ether/ec_sample.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/Ether/ec_sample.o"
+../Core/Src/Ether/ec_sample.c:79:12: warning: 'sdo_write_log' defined but not used [-Wunused-function]
+   79 | static int sdo_write_log(uint16_t slave, uint16_t idx, uint8_t sub, int psize, void *p) {
+      |            ^~~~~~~~~~~~~
+arm-none-eabi-gcc -o "H743-robot-banding.elf" @"objects.list"   -mcpu=cortex-m7 -T"Q:\Antigravity_projects\KIM_ECAT\AISX32_CONTROLLER-Axis32-2.0\H743-robot-banding\STM32H743IITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="H743-robot-banding.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: H743-robot-banding.elf
+ 
+arm-none-eabi-size  H743-robot-banding.elf 
+arm-none-eabi-objdump -h -S H743-robot-banding.elf  > "H743-robot-banding.list"
+   text	   data	    bss	    dec	    hex	filename
+ 200336	      8	 369920	 570264	  8b398	H743-robot-banding.elf
+Finished building: default.size.stdout
+ 
+Finished building: H743-robot-banding.list
+ 

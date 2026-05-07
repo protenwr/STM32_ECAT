@@ -1,0 +1,17 @@
+../LWIP/Target/ethernetif.c:631:9:ETH_PHY_IO_DeInit	0	static
+../LWIP/Target/ethernetif.c:304:7:low_level_output	56	static
+../LWIP/Target/ethernetif.c:643:9:ETH_PHY_IO_ReadReg	8	static
+../LWIP/Target/ethernetif.c:660:9:ETH_PHY_IO_WriteReg	8	static
+../LWIP/Target/ethernetif.c:476:6:pbuf_free_custom	8	static
+../LWIP/Target/ethernetif.c:674:9:ETH_PHY_IO_GetTick	0	static
+../LWIP/Target/ethernetif.c:614:9:ETH_PHY_IO_Init	8	static
+../LWIP/Target/ethernetif.c:352:16:low_level_input	16	static
+../LWIP/Target/ethernetif.c:375:6:ethernetif_input	32	static
+../LWIP/Target/ethernetif.c:425:7:ethernetif_init	136	static
+../LWIP/Target/ethernetif.c:498:7:sys_now	0	static
+../LWIP/Target/ethernetif.c:511:6:HAL_ETH_MspInit	72	static
+../LWIP/Target/ethernetif.c:568:6:HAL_ETH_MspDeInit	8	static
+../LWIP/Target/ethernetif.c:683:6:ethernet_link_check_state	120	static
+../LWIP/Target/ethernetif.c:758:13:HAL_ETH_RxAllocateCallback	24	static
+../LWIP/Target/ethernetif.c:780:13:HAL_ETH_RxLinkCallback	8	static,ignoring_inline_asm
+../LWIP/Target/ethernetif.c:820:6:HAL_ETH_TxFreeCallback	0	static

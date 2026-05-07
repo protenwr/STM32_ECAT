@@ -1,0 +1,13 @@
+../Core/Src/Ether/soem_core_lib/src/ec_coe.c:63:6:ecx_SDOerror	1
+../Core/Src/Ether/soem_core_lib/src/ec_coe.c:117:5:ecx_SDOread	26
+../Core/Src/Ether/soem_core_lib/src/ec_coe.c:343:5:ecx_SDOwrite	36
+../Core/Src/Ether/soem_core_lib/src/ec_coe.c:583:5:ecx_RxPDO	3
+../Core/Src/Ether/soem_core_lib/src/ec_coe.c:632:5:ecx_TxPDO	11
+../Core/Src/Ether/soem_core_lib/src/ec_coe.c:713:8:ecx_readPDOassign	8
+../Core/Src/Ether/soem_core_lib/src/ec_coe.c:784:8:ecx_readPDOassignCA	7
+../Core/Src/Ether/soem_core_lib/src/ec_coe.c:856:5:ecx_readPDOmap	19
+../Core/Src/Ether/soem_core_lib/src/ec_coe.c:958:5:ecx_readPDOmapCA	14
+../Core/Src/Ether/soem_core_lib/src/ec_coe.c:1046:5:ecx_readODlist	23
+../Core/Src/Ether/soem_core_lib/src/ec_coe.c:1172:5:ecx_readODdescription	10
+../Core/Src/Ether/soem_core_lib/src/ec_coe.c:1265:5:ecx_readOEsingle	10
+../Core/Src/Ether/soem_core_lib/src/ec_coe.c:1363:5:ecx_readOE	11

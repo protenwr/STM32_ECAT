@@ -1,0 +1,35 @@
+
+STM32 EtherCAT Master - RAW MAC/DMA (Expert Mode)
+1 slaves found.
+Requesting PRE_OP for all slaves...
+SUCCESS: PRE_OP reached for Slave 1. Starting SDO config...
+[PDO_CFG] Configuring slave 1 [ ]...
+[SM_FIX] SM2=0x1800/11 SM3=0x1C00/27 written to HW
+[PDO_CFG] Assigned 0x1601 to 0x1C12 and 0x1A00 to 0x1C13
+[PDO_CFG] Forced 0x1C32:01 and 0x1C33:01 to DC Sync0 (2)
+[INIT] Slave 1 forced to CSP Mode (8) via SDO.
+[INIT] Slave 1 Interpolation Time Period set to 1ms.
+
+[DIAG] Slave 1 RxPDO (0x1601) has 4 entries:
+  -> Entry 1: 0x60400010 (Index: 0x6040, Sub: 0x00, Bits: 16)
+  -> Entry 2: 0x607A0020 (Index: 0x607A, Sub: 0x00, Bits: 32)
+  -> Entry 3: 0x60600008 (Index: 0x6060, Sub: 0x00, Bits: 8)
+  -> Entry 4: 0x60FE0120 (Index: 0x60FE, Sub: 0x01, Bits: 32)
+[DIAG] Slave 1 TxPDO (0x1A00) has 10 entries:
+  -> Entry 1: 0x60410010 (Index: 0x6041, Sub: 0x00, Bits: 16)
+  -> Entry 2: 0x60770010 (Index: 0x6077, Sub: 0x00, Bits: 16)
+  -> Entry 3: 0x60640020 (Index: 0x6064, Sub: 0x00, Bits: 32)
+  -> Entry 4: 0x60F40020 (Index: 0x60F4, Sub: 0x00, Bits: 32)
+  -> Entry 5: 0x60FD0020 (Index: 0x60FD, Sub: 0x00, Bits: 32)
+  -> Entry 6: 0x60610008 (Index: 0x6061, Sub: 0x00, Bits: 8)
+  -> Entry 7: 0x26010010 (Index: 0x2601, Sub: 0x00, Bits: 16)
+  -> Entry 8: 0x26000010 (Index: 0x2600, Sub: 0x00, Bits: 16)
+  -> Entry 9: 0x60B90010 (Index: 0x60B9, Sub: 0x00, Bits: 16)
+  -> Entry 10: 0x60BA0020 (Index: 0x60BA, Sub: 0x00, Bits: 32)
+
+Slave 1 Auto-Mapped: Obytes=11, Ibytes=27
+Requesting SAFE_OP...
+Requesting OP...
+Waiting for OP (ISR is pumping)...
+OPERATIONAL state reached!
+[JITTER CHECK] Cur:    0 us | Max:    1 us || WKC:3 | TPos:87366680 APos:87365740 SW:0x1237 Mode:8 OUT:[0F 00 18 1C 35 05 08 00 00 00 00]

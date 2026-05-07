@@ -1,0 +1,38 @@
+Core/Src/Ether/soem_core_lib/src/ec_config.o: \
+ ../Core/Src/Ether/soem_core_lib/src/ec_config.c \
+ ../Core/Src/Ether/soem_core_lib/include/soem/soem.h \
+ ../Core/Src/Ether/soem_core_lib/include/soem/ec_options.h \
+ ../Core/Src/Ether/soem_core_lib/include/soem/ec_type.h \
+ ../Core/Src/Ether/port_stm32/osal.h \
+ ../Core/Src/Ether/port_stm32/osal_defs.h \
+ ../Core/Src/Ether/port_stm32/nicdrv.h \
+ ../Core/Src/Ether/port_stm32/osal.h \
+ ../Core/Src/Ether/soem_core_lib/include/soem/ec_base.h \
+ ../Core/Src/Ether/soem_core_lib/include/soem/ec_main.h \
+ ../Core/Src/Ether/soem_core_lib/include/soem/ec_dc.h \
+ ../Core/Src/Ether/soem_core_lib/include/soem/ec_coe.h \
+ ../Core/Src/Ether/soem_core_lib/include/soem/ec_foe.h \
+ ../Core/Src/Ether/soem_core_lib/include/soem/ec_soe.h \
+ ../Core/Src/Ether/soem_core_lib/include/soem/ec_eoe.h \
+ ../Core/Src/Ether/soem_core_lib/include/soem/ec_config.h \
+ ../Core/Src/Ether/soem_core_lib/include/soem/ec_print.h \
+ ../Core/Src/Ether/port_stm32/oshw.h \
+ ../Core/Src/Ether/port_stm32/nicdrv.h
+../Core/Src/Ether/soem_core_lib/include/soem/soem.h:
+../Core/Src/Ether/soem_core_lib/include/soem/ec_options.h:
+../Core/Src/Ether/soem_core_lib/include/soem/ec_type.h:
+../Core/Src/Ether/port_stm32/osal.h:
+../Core/Src/Ether/port_stm32/osal_defs.h:
+../Core/Src/Ether/port_stm32/nicdrv.h:
+../Core/Src/Ether/port_stm32/osal.h:
+../Core/Src/Ether/soem_core_lib/include/soem/ec_base.h:
+../Core/Src/Ether/soem_core_lib/include/soem/ec_main.h:
+../Core/Src/Ether/soem_core_lib/include/soem/ec_dc.h:
+../Core/Src/Ether/soem_core_lib/include/soem/ec_coe.h:
+../Core/Src/Ether/soem_core_lib/include/soem/ec_foe.h:
+../Core/Src/Ether/soem_core_lib/include/soem/ec_soe.h:
+../Core/Src/Ether/soem_core_lib/include/soem/ec_eoe.h:
+../Core/Src/Ether/soem_core_lib/include/soem/ec_config.h:
+../Core/Src/Ether/soem_core_lib/include/soem/ec_print.h:
+../Core/Src/Ether/port_stm32/oshw.h:
+../Core/Src/Ether/port_stm32/nicdrv.h:

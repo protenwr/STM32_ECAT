@@ -1,0 +1,9 @@
+../Core/Src/ar1020.c:53:6:AR1020_Write.constprop	1
+../Core/Src/ar1020.c:42:6:Delay_us	5
+../Core/Src/ar1020.c:53:6:AR1020_Write	6
+../Core/Src/ar1020.c:80:6:AR1020_Read	6
+../Core/Src/ar1020.c:99:13:EnableTouch	5
+../Core/Src/ar1020.c:112:13:DisableTouch	5
+../Core/Src/ar1020.c:126:13:GetVersion	5
+../Core/Src/ar1020.c:161:14:GetTouchPoint	5
+../Core/Src/ar1020.c:216:6:TouchClear	1

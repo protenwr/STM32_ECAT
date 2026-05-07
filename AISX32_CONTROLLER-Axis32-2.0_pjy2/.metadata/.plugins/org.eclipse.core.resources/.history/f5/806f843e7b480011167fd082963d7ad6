@@ -1,0 +1,3 @@
+../Core/Src/drv_backup_ram.c:3:6:bkSRAM_Init	16	static
+../Core/Src/drv_backup_ram.c:47:6:bkSRAM_WriteVariable	8	static,ignoring_inline_asm
+../Core/Src/drv_backup_ram.c:61:6:bkSRAM_ReadVariable	0	static

@@ -1,0 +1,6 @@
+../Core/Src/drv_w5300.c:107:6:W5300_write	0	static
+../Core/Src/drv_w5300.c:112:10:W5300_read	0	static
+../Core/Src/drv_w5300.c:7:6:InitFMC_W5300	40	static
+../Core/Src/drv_w5300.c:99:6:Reset_W5300	8	static
+../Core/Src/drv_w5300.c:119:6:print_network_information	24	static
+../Core/Src/drv_w5300.c:133:6:_InitW5300	8	static

@@ -1,0 +1,12 @@
+Core/Src/Wiznet/Ethernet/loopback.o: \
+ ../Core/Src/Wiznet/Ethernet/loopback.c \
+ ../Core/Src/Wiznet/Ethernet/loopback.h \
+ ../Core/Src/Wiznet/Ethernet/socket.h \
+ ../Core/Src/Wiznet/Ethernet/wizchip_conf.h \
+ ../Core/Src/Wiznet/Ethernet/W5300/w5300.h \
+ ../Core/Src/Wiznet/Ethernet/W5300/../wizchip_conf.h
+../Core/Src/Wiznet/Ethernet/loopback.h:
+../Core/Src/Wiznet/Ethernet/socket.h:
+../Core/Src/Wiznet/Ethernet/wizchip_conf.h:
+../Core/Src/Wiznet/Ethernet/W5300/w5300.h:
+../Core/Src/Wiznet/Ethernet/W5300/../wizchip_conf.h:

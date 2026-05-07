@@ -1,0 +1,8 @@
+../Core/Src/drv_sdram.c:62:6:BSP_SDRAM_Initialization_sequence	1
+../Core/Src/drv_sdram.c:12:6:BSP_SDRAM_Init	1
+../Core/Src/drv_sdram.c:124:6:BSP_SDRAM_ReadData	1
+../Core/Src/drv_sdram.c:136:6:BSP_SDRAM_ReadData_DMA	1
+../Core/Src/drv_sdram.c:148:6:BSP_SDRAM_WriteData	1
+../Core/Src/drv_sdram.c:164:6:BSP_SDRAM_WriteData_DMA	1
+../Core/Src/drv_sdram.c:174:19:BSP_SDRAM_Sendcmd	1
+../Core/Src/drv_sdram.c:184:6:BSP_SDRAM_DMA_IRQHandler	1

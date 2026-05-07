@@ -1,0 +1,20 @@
+!SESSION 2026-05-06 20:23:19.204 -----------------------------------------------
+eclipse.buildId=unknown
+java.version=17.0.8.1
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=ko_KR
+Framework arguments:  -application org.eclipse.cdt.managedbuilder.core.headlessbuild -import Q:\Antigravity_projects\KIM_ECAT\AISX32_CONTROLLER-Axis32-2.0\H743-robot-banding -cleanBuild H743-robot-banding/Release
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -application org.eclipse.cdt.managedbuilder.core.headlessbuild -data Q:\Antigravity_projects\KIM_ECAT\temp_workspace -import Q:\Antigravity_projects\KIM_ECAT\AISX32_CONTROLLER-Axis32-2.0\H743-robot-banding -cleanBuild H743-robot-banding/Release
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-05-06 20:23:57.412
+!MESSAGE Indexed 'H743-robot-banding' (96 sources, 211 headers) in 18.8 sec: 31,735 declarations; 215,183 references; 3 unresolved inclusions; 46 syntax errors; 171 unresolved names (0.069%)
+!SESSION 2026-05-06 20:26:56.764 -----------------------------------------------
+eclipse.buildId=unknown
+java.version=17.0.8.1
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=ko_KR
+Framework arguments:  -application org.eclipse.cdt.managedbuilder.core.headlessbuild -import Q:\Antigravity_projects\KIM_ECAT\AISX32_CONTROLLER-Axis32-2.0\H743-robot-banding -cleanBuild H743-robot-banding/Release
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -application org.eclipse.cdt.managedbuilder.core.headlessbuild -data Q:\Antigravity_projects\KIM_ECAT\temp_workspace -import Q:\Antigravity_projects\KIM_ECAT\AISX32_CONTROLLER-Axis32-2.0\H743-robot-banding -cleanBuild H743-robot-banding/Release
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-05-06 20:27:23.387
+!MESSAGE Indexed 'H743-robot-banding' (96 sources, 211 headers) in 16.9 sec: 31,753 declarations; 215,105 references; 3 unresolved inclusions; 67 syntax errors; 171 unresolved names (0.069%)

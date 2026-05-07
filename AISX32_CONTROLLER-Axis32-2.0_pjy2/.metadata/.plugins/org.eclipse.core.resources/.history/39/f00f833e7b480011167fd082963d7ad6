@@ -1,0 +1,2 @@
+../Core/Src/adc.c:13:11:Get_IN_Temperture	8	static
+../Core/Src/adc.c:27:14:GetAdcValue	24	static

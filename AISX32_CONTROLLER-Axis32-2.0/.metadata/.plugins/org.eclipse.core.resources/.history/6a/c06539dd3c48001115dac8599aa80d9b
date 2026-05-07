@@ -1,0 +1,9 @@
+eclipse.preferences.version=1
+encoding//Core/Src/Ether/Pdo.h=UTF-8
+encoding//Core/Src/Ether/pdo.c=UTF-8
+encoding//Core/Src/Wiznet/Ethernet/W5300/w5300.h=UTF-8
+encoding//Core/Src/ar1020.c=UTF-8
+encoding//Core/Src/config.h=UTF-8
+encoding//Core/Src/drv_ethercat.c=UTF-8
+encoding//Core/Src/kcalib.c=UTF-8
+encoding//Core/Src/kmain.h=UTF-8

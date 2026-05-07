@@ -1,0 +1,4 @@
+../Core/Src/Ether/soem_core_lib/src/ec_soe.c:44:6:ecx_SoEerror	80	static
+../Core/Src/Ether/soem_core_lib/src/ec_soe.c:75:5:ecx_SoEread	120	static
+../Core/Src/Ether/soem_core_lib/src/ec_soe.c:202:5:ecx_SoEwrite	136	static
+../Core/Src/Ether/soem_core_lib/src/ec_soe.c:319:5:ecx_readIDNmap	224	static

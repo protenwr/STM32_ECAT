@@ -1,0 +1,4 @@
+../Core/Src/Ether/port_stm32/oshw.c:5:8:oshw_htons	0	static
+../Core/Src/Ether/port_stm32/oshw.c:10:8:oshw_ntohs	0	static
+../Core/Src/Ether/port_stm32/oshw.c:15:14:oshw_find_adapters	8	static
+../Core/Src/Ether/port_stm32/oshw.c:29:6:oshw_free_adapters	8	static

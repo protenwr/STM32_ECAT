@@ -1,0 +1,5 @@
+../Core/Src/Ether/ec_sample.c:73:6:smart_auto_pdo_config	104	static
+../Core/Src/Ether/ec_sample.c:112:6:fix_sm_fmmu_mapping	56	static
+../Core/Src/Ether/ec_sample.c:140:6:ec_sample_timer_isr	24	static
+../Core/Src/Ether/ec_sample.c:168:6:ec_sample_status_check	72	static
+../Core/Src/Ether/ec_sample.c:203:6:ec_sample_init	56	static,ignoring_inline_asm

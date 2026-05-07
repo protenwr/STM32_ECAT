@@ -1,0 +1,4 @@
+../Core/Src/mt6835.c:5:6:MT6835_CS_Low	1
+../Core/Src/mt6835.c:9:6:MT6835_CS_High	1
+../Core/Src/mt6835.c:13:10:MT6835_ReadAngle	1
+../Core/Src/mt6835.c:25:7:MT6835_ReadAngleDegree	1

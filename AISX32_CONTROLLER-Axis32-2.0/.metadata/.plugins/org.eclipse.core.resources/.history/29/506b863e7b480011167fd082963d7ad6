@@ -1,0 +1,6 @@
+../Core/Src/drv_spi.c:13:6:SPI5_SetMode	3
+../Core/Src/drv_spi.c:39:6:SPI5_Init	1
+../Core/Src/drv_spi.c:46:15:SPI5_WriteReadByte	1
+../Core/Src/drv_spi.c:73:6:SPI6_SetMode	3
+../Core/Src/drv_spi.c:99:6:SPI6_Init	1
+../Core/Src/drv_spi.c:107:15:SPI6_WriteReadByte	1

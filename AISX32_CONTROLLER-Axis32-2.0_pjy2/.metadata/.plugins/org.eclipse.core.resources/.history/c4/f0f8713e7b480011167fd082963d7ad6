@@ -1,0 +1,6 @@
+../Core/Src/Ether/soem_core_lib/src/ec_print.c:237:13:ec_sdoerror2string	4
+../Core/Src/Ether/soem_core_lib/src/ec_print.c:255:7:ec_ALstatuscode2string	4
+../Core/Src/Ether/soem_core_lib/src/ec_print.c:273:7:ec_soeerror2string	4
+../Core/Src/Ether/soem_core_lib/src/ec_print.c:291:7:ec_mbxerror2string	9
+../Core/Src/Ether/soem_core_lib/src/ec_print.c:309:7:ecx_err2string	24
+../Core/Src/Ether/soem_core_lib/src/ec_print.c:366:7:ecx_elist2string	25

@@ -1,0 +1,4 @@
+../Core/Src/Ether/soem_core_lib/src/ec_dc.c:171:14:ecx_prevport	13
+../Core/Src/Ether/soem_core_lib/src/ec_dc.c:33:6:ecx_dcsync0	3
+../Core/Src/Ether/soem_core_lib/src/ec_dc.c:92:6:ecx_dcsync01	3
+../Core/Src/Ether/soem_core_lib/src/ec_dc.c:250:9:ecx_configdc	60

@@ -1,0 +1,14 @@
+../Core/Src/s25lf.c:40:6:S25_SFlashInit	7
+../Core/Src/s25lf.c:58:6:S25_CS_LO	4
+../Core/Src/s25lf.c:65:6:S25_CS_HI	4
+../Core/Src/s25lf.c:72:14:S25_Stat	4
+../Core/Src/s25lf.c:85:6:S25_waitforit	12
+../Core/Src/s25lf.c:97:6:S25_write_enable	4
+../Core/Src/s25lf.c:105:6:S25_erase_4k	4
+../Core/Src/s25lf.c:119:6:S25_erase_64k	4
+../Core/Src/s25lf.c:135:7:S25_erase_all	4
+../Core/Src/s25lf.c:147:6:S25_read	12
+../Core/Src/s25lf.c:164:6:S25_write	11
+../Core/Src/s25lf.c:207:6:S25_write_reg	4
+../Core/Src/s25lf.c:216:6:S25_read_info	4
+../Core/Src/s25lf.c:235:6:S25_res_protect	4

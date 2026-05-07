@@ -1,0 +1,3 @@
+../Core/Src/Ether/soem_core_lib/src/ec_foe.c:57:5:ecx_FOEdefinehook	0	static
+../Core/Src/Ether/soem_core_lib/src/ec_foe.c:74:5:ecx_FOEread	64	static
+../Core/Src/Ether/soem_core_lib/src/ec_foe.c:214:5:ecx_FOEwrite	64	static

@@ -1,0 +1,4 @@
+../Core/Src/Ether/soem_core_lib/src/ec_soe.c:44:6:ecx_SoEerror	1
+../Core/Src/Ether/soem_core_lib/src/ec_soe.c:75:5:ecx_SoEread	13
+../Core/Src/Ether/soem_core_lib/src/ec_soe.c:202:5:ecx_SoEwrite	14
+../Core/Src/Ether/soem_core_lib/src/ec_soe.c:319:5:ecx_readIDNmap	15

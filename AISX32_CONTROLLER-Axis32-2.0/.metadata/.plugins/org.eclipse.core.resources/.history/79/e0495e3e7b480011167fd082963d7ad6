@@ -1,0 +1,13 @@
+../Core/Src/Ether/port_stm32/nicdrv.c:224:5:ecx_outframe.part.0	7
+../Core/Src/Ether/port_stm32/nicdrv.c:92:6:HAL_ETH_RxAllocateCallback	1
+../Core/Src/Ether/port_stm32/nicdrv.c:98:6:HAL_ETH_RxLinkCallback	2
+../Core/Src/Ether/port_stm32/nicdrv.c:116:6:ec_setupheader	1
+../Core/Src/Ether/port_stm32/nicdrv.c:128:5:ecx_setupnic	5
+../Core/Src/Ether/port_stm32/nicdrv.c:183:5:ecx_closenic	1
+../Core/Src/Ether/port_stm32/nicdrv.c:189:7:ecx_getindex	10
+../Core/Src/Ether/port_stm32/nicdrv.c:219:6:ecx_setbufstat	1
+../Core/Src/Ether/port_stm32/nicdrv.c:224:5:ecx_outframe	2
+../Core/Src/Ether/port_stm32/nicdrv.c:297:5:ecx_outframe_red	7
+../Core/Src/Ether/port_stm32/nicdrv.c:324:5:ecx_inframe	16
+../Core/Src/Ether/port_stm32/nicdrv.c:399:5:ecx_waitinframe	17
+../Core/Src/Ether/port_stm32/nicdrv.c:406:5:ecx_srconfirm	19

@@ -1,0 +1,4 @@
+../Core/Src/udp_echoclient.c:148:6:udp_receive_callback	16	static
+../Core/Src/udp_echoclient.c:63:6:udp_echoclient_connect	16	static
+../Core/Src/udp_echoclient.c:96:6:udp_echoclient_send	8	static
+../Core/Src/udp_echoclient.c:118:6:udp_echoclient_sendEx	16	static

@@ -1,0 +1,17 @@
+../LWIP/Target/ethernetif.c:631:9:ETH_PHY_IO_DeInit	1
+../LWIP/Target/ethernetif.c:304:7:low_level_output	6
+../LWIP/Target/ethernetif.c:643:9:ETH_PHY_IO_ReadReg	1
+../LWIP/Target/ethernetif.c:660:9:ETH_PHY_IO_WriteReg	1
+../LWIP/Target/ethernetif.c:476:6:pbuf_free_custom	2
+../LWIP/Target/ethernetif.c:674:9:ETH_PHY_IO_GetTick	1
+../LWIP/Target/ethernetif.c:614:9:ETH_PHY_IO_Init	1
+../LWIP/Target/ethernetif.c:352:16:low_level_input	2
+../LWIP/Target/ethernetif.c:375:6:ethernetif_input	4
+../LWIP/Target/ethernetif.c:425:7:ethernetif_init	2
+../LWIP/Target/ethernetif.c:498:7:sys_now	1
+../LWIP/Target/ethernetif.c:511:6:HAL_ETH_MspInit	2
+../LWIP/Target/ethernetif.c:568:6:HAL_ETH_MspDeInit	2
+../LWIP/Target/ethernetif.c:683:6:ethernet_link_check_state	1
+../LWIP/Target/ethernetif.c:758:13:HAL_ETH_RxAllocateCallback	2
+../LWIP/Target/ethernetif.c:780:13:HAL_ETH_RxLinkCallback	6
+../LWIP/Target/ethernetif.c:820:6:HAL_ETH_TxFreeCallback	1

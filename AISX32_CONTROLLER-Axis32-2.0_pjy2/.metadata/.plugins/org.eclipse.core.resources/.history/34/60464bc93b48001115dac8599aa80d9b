@@ -1,0 +1,3596 @@
+//버젼변경
+//
+
+//
+//1. 랜케이블을 분리한다
+//2. 전원을 넣는다
+//3. 파라메타에 들어가서 파라메타를 초가화후 저장한다
+//4. 전원을 차단한다
+//5. 랜케이블을 연결
+//6. 전원을 넣는다
+//7. 파라메타 -> 서보파라메타 -> 원점설정에 들어가서 원점을 설정한다
+
+/* USER CODE BEGIN Header */
+/**
+ ******************************************************************************
+ * @file           : main.c
+ * @brief          : Main program body
+ ******************************************************************************
+ * @attention
+ *
+ * Copyright (c) 2023 STMicroelectronics.
+ * All rights reserved.
+ *
+ * This software is licensed under terms that can be found in the LICENSE file
+ * in the root directory of this software component.
+ * If no LICENSE file comes with this software, it is provided AS-IS.
+ *
+ ******************************************************************************
+ */
+/* USER CODE END Header */
+/* Includes ------------------------------------------------------------------*/
+#include "main.h"
+
+#include "lwip.h"
+#include "usb_host.h"
+
+#include "kmain.h"
+
+/* Private includes ----------------------------------------------------------*/
+/* USER CODE BEGIN Includes */
+
+/* USER CODE END Includes */
+
+/* Private typedef -----------------------------------------------------------*/
+/* USER CODE BEGIN PTD */
+
+/* USER CODE END PTD */
+
+/* Private define ------------------------------------------------------------*/
+/* USER CODE BEGIN PD */
+
+/* USER CODE END PD */
+
+/* Private macro -------------------------------------------------------------*/
+/* USER CODE BEGIN PM */
+
+/* USER CODE END PM */
+
+/* Private variables ---------------------------------------------------------*/
+
+ADC_HandleTypeDef hadc1;
+ADC_HandleTypeDef hadc3;
+
+DMA2D_HandleTypeDef hdma2d;
+
+I2C_HandleTypeDef hi2c1;
+
+LTDC_HandleTypeDef hltdc;
+
+RTC_HandleTypeDef hrtc;
+
+SPI_HandleTypeDef hspi5;
+SPI_HandleTypeDef hspi6;
+
+TIM_HandleTypeDef htim2;
+TIM_HandleTypeDef htim3;
+TIM_HandleTypeDef htim6;
+TIM_HandleTypeDef htim7;
+TIM_HandleTypeDef htim13;
+TIM_HandleTypeDef htim14;
+
+UART_HandleTypeDef huart1;
+UART_HandleTypeDef huart2;
+UART_HandleTypeDef huart3;
+
+SRAM_HandleTypeDef hsram1;
+SRAM_HandleTypeDef hsram2;
+SRAM_HandleTypeDef hsram3;
+SDRAM_HandleTypeDef hsdram1;
+SDRAM_HandleTypeDef hsdram2;
+
+/* USER CODE BEGIN PV */
+
+/* USER CODE END PV */
+
+/* Private function prototypes -----------------------------------------------*/
+void SystemClock_Config(void);
+void PeriphCommonClock_Config(void);
+static void MPU_Config(void);
+static void MX_GPIO_Init(void);
+static void MX_ADC3_Init(void);
+static void MX_DMA2D_Init(void);
+static void MX_I2C1_Init(void);
+static void MX_LTDC_Init(void);
+static void MX_SPI5_Init(void);
+static void MX_SPI6_Init(void);
+static void MX_USART1_UART_Init(void);
+static void MX_USART2_UART_Init(void);
+static void MX_USART3_UART_Init(void);
+static void MX_ADC1_Init(void);
+static void MX_RTC_Init(void);
+static void MX_TIM2_Init(void);
+static void MX_TIM3_Init(void);
+static void MX_TIM6_Init(void);
+static void MX_TIM7_Init(void);
+static void MX_TIM13_Init(void);
+static void MX_TIM14_Init(void);
+void MX_USB_HOST_Process(void);
+/* USER CODE BEGIN PFP */
+
+/* USER CODE END PFP */
+
+/* Private user code ---------------------------------------------------------*/
+/* USER CODE BEGIN 0 */
+#include "drv_ethercat.h"
+#include "drv_w5300.h"
+
+//Switch Driver
+/*
+ #define SW1_PORT         GPIOA
+ #define SW1_BIT            GPIO_PIN_8
+ #define GetSw1()            !HAL_GPIO_ReadPin(SW1_PORT, SW1_BIT)
+ */
+
+#define hUART           huart1  //huart1  //prinf출력을 uart1
+//#define hUART           huart2  //huart1  //prinf출력을 uart1에서 uart2로 변경
+
+extern struct netif gnetif;
+/* Private user code ---------------------------------------------------------*/
+/* USER CODE BEGIN 0 */
+int _write(int32_t file, uint8_t *ptr, int32_t len) {
+	/* Implement your write code here, this is used by puts and printf for example */
+	for (int16_t i = 0; i < len; ++i) {
+		HAL_UART_Transmit(&hUART, ptr++, 1, 1000);
+	}
+	return len;
+}
+
+print_ip(char *msg, ip_addr_t *ip) {
+	printf(msg);
+	printf("%d.%d.%d.%d\n\r", ip4_addr1(ip), ip4_addr2(ip), ip4_addr3(ip),
+			ip4_addr4(ip));
+
+	//sprintf(buf, "%d.%d.%d.%d\n\r", ip4_addr1(ip), ip4_addr2(ip),
+	//		ip4_addr3(ip), ip4_addr4(ip));
+	// HAL_UART_Transmit(&huart1, buf, strlen(buf), 10);
+}
+
+print_ip_settings(ip_addr_t *ip, ip_addr_t *mask, ip_addr_t *gw) {
+	print_ip("Board IP: ", ip);
+	print_ip("Netmask : ", mask);
+	print_ip("Gateway : ", gw);
+}
+
+#define _USE_TOUCH_                             1
+#define _USE_TFTLCD_                            1
+#define _USE_SDCARD_                            0
+#define _USE_ETHERNET_                          0
+#define _USE_ENCODER_                           1
+#define _USE_RTC_                               1
+#define _USE_SFLASH_                            1
+#define _USE_USB_H_                             1
+#define _USE_ADC_                               1
+#define _USE_W5300_                             1
+#define _USE_DIO_	                            1
+#define _FILE_READ_WRITE_TEST                   0
+#define _SERVO_TEST				                0
+
+#define _USE_UART_	                            1
+
+#define _USE_LASER_SENSOR	1
+
+#include "config.h"
+#include "adc.h"
+
+#if _USE_TFTLCD_
+#include "drv_lcd.h"
+#endif
+
+volatile uint32_t gTimeTick = 0;
+volatile uint32_t gTimeTick1 = 0;
+volatile uint32_t gTimeTick_tuoch = 0;
+volatile uint32_t gTimeTick_tuoch_scan = 0;
+volatile uint32_t gTimeTick_led = 0;
+volatile uint32_t gTimeTick_adc = 0;
+volatile uint32_t gTimeTick_rtc = 0;
+volatile uint32_t gTimeTick_ethercat = 0;
+volatile uint32_t gTimeTick_LaserSensor = 0;
+
+extern int64 FristSystemTime;
+extern int64 ec_DCtime;
+extern u64 SysTimer;
+extern u64 SystemTimeDelayStart;
+
+int dc_interpolation_start = 0;
+int error_val = 0;
+int SetDCtime = 0;
+int ref_time_cal = 0;
+
+char EthercatStart = 0;
+int EtherCatTime1;
+int EtherCatTime2;
+
+volatile uint32_t gTimeTick_wifi = 0;
+
+#if _USE_UART_
+
+#include "ringbuff.h"
+RINGBUFFER gUartBuffer1;
+RINGBUFFER gUartBuffer3;
+
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart);
+
+#define UART_INT_START1() HAL_UART_Receive_IT( &huart1, gUartBuf1, 1);
+#define UART_INT_START2() HAL_UART_Receive_IT( &huart2, gUartBuf2, 1);
+#define UART_INT_START3() HAL_UART_Receive_IT( &huart3, gUartBuf3, 1);
+
+volatile unsigned int gindex1 = 0, gindex2 = 0, gindex3 = 0, TouchIndex = 0;
+unsigned char gUartBuf1[1];
+unsigned char gUartBuf2[1];
+unsigned char gUartBuf3[1];
+unsigned char rxbuf1[100];
+unsigned char rxbuf2[100];
+unsigned char rxbuf3[100];
+unsigned char TouchBuf[100];
+
+#if _USE_UART_DMA
+//#define DMA_BUF_SIZE 4096
+uint8_t uart1_rx_dma_buf[DMA_BUF_SIZE];
+
+DMA_HandleTypeDef hdma_usart1_rx;
+
+#define get_uart1_dma_total_size()  DMA1_Stream0->NDTR
+#define get_uart1_dma_data_length() huart1.RxXferSize
+
+//int GrapCnt=0;
+
+void uart1_rx_dma_handler() {
+	static uint32_t old_pos = 0;
+	uint32_t pos;
+
+	uint8_t rx_buf[DMA_BUF_SIZE];
+	uint32_t rx_size;
+
+	uint8_t ch;
+	int i;
+
+	rx_size = 0;
+	//dma 버퍼 사이즈				//들어온 데이타가  (4096에서 데이타가 들어올때마다 감소한다)
+	pos = get_uart1_dma_data_length() - get_uart1_dma_total_size();
+
+	if (pos != old_pos) //데이타가 있을때
+			{
+		if (pos > old_pos) //들어온 데이타가 dma 버퍼 사이즈보다 작을때  (4096에서 데이타가 들어올때마다 감소한다)
+				{
+			memcpy(rx_buf, &uart1_rx_dma_buf[old_pos], pos - old_pos); //들어온갯수많큼 복사한다
+
+			rx_size = pos - old_pos;
+		} else //들어온 데이타가 dma 버퍼 사이즈와 같을때
+		{
+			memcpy(rx_buf, &uart1_rx_dma_buf[old_pos],
+					get_uart1_dma_data_length() - old_pos);
+
+			rx_size = get_uart1_dma_data_length() - old_pos;
+
+			if (pos > 0) {
+				memcpy(&rx_buf[get_uart1_dma_data_length() - old_pos],
+						&uart1_rx_dma_buf[0], pos);
+				rx_size += pos;
+			}
+		}
+
+		old_pos = pos;
+
+		if (rx_size) {
+			for (i = 0; i < rx_size; i++)
+				SetRingBuffer(&gUartBuffer1, rx_buf[i]);
+
+//			unsigned int addrr;
+//			char *pmem;
+//			addrr = (unsigned int) UART_BUFFER + (GrapCnt * 1);
+//			pmem = (unsigned int*) addrr;
+//
+//			for(i = 0;i<rx_size;i++)
+//			{
+//				(*pmem++) = rx_buf[i];
+//				GrapCnt ++;
+//			}
+		}
+	}
+}
+
+/*
+ void uart3_rx_dma_handler()
+ {
+ static uint32_t old_pos=0;
+ uint32_t pos;
+
+ uint8_t rx_buf[DMA_BUF_SIZE];
+ uint32_t rx_size;
+
+ int i;
+
+ rx_size = 0;
+
+ pos = get_uart3_dma_data_length() - get_uart3_dma_total_size();
+
+ if(pos != old_pos) {
+ if(pos > old_pos) {
+ memcpy(rx_buf, &uart3_rx_dma_buf[old_pos], pos - old_pos);
+
+ rx_size += pos - old_pos;
+ }
+ else
+ {
+ uint32_t first_part = get_uart3_dma_data_length() - old_pos;
+ uint32_t second_part = pos;
+ uint32_t total_len = first_part + second_part;
+
+ if (total_len > DMA_BUF_SIZE)
+ total_len = DMA_BUF_SIZE;
+
+ if (first_part > total_len)
+ first_part = total_len;
+
+ memcpy(rx_buf, &uart3_rx_dma_buf[old_pos], first_part);
+ rx_size = first_part;
+
+ if (total_len > first_part && second_part > 0)
+ {
+ uint32_t second_len = total_len - first_part;
+ memcpy(&rx_buf[first_part], &uart3_rx_dma_buf[0], second_len);
+ rx_size += second_len;
+ }
+
+
+ //memcpy(rx_buf, &uart3_rx_dma_buf[old_pos], get_uart3_dma_data_length() - old_pos);
+
+ //rx_size += get_uart3_dma_data_length() - old_pos;
+
+ //if(pos > 0){
+ //   memcpy(&rx_buf[get_uart3_dma_data_length() - old_pos], &uart3_rx_dma_buf[0], pos);
+ //   rx_size += pos;
+ }
+ }
+
+ old_pos = pos;
+
+
+ if(rx_size)
+ {
+ for(i = 0;i<rx_size;i++)
+ {
+ SetRingBuffer(&gUartBuffer3, rx_buf[i]);
+ }
+ }
+ }
+ }
+ */
+
+DMA_HandleTypeDef hdma_usart3_rx;
+uint8_t uart3_rx_dma_buf[DMA_BUF_SIZE];
+
+#define get_uart3_dma_total_size()  DMA1_Stream1->NDTR
+#define get_uart3_dma_data_length() huart3.RxXferSize
+
+void uart3_rx_dma_handler() {
+	static uint32_t old_pos = 0;
+	uint32_t pos;
+
+	uint8_t rx_buf[DMA_BUF_SIZE];
+	uint32_t rx_size;
+
+	uint8_t ch;
+	int i;
+
+	rx_size = 0;
+
+	pos = get_uart3_dma_data_length() - get_uart3_dma_total_size();
+
+	if (pos != old_pos) {
+		if (pos > old_pos) {
+			memcpy(rx_buf, &uart3_rx_dma_buf[old_pos], pos - old_pos);
+
+			rx_size = pos - old_pos;
+		} else {
+			memcpy(rx_buf, &uart3_rx_dma_buf[old_pos],
+					get_uart3_dma_data_length() - old_pos);
+
+			rx_size = get_uart3_dma_data_length() - old_pos;
+
+			if (pos > 0) {
+				memcpy(&rx_buf[get_uart3_dma_data_length() - old_pos],
+						&uart3_rx_dma_buf[0], pos);
+				rx_size += pos;
+			}
+		}
+
+		old_pos = pos;
+
+		if (rx_size) {
+			for (i = 0; i < rx_size; i++) {
+				SetRingBuffer(&gUartBuffer3, rx_buf[i]);
+
+				//ComDataWrite(rx_buf[i]);
+			}
+		}
+	}
+}
+
+static void MX_DMA_Init(void) {
+
+	// DMA controller clock enable
+	__HAL_RCC_DMA1_CLK_ENABLE();
+
+	// DMA interrupt init
+	// DMA1_Stream0_IRQn interrupt configuration
+	HAL_NVIC_SetPriority(DMA1_Stream0_IRQn, 0, 0);
+	HAL_NVIC_EnableIRQ(DMA1_Stream0_IRQn);
+	// DMA1_Stream1_IRQn interrupt configuration
+	HAL_NVIC_SetPriority(DMA1_Stream1_IRQn, 0, 0);
+	HAL_NVIC_EnableIRQ(DMA1_Stream1_IRQn);
+}
+
+#endif
+
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart) {
+#if _USE_UART_DMA
+	if (huart->Instance == huart2.Instance) //터치패널
+			{
+		if (gUartBuf2[0] == 0x55)
+			TouchIndex = 0;
+
+		TouchBuf[TouchIndex] = gUartBuf2[0];
+		TouchIndex++;
+		UART_INT_START2();
+	}
+
+#else
+	if(huart->Instance == huart1.Instance)
+	{
+		//HAL_UART_Transmit_IT(&huart1, gUartBuf, 1);
+		SetRingBuffer(&gUartBuffer1, gUartBuf1[0]);
+		//tx_flag
+		UART_INT_START1();
+	}
+
+	else if(huart->Instance == huart3.Instance) //ESP32와 통신
+	{
+//		//rxbuf3[0] = gUartBuf3[0];
+//		if(gUartBuf3[0] == 0x55)
+//			TouchIndex=0;
+//		TouchBuf[TouchIndex] = gUartBuf3[0];
+//		TouchIndex++;//
+//		 UART_INT_START3();
+
+		 //HAL_UART_Transmit_IT(&huart3, gUartBuf3, 1);
+		SetRingBuffer(&gUartBuffer3, gUartBuf3[0]);
+		//rxbuf3[0] = gUartBuf3[0];
+		 UART_INT_START3();
+	}
+#endif
+}
+#endif
+
+void HAL_SYSTICK_Callback(void) {
+	gTimeTick++;
+	gTimeTick1++;
+	gTimeTick_tuoch++;
+	gTimeTick_tuoch_scan++;
+	gTimeTick_led++;
+	gTimeTick_adc++;
+	gTimeTick_rtc++;
+	gTimeTick_ethercat++;
+	gTimeTick_LaserSensor++;
+	//Led1Toggle();
+
+	gTimeTick_wifi++;
+}
+
+void SoftReset(void) {
+#define AIRCR_VECTKEY_MASK    (0x05FA0000)
+	SCB->AIRCR = AIRCR_VECTKEY_MASK | 0x04;
+}
+
+#if _USE_RTC_
+uint8_t aShowTime[50] = { 0 };
+uint8_t aShowDate[50] = { 0 };
+unsigned char gUartBuf[1];
+
+RTC_DateTypeDef sdatestructureget;
+RTC_TimeTypeDef stimestructureget;
+void RTC_CalendarShow(uint8_t *showtime, uint8_t *showdate) {
+	/* Get the RTC current Time */
+	HAL_RTC_GetTime(&hrtc, &stimestructureget, FORMAT_BIN);
+	/* Get the RTC current Date */
+	HAL_RTC_GetDate(&hrtc, &sdatestructureget, FORMAT_BIN);
+	/* Display time Format : hh:mm:ss */
+	sprintf((char*) showtime, "%02d:%02d:%02d", stimestructureget.Hours,
+			stimestructureget.Minutes, stimestructureget.Seconds);
+	/* Display date Format : mm-dd-yy */
+	sprintf((char*) showdate, "%02d-%02d-%02d", sdatestructureget.Month,
+			sdatestructureget.Date, 2000 + sdatestructureget.Year);
+}
+#endif
+
+//float Convert_Temperature(uint32_t raw_adc) {
+//    uint16_t *ts_cal1 = (uint16_t*)0x1FF1E820; // 30°C
+//    uint16_t *ts_cal2 = (uint16_t*)0x1FF1E840; // 110°C
+//    float temperature = ((float)(raw_adc - *ts_cal1)) * (110.0f - 30.0f) / (*ts_cal2 - *ts_cal1) + 30.0f;
+//    return temperature;
+//}
+
+void TimeDisplay(void) {
+	RTC_CalendarShow(aShowTime, aShowDate);
+	HDrawText16(10, 5, aShowDate, LCD_COLOR_BLACK, MAIN_HEAD_COLOR);
+	HDrawText16(100, 5, aShowTime, LCD_COLOR_BLACK, MAIN_HEAD_COLOR);
+
+//    unsigned int adc_value = GetAdcValue(ADCx_CHANNEL);
+//	//sprintf(str, "ADC = %d, %dmV, %ld  ",  adc_value, (unsigned int)((3.3*1000*adc_value)/(65535*2)), Get_IN_Temperture());
+//    float raw = Get_IN_Temperture();
+//    sprintf(str, "TMP %.2f   ",  raw/10);
+
+//    uint32_t raw = Get_IN_Temperture();
+//    float temp = Convert_Temperature(raw);
+//	sprintf(str, "TMP %.2f °C  ",  temp);
+
+	//CycleTime /= 1000;
+	CycleTimeMin = CycleTime / 60;
+	CycleTimeSec = CycleTime % 60;
+	sprintf(str, "Cycle Time %3d:%2d", CycleTimeMin, CycleTimeSec );
+	HDrawText16(220, 5, str, LCD_COLOR_BLACK, MAIN_HEAD_COLOR);
+
+	//CycleTime = CycleEndTime - CycleStartTime;  //113993  195791 - 81798
+}
+
+char TimeConvert(char dat, char sel) {
+	char buf;
+
+	buf = dat;
+
+	if (sel == 1)
+		buf++;
+	else if (sel == 2)
+		buf--;
+
+	if (buf >= 50) {
+		return (0x50 + (buf % 50));
+	} else if (buf >= 40) {
+		return (0x40 + (buf % 40));
+	} else if (buf >= 30) {
+		return (0x30 + (buf % 30));
+	} else if (buf >= 20) {
+		return (0x20 + (buf % 20));
+	} else if (buf >= 10) {
+		return (0x10 + (buf % 10));
+	} else {
+		return (buf);
+	}
+
+}
+void TimeSetup(void) {
+	char buf;
+	int BkColor = (160 << 16 | 227 << 8 | 177);
+	int RectColor = (234 << 16 | 150 << 8 | 46);
+
+	RTC_DateTypeDef sdatestructure = { 0 };
+	RTC_TimeTypeDef stimestructure = { 0 };
+	//RTC_TamperTypeDef stamperstructure;
+
+	//BSP_LCD_Clear(LCD_COLOR_GREEN);
+	//Delay(100);
+	//HDrawText16(310 ,116,"TIME SETUP",LCD_COLOR_BLACK,LCD_COLOR_GREEN);
+	HDrawText16(283, 160, "Year  Month Date WeekDay Hour  Min   Sec", 0,
+			BkColor);
+
+	Delay(10);
+	KeyDesign(220, 200, 55, 90, "ENTER", "", LCD_COLOR_BLACK, LCD_COLOR_WHITE,
+			RectColor, 0, 16);
+
+	KeyDesign(283, 200, 40, 40, "UP", "", LCD_COLOR_BLACK, LCD_COLOR_WHITE,
+			RectColor, 0, 16);
+	KeyDesign(283 + (1 * 48), 200, 40, 40, "UP", "", LCD_COLOR_BLACK,
+			LCD_COLOR_WHITE, RectColor, 0, 16);
+	KeyDesign(283 + (2 * 48), 200, 40, 40, "UP", "", LCD_COLOR_BLACK,
+			LCD_COLOR_WHITE, RectColor, 0, 16);
+	KeyDesign(283 + (3 * 48), 200, 40, 40, "UP", "", LCD_COLOR_BLACK,
+			LCD_COLOR_WHITE, RectColor, 0, 16);
+	KeyDesign(283 + (4 * 48), 200, 40, 40, "UP", "", LCD_COLOR_BLACK,
+			LCD_COLOR_WHITE, RectColor, 0, 16);
+	KeyDesign(283 + (5 * 48), 200, 40, 40, "UP", "", LCD_COLOR_BLACK,
+			LCD_COLOR_WHITE, RectColor, 0, 16);
+	KeyDesign(283 + (6 * 48), 200, 40, 40, "UP", "", LCD_COLOR_BLACK,
+			LCD_COLOR_WHITE, RectColor, 0, 16);
+
+	KeyDesign(283, 250, 40, 40, "DOWN", "", LCD_COLOR_BLACK, LCD_COLOR_WHITE,
+			RectColor, 0, 16);
+	KeyDesign(283 + (1 * 48), 250, 40, 40, "DOWN", "", LCD_COLOR_BLACK,
+			LCD_COLOR_WHITE, RectColor, 0, 16);
+	KeyDesign(283 + (2 * 48), 250, 40, 40, "DOWN", "", LCD_COLOR_BLACK,
+			LCD_COLOR_WHITE, RectColor, 0, 16);
+	KeyDesign(283 + (3 * 48), 250, 40, 40, "DOWN", "", LCD_COLOR_BLACK,
+			LCD_COLOR_WHITE, RectColor, 0, 16);
+	KeyDesign(283 + (4 * 48), 250, 40, 40, "DOWN", "", LCD_COLOR_BLACK,
+			LCD_COLOR_WHITE, RectColor, 0, 16);
+	KeyDesign(283 + (5 * 48), 250, 40, 40, "DOWN", "", LCD_COLOR_BLACK,
+			LCD_COLOR_WHITE, RectColor, 0, 16);
+	KeyDesign(283 + (6 * 48), 250, 40, 40, "DOWN", "", LCD_COLOR_BLACK,
+			LCD_COLOR_WHITE, RectColor, 0, 16);
+
+	TouchClear();
+	while (1) {
+
+		HAL_RTC_GetTime(&hrtc, &stimestructure, FORMAT_BIN);
+		HAL_RTC_GetDate(&hrtc, &sdatestructure, FORMAT_BIN);
+
+		sprintf(str, "T:%02d:%02d:%02d:%02d:%02d:%02d:%02d",
+				2000 + sdatestructure.Year, sdatestructure.Month,
+				sdatestructure.Date, sdatestructure.WeekDay,
+				stimestructure.Hours, stimestructure.Minutes,
+				stimestructure.Seconds);
+		HDrawText24(220, 100, str, LCD_COLOR_BLACK,
+				(160 << 16 | 227 << 8 | 177));
+
+		if (TouchPosition() == 1) {
+			if (TouchX > 220 && TouchX < 220 + 55 && TouchY > 200
+					&& TouchY < 200 + 90)
+				buf = '1';
+
+			else if (TouchX > 283 && TouchX < 283 + 48 && TouchY > 200
+					&& TouchY < 200 + 40)
+				buf = 'A';
+			else if (TouchX > 283 + (1 * 48) && TouchX < 283 + 48 + (1 * 48)
+					&& TouchY > 200 && TouchY < 200 + 40)
+				buf = 'B';
+			else if (TouchX > 283 + (2 * 48) && TouchX < 283 + 48 + (2 * 48)
+					&& TouchY > 200 && TouchY < 200 + 40)
+				buf = 'C';
+			else if (TouchX > 283 + (3 * 48) && TouchX < 283 + 48 + (3 * 48)
+					&& TouchY > 200 && TouchY < 200 + 40)
+				buf = 'D';
+			else if (TouchX > 283 + (4 * 48) && TouchX < 283 + 48 + (4 * 48)
+					&& TouchY > 200 && TouchY < 200 + 40)
+				buf = 'E';
+			else if (TouchX > 283 + (5 * 48) && TouchX < 283 + 48 + (5 * 48)
+					&& TouchY > 200 && TouchY < 200 + 40)
+				buf = 'F';
+			else if (TouchX > 283 + (6 * 48) && TouchX < 283 + 48 + (6 * 48)
+					&& TouchY > 200 && TouchY < 200 + 40)
+				buf = 'G';
+
+			else if (TouchX > 283 && TouchX < 283 + 48 && TouchY > 250
+					&& TouchY < 250 + 40)
+				buf = 'H';
+			else if (TouchX > 283 + (1 * 48) && TouchX < 283 + 48 + (1 * 48)
+					&& TouchY > 250 && TouchY < 250 + 40)
+				buf = 'I';
+			else if (TouchX > 283 + (2 * 48) && TouchX < 283 + 48 + (2 * 48)
+					&& TouchY > 250 && TouchY < 250 + 40)
+				buf = 'J';
+			else if (TouchX > 283 + (3 * 48) && TouchX < 283 + 48 + (3 * 48)
+					&& TouchY > 250 && TouchY < 250 + 40)
+				buf = 'K';
+			else if (TouchX > 283 + (4 * 48) && TouchX < 283 + 48 + (4 * 48)
+					&& TouchY > 250 && TouchY < 250 + 40)
+				buf = 'L';
+			else if (TouchX > 283 + (5 * 48) && TouchX < 283 + 48 + (5 * 48)
+					&& TouchY > 250 && TouchY < 250 + 40)
+				buf = 'M';
+			else if (TouchX > 283 + (6 * 48) && TouchX < 283 + 48 + (6 * 48)
+					&& TouchY > 250 && TouchY < 250 + 40)
+				buf = 'N';
+			else
+				buf = 0;
+
+			if (buf) {
+
+//                 stamperstructure.Filter =  RTC_TAMPERFILTER_DISABLE;
+//                stamperstructure.Tamper = RTC_TAMPER_1;
+//                stamperstructure.PinSelection = RTC_TAMPERPIN_PC13;
+//                stamperstructure.Trigger = RTC_TAMPERTRIGGER_FALLINGEDGE;
+//                stamperstructure.SamplingFrequency = RTC_TAMPERSAMPLINGFREQ_RTCCLK_DIV4096;
+//                stamperstructure.PrechargeDuration = RTC_TAMPERPRECHARGEDURATION_1RTCCLK ;
+//                stamperstructure.TamperPullUp = RTC_TAMPER_PULLUP_DISABLE;
+//                stamperstructure.TimeStampOnTamperDetection = RTC_TIMESTAMPONTAMPERDETECTION_ENABLE;
+//                HAL_RTCEx_SetTamper(&RtcHandle, &stamperstructure);
+//
+//                HAL_RTCEx_SetTimeStamp_IT(&RtcHandle, RTC_TIMESTAMPEDGE_RISING, RTC_TIMESTAMPPIN_PC13);
+//                __HAL_RTC_TIMESTAMP_CLEAR_FLAG(&RtcHandle,RTC_FLAG_TSF);
+
+				if (buf == '1')
+					break;
+
+				HAL_RTC_GetTime(&hrtc, &stimestructure, FORMAT_BIN);
+				HAL_RTC_GetDate(&hrtc, &sdatestructure, FORMAT_BIN);
+
+				if (buf == 'A' && sdatestructure.Year < 0x64)
+					sdatestructure.Year = TimeConvert(sdatestructure.Year, 1);
+				else if (buf == 'H' && sdatestructure.Year > 1)
+					sdatestructure.Year = TimeConvert(sdatestructure.Year, 2);
+				else
+					sdatestructure.Year = TimeConvert(sdatestructure.Year, 0);
+
+				if (buf == 'B' && sdatestructure.Month < 0x12)
+					sdatestructure.Month = TimeConvert(sdatestructure.Month, 1);
+				else if (buf == 'I' && sdatestructure.Month > 1)
+					sdatestructure.Month = TimeConvert(sdatestructure.Month, 2);
+				else
+					sdatestructure.Month = TimeConvert(sdatestructure.Month, 0);
+
+				if (buf == 'C' && sdatestructure.Date < 0x31)
+					sdatestructure.Date = TimeConvert(sdatestructure.Date, 1);
+				else if (buf == 'J' && sdatestructure.Date > 1)
+					sdatestructure.Date = TimeConvert(sdatestructure.Date, 2);
+				else
+					sdatestructure.Date = TimeConvert(sdatestructure.Date, 0);
+
+				if (buf == 'D' && sdatestructure.WeekDay < 7)
+					sdatestructure.WeekDay = TimeConvert(sdatestructure.WeekDay,
+							1);
+				else if (buf == 'K' && sdatestructure.WeekDay > 1)
+					sdatestructure.WeekDay = TimeConvert(sdatestructure.WeekDay,
+							2);
+				else
+					sdatestructure.WeekDay = TimeConvert(sdatestructure.WeekDay,
+							0);
+
+				if (buf == 'E' && stimestructure.Hours < 0x23)
+					stimestructure.Hours = TimeConvert(stimestructure.Hours, 1);
+				else if (buf == 'L' && stimestructure.Hours > 1)
+					stimestructure.Hours = TimeConvert(stimestructure.Hours, 2);
+				else
+					stimestructure.Hours = TimeConvert(stimestructure.Hours, 0);
+
+				if (buf == 'F' && stimestructure.Minutes < 0x59)
+					stimestructure.Minutes = TimeConvert(stimestructure.Minutes,
+							1);
+				else if (buf == 'M' && stimestructure.Minutes > 0)
+					stimestructure.Minutes = TimeConvert(stimestructure.Minutes,
+							2);
+				else
+					stimestructure.Minutes = TimeConvert(stimestructure.Minutes,
+							0);
+
+				if (buf == 'G' && stimestructure.Seconds < 0x59)
+					stimestructure.Seconds = TimeConvert(stimestructure.Seconds,
+							1);
+				else if (buf == 'N' && stimestructure.Seconds > 0)
+					stimestructure.Seconds = TimeConvert(stimestructure.Seconds,
+							2);
+				else
+					stimestructure.Seconds = TimeConvert(stimestructure.Seconds,
+							0);
+
+				if (HAL_RTC_SetDate(&hrtc, &sdatestructure, FORMAT_BCD)
+						!= HAL_OK)
+					Error_Handler();
+
+				stimestructure.TimeFormat = RTC_HOURFORMAT12_AM;
+				stimestructure.DayLightSaving = RTC_DAYLIGHTSAVING_NONE;
+				stimestructure.StoreOperation = RTC_STOREOPERATION_RESET;
+
+				if (HAL_RTC_SetTime(&hrtc, &stimestructure, FORMAT_BCD)
+						!= HAL_OK)
+					Error_Handler();
+
+				Delay(200);
+			}
+			TouchClear();
+		}
+	}
+	Delay(200);
+	TouchClear();
+}
+
+void Timer7Start() {
+	HAL_TIM_Base_Start_IT(&htim7);
+}
+void Timer7Stop() {
+//	EcatInitState = BEFOER_ETHERCAT_INITIALIZATION;
+//	HAL_TIM_Base_Stop_IT(&htim7);
+//	Delay(10);
+//	dc_interpolation_start = 0;
+//
+//	dc_interpolation_start=0;
+//	SystemTimeDelayStart = 0; //
+//	CommunicationError=0;
+//	SetDCtime=0;
+//	TIM7->ARR = POST_TIME_1MS;
+
+//	ProFileInit();
+//	ControlStateInit();
+
+	HAL_TIM_Base_Stop_IT(&htim7);
+}
+
+void DIO_write(uint32_t addr, iodata_t wd) {
+	__HAL_LOCK(&hsram1);
+	hsram1.State = HAL_SRAM_STATE_BUSY;
+	_DIO_DATA(addr) = wd;
+	hsram1.State = HAL_SRAM_STATE_READY;
+	__HAL_UNLOCK(&hsram1);
+}
+
+void DIO2_write(uint32_t addr, iodata_t wd) {
+	__HAL_LOCK(&hsram2);
+	hsram2.State = HAL_SRAM_STATE_BUSY;
+	_DIO_DATA2(addr) = wd;
+	hsram2.State = HAL_SRAM_STATE_READY;
+	__HAL_UNLOCK(&hsram2);
+}
+
+char DistanceCheckState = 0;
+// 점 또는 벡터 구조체
+typedef struct {
+	float x, y;
+} Vector2;
+
+// 사각형 구조체 (4개의 꼭짓점)
+typedef struct {
+	Vector2 vertices[4];
+} Rectangle1;
+
+//#include <stdio.h>
+//#include <stdbool.h>
+//#include <math.h>
+
+
+// 두 벡터의 내적
+float dot_product(Vector2 a, Vector2 b) {
+	return a.x * b.x + a.y * b.y;
+}
+
+// 두 점 사이의 벡터를 구하고 수직인 법선 벡터(축) 반환
+Vector2 get_normal_axis(Vector2 p1, Vector2 p2) {
+	Vector2 edge = { p2.x - p1.x, p2.y - p1.y };
+	// 수직 벡터 (-y, x)
+	Vector2 normal = { -edge.y, edge.x };
+	// 정규화 (길이를 1로 만듦)
+	float length = sqrtf(normal.x * normal.x + normal.y * normal.y);
+	normal.x /= length;
+	normal.y /= length;
+	return normal;
+}
+
+// 사각형을 특정 축에 투영했을 때의 최소/최대값 계산
+void project_rectangle(Rectangle1 rect, Vector2 axis, float* min, float* max) {
+	float dot = dot_product(rect.vertices[0], axis);
+	*min = *max = dot;
+
+	for (int i = 1; i < 4; i++) {
+		dot = dot_product(rect.vertices[i], axis);
+		if (dot < *min) *min = dot;
+		if (dot > *max) *max = dot;
+	}
+}
+
+// 두 사각형의 충돌 여부 확인
+char is_rect_overlapping(Rectangle1 r1, Rectangle1 r2) {
+	Rectangle1* rects[2] = { &r1, &r2 };
+
+	for (int r = 0; r < 2; r++) {
+		for (int i = 0; i < 4; i++) {
+			// 1. 현재 사각형의 변을 기준으로 수직인 투영축 생성
+			Vector2 p1 = rects[r]->vertices[i];
+			Vector2 p2 = rects[r]->vertices[(i + 1) % 4];
+			Vector2 axis = get_normal_axis(p1, p2);
+
+			// 2. 두 사각형을 축에 투영
+			float min1, max1, min2, max2;
+			project_rectangle(r1, axis, &min1, &max1);
+			project_rectangle(r2, axis, &min2, &max2);
+
+			// 3. 투영된 구간이 겹치지 않으면 '분리축'이 존재하는 것이므로 충돌 X
+			if (max1 < min2 || max2 < min1) {
+				return 0;
+			}
+		}
+	}
+	// 모든 축에서 겹친다면 충돌함
+	return 1;
+}
+
+Rectangle1 rectA;
+Rectangle1 rectB;
+double x[2] = { -88.0 + -20, 88.0 + 20 };
+double y[2] = { 276.0 + 20, -124.0 + -20 };
+double HeadBox[2][4][3];
+
+
+
+
+
+
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+MemoryDataWrite WritemyData;
+MemoryDataRead ReadmyData= {0};
+int TouchCheckStart = 0;
+unsigned char tx_data_buf[500] = {0,};
+unsigned char s=0; unsigned short port=3000;
+uint8_t  DestIp[4] = {192, 168, 0, 128};
+
+void TxBufferInit(void)
+{
+	//MAC Address
+	tx_data_buf[0] = 0xFF;
+	tx_data_buf[1] = 0xFF;
+	tx_data_buf[2] = 0xFF;
+	tx_data_buf[3] = 0xFF;
+	tx_data_buf[4] = 0xFF;
+	tx_data_buf[5] = 0xFF;
+	//.mac = {0x00, 0x08, 0xdc, 0, 0, 1},
+	tx_data_buf[6] = 0x00;
+	tx_data_buf[7] = 0x08;
+	tx_data_buf[8] = 0xdc;
+	tx_data_buf[9] = 0x00;
+	tx_data_buf[10] = 0x00;
+	tx_data_buf[11] = 0x01;
+
+	tx_data_buf[12] = 0x88;
+	tx_data_buf[13] = 0xA4;
+}
+
+void WriteRobotAxisSetup(void)
+{
+	tx_data_buf[14] = 0x02;
+	//short GroupServo[MAX_GROUP_COUNT][GROUP_SERVO_COUNT];
+	memcpy(tx_data_buf + 15, &GroupServo, sizeof(GroupServo));
+	int total_len = 15 + sizeof(GroupServo);
+	sendto(s, (uint8_t *)tx_data_buf, total_len, DestIp, port);
+}
+void WriteObjectSize(void)
+{
+	tx_data_buf[14] = 0x03;
+
+}
+
+//int MpgSpeed = 0;
+//int MpgSpeedOld = 0;
+//int MpgCount = 0;
+int sss=0;
+
+#pragma pack(push, 1)
+typedef struct {               // typedef를 붙여 '타입'으로 정의
+    unsigned char dest_mac[6];
+    unsigned char src_mac[6];
+    unsigned short ethercat_type;
+    unsigned short Input[5];
+    unsigned int Mpg;
+    unsigned int cnt;
+    //unsigned char padding[28];
+} FastPacketOut_t;            // 타입 이름
+#pragma pack(pop)
+
+// 실제 메모리를 차지하는 '변수'를 만듭니다.
+FastPacketOut_t my_packet;
+
+const unsigned short BIT16REV[16] = { 0x8000, 0x4000, 0x2000, 0x1000, 0x0800, 0x0400, 0x0200, 0x0100, 0x0080, 0x0040, 0x0020, 0x0010, 0x0008, 0x0004, 0x0002, 0x0001 };
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
+	if (htim->Instance == htim6.Instance) {
+	}
+	else if (htim->Instance == htim7.Instance)  //16bit
+	{
+		//Led1Toggle();
+
+		ExcTimeChk[0] = TIM7->CNT;  //__HAL_TIM_GetCounter(&htim7);
+
+		Led1On();
+
+		SysTimer += 1000000;  //SysTimer = TIM7->CNT;
+		if(ParameterPassWordTimer > 0)	ParameterPassWordTimer--;
+		if(ProgramPassWordTimer > 0)	ProgramPassWordTimer--;
+
+
+
+		InBuf1 = _DIO_DATA(0); //
+		InBuf2 = _DIO_DATA(1); //
+		//InBuf2 = _DIO_DATA(2); //
+
+		unsigned short buf = _DIO_DATA(2);
+		InBuf3 = 0;
+		for (int i = 0; i < 16; i++) {
+			if (buf & (0x0001 << i))
+				InBuf3 |= BIT16REV[i];
+		}
+
+		DIO_write(3, OutPutBuf1);
+		DIO_write(4, OutPutBuf2);
+
+		InBuf4 = _DIO_DATA2(0); //
+		InBuf5 = _DIO_DATA2(1); //
+
+		if (BelTimer > 0)
+			BelTimer--;
+		if (IntDelayCount > 0)
+			IntDelayCount--;
+		if (MassageIntDelayCount > 0)
+			MassageIntDelayCount--;
+		if (IntToggleCount > 0)
+			IntToggleCount--;
+		else
+			IntToggleCount = 500;
+
+		MpgScale = 0;
+		if (InPut(IMPG_SCALE_0) == ON)
+			MpgScale |= 0x01;
+		if (InPut(IMPG_SCALE_1) == ON)
+			MpgScale |= 0x02;
+
+		MpgSelect = 0;
+		if (InPut(IMPG_SELECT_0) == ON)
+			MpgSelect |= 0x01;
+		if (InPut(IMPG_SELECT_1) == ON)
+			MpgSelect |= 0x02;
+		if (InPut(IMPG_SELECT_2) == ON)
+			MpgSelect |= 0x04;
+
+//		MpgSpeed = (int)GetEncoderValue1() - MpgEncoderOld;
+//		MpgEncoderOld = (int)GetEncoderValue1();
+//
+//		if(MpgSpeed > CurrentSpeed)			CurrentSpeed += 0.5;
+//		else if(MpgSpeed < CurrentSpeed)	CurrentSpeed -= 0.5;
+
+		MpgEncoder += (int) (GetEncoderValue1() - (MpgEncoder / 12));
+
+		//MX_TIM2_Init  에서 4채배로 변경
+		//sConfig.EncoderMode = TIM_ENCODERMODE_TI1;  //2채배
+		//sConfig.EncoderMode = TIM_ENCODERMODE_TI12;  //4채배
+
+/*
+		if(sss++ > 5)
+		{
+			sss=0;
+
+			unsigned char s=0; unsigned short port=3000;
+			uint8_t  DestIp[4] = {192, 168, 0, 128};
+
+			my_packet.dest_mac[0] = 0xFF;
+			my_packet.dest_mac[1] = 0xFF;
+			my_packet.dest_mac[2] = 0xFF;
+			my_packet.dest_mac[3] = 0xFF;
+			my_packet.dest_mac[4] = 0xFF;
+			my_packet.dest_mac[5] = 0xFF;
+
+			my_packet.src_mac[0] = 0x00;
+			my_packet.src_mac[1] = 0x08;
+			my_packet.src_mac[2] = 0xdc;
+			my_packet.src_mac[3] = 0x00;
+			my_packet.src_mac[4] = 0x00;
+			my_packet.src_mac[5] = 0x01;
+
+			my_packet.ethercat_type = 0xB588;
+
+			my_packet.Input[0] = InBuf1;
+			my_packet.Input[1] = InBuf2;
+			my_packet.Input[2] = InBuf3;
+			my_packet.Input[3] = InBuf4;
+			my_packet.Input[4] = InBuf5;
+
+			my_packet.Mpg = MpgEncoder;
+			my_packet.cnt++;
+
+			sendto(s, (uint8_t *)&my_packet, sizeof(my_packet), DestIp, port);
+		}
+		return;
+*/
+
+
+		if (EthercatStart == 0)		return;
+
+
+		////////////// 이더캣 연산 /////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//		if (dc_interpolation_start == 2)
+//		{
+//			if (EC_NOFRAME != ec_receive_processdata(EC_TIMEOUTRET))
+//			{
+//				CommunicationError = 0;
+//
+//				SetDCtime += SYNC0TIME;
+//				ref_time_cal = (uint32) SetDCtime - (uint32) ec_DCtime;
+//				if (ref_time_cal < 0 && error_val > -10)
+//					error_val -= 1;
+//				else if (ref_time_cal > 0 && error_val < 10)
+//					error_val += 1;
+//				TIM7->ARR = POST_TIME_1MS + error_val;  //
+//			}
+//		}
+//		else if (dc_interpolation_start == 1)
+//		{
+//			ec_DCtime = FristSystemTime;
+//			SetDCtime = ((uint32) ec_DCtime - (((uint32) ec_DCtime - (uint32) FristSystemTime) % SYNC0TIME));
+//			dc_interpolation_start = 2;
+//		}
+//		else
+//			dc_interpolation_start = 1;
+//
+//		main_ecrt_domain_process();
+//		ecx_main_send_processdata(&ecx_context, 0, 0);
+//		CommunicationError++;
+
+
+		ec_receive_processdata(EC_TIMEOUTRET);
+
+		if (dc_interpolation_start == 0)	dc_interpolation_start = 1;
+		else if (dc_interpolation_start == 1)
+		{
+			dc_interpolation_start = 2;
+
+			SetDCtime = ((uint32) FristSystemTime + (((uint32) ec_DCtime - (uint32) FristSystemTime) % SYNC0TIME));
+			//SetDCtime += SYNC0TIME;
+		}
+		else if (dc_interpolation_start == 2)
+		{
+			CommunicationError = 0;
+
+			SetDCtime += SYNC0TIME;
+			ref_time_cal = (uint32) SetDCtime - (uint32) ec_DCtime;
+			if (ref_time_cal < 0 && error_val > -10)		error_val -= 1;
+			else if (ref_time_cal > 0 && error_val < 10)	error_val += 1;
+			TIM7->ARR = POST_TIME_1MS + error_val;  //
+		}
+
+		main_ecrt_domain_process();
+		ecx_main_send_processdata(&ecx_context, 0, 0);
+		CommunicationError++;
+
+
+
+
+
+		////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+		if (TestMode == 0)
+		{
+			//서보초기화 상태가 정상일때
+			if (EtherCatInitState == ETHERCAT_INITIALIZING_COMPLETE)
+			{
+				if (ServoOnTimer < 1000)	ServoOnTimer++;
+
+				//이더캣 초기화 1초이후부터 에러체크
+				if (ServoOnTimer == 1000)
+				{
+					int state = 0;
+					//OP State
+					//if(ec_slave[0].state & 0x08 != 0x08)  state = 1;
+					if (ec_slave[0].state != 0x08)	state = 1;
+
+					//이더캣 통신 에러 //통신 케이블이 연결이 안되었을때
+					if (CommunicationError >= 100)	state = 5;
+					//WorkCnt 상태  //설정된 슬레이브수와 통신이 연결된 슬레이브수가 적을때
+					if (TotalSlaveCount > NowSlaveCount)	state = 4;
+
+					//서보에러
+					if (!EStopErrorBuffer)
+					{
+						for (int group = 0; group < MAX_GROUP_COUNT; group++)
+						{
+							for (int i = 0; i < GROUP_SERVO_COUNT; i++)
+							{
+								if (GroupServo[group][i] < SlaveServoMotor&& GroupServo[group][i] != SERVO_UN_USE)
+								{
+									//서보에러
+									if (ServoDatIn[GroupServo[group][i]].Statusword & 0x0008)		state = 3;
+									//0x0641 (Statusword) Switched on이 off상태일때
+									if (!(ServoDatIn[GroupServo[group][i]].Statusword & 0x0002))	state = 6;
+									//0x0641 (Statusword) Operation enabled이 off상태일때
+									if (!(ServoDatIn[GroupServo[group][i]].Statusword & 0x0004))	state = 7;
+									//리미트를 벗어날때
+									//if (AxisAngle[group][i] > ParameterOD.LimitAxisAngleUp[GroupServo[group][i]] || AxisAngle[group][i] < ParameterOD.LimitAxisAngleDown[GroupServo[group][i]])		state = 8;
+									if (state)	break;
+								}
+							}
+							if (state)	break;
+						}
+					}
+
+					//자동상태일때만
+					if (!EStopErrorBuffer && (AutoState[GROUP_A] == AUTO_STATE || AutoState[GROUP_A] == STEP_STATE || AutoState[GROUP_A] == MPG_STATE
+									|| AutoState[GROUP_B] == AUTO_STATE || AutoState[GROUP_B] == STEP_STATE || AutoState[GROUP_B] == MPG_STATE))
+					{
+						//거리체크
+						char stop = 0;
+
+
+						if(DistanceCheckState == 0)
+						{
+							DistanceCheckState = 1;
+
+							if(110.0 > fabs(MemoryDat.NowAxisAngle[GroupServo[GROUP_A][FEED_SERVO]] + MemoryDat.NowAxisAngle[GroupServo[GROUP_B][FEED_SERVO]])) //로보트의 거리가 가까울때
+							{
+								//////////////////////////////// 헤드박스 좌표 구하기 ///////////////////////////////////////////////////////////
+								//double x[2] = { -88.0 + -20, 88.0 + 20 };
+								//double y[2] = { 276.0 + 20, -124.0 + -20 };
+								HeadBox[GROUP_A][0][0] = 0;		HeadBox[GROUP_A][0][1] = y[0];		HeadBox[GROUP_A][0][2] = x[0];
+								HeadBox[GROUP_A][1][0] = 0;		HeadBox[GROUP_A][1][1] = y[0];		HeadBox[GROUP_A][1][2] = x[1];
+								HeadBox[GROUP_A][2][0] = 0;		HeadBox[GROUP_A][2][1] = y[1];		HeadBox[GROUP_A][2][2] = x[1];
+								HeadBox[GROUP_A][3][0] = 0;		HeadBox[GROUP_A][3][1] = y[1];		HeadBox[GROUP_A][3][2] = x[0];
+								//B에 복사
+								memcpy(&HeadBox[GROUP_B], &HeadBox[GROUP_A], sizeof(HeadBox[GROUP_A]));
+
+								//밴딩박스 각도를 구한다
+								double RobotAHeadAngule = MemoryDat.NowAxisAngle[GroupServo[GROUP_A][ROBOT_AXIS1]] + MemoryDat.NowAxisAngle[GroupServo[GROUP_A][ROBOT_AXIS2]] + MemoryDat.NowAxisAngle[GroupServo[GROUP_A][ROBOT_AXIS3]];
+								double RobotBHeadAngule = MemoryDat.NowAxisAngle[GroupServo[GROUP_B][ROBOT_AXIS1]] + MemoryDat.NowAxisAngle[GroupServo[GROUP_B][ROBOT_AXIS2]] + MemoryDat.NowAxisAngle[GroupServo[GROUP_B][ROBOT_AXIS3]];
+
+								double Aradian = (RobotAHeadAngule) * (3.14159265358979323846 / 180.0);
+								double Bradian = (RobotBHeadAngule) * (3.14159265358979323846 / 180.0);
+								double rotatedX;
+								double rotatedY;
+								//사각박스 꼭지점을 회전
+								for (int i = 0; i < 4; i++)
+								{
+									// 2. 박스의 회전 각도만큼 점을 반대로 회전 (박스를 수평으로 간주)		// cos(-a) = cos(a), sin(-a) = -sin(a) 성질 이용
+									double cos_a = cos(Aradian);
+									double sin_a = sin(Aradian);
+
+									// 반대 회전 행렬 적용
+									rotatedX = HeadBox[GROUP_A][i][2] * cos_a + HeadBox[GROUP_A][i][1] * sin_a;	//double rotatedX = dx * cos_a + dy * sin_a;
+									rotatedY = -HeadBox[GROUP_A][i][2] * sin_a + HeadBox[GROUP_A][i][1] * cos_a;		//double rotatedY = -dx * sin_a + dy * cos_a;
+									HeadBox[GROUP_A][i][1] = rotatedY;
+									HeadBox[GROUP_A][i][2] = rotatedX;
+
+									// 2. 박스의 회전 각도만큼 점을 반대로 회전 (박스를 수평으로 간주)		// cos(-a) = cos(a), sin(-a) = -sin(a) 성질 이용
+									cos_a = cos(Bradian);
+									sin_a = sin(Bradian);
+
+									rotatedX = HeadBox[GROUP_B][i][2] * cos_a + HeadBox[GROUP_B][i][1] * sin_a;	//double rotatedX = dx * cos_a + dy * sin_a;
+									rotatedY = -HeadBox[GROUP_B][i][2] * sin_a + HeadBox[GROUP_B][i][1] * cos_a;		//double rotatedY = -dx * sin_a + dy * cos_a;
+									HeadBox[GROUP_B][i][1] = rotatedY;
+									HeadBox[GROUP_B][i][2] = rotatedX;
+								}
+
+								HeadBox[GROUP_A][0][0] = -MemoryDat.NowAxisAngle[GroupServo[GROUP_A][FEED_SERVO]];		HeadBox[GROUP_A][0][1] += Axis3Point[GROUP_A][1];		HeadBox[GROUP_A][0][2] += (Axis3Point[GROUP_A][2] - 850.0);
+								HeadBox[GROUP_A][1][0] = -MemoryDat.NowAxisAngle[GroupServo[GROUP_A][FEED_SERVO]];		HeadBox[GROUP_A][1][1] += Axis3Point[GROUP_A][1];		HeadBox[GROUP_A][1][2] += (Axis3Point[GROUP_A][2] - 850.0);
+								HeadBox[GROUP_A][2][0] = -MemoryDat.NowAxisAngle[GroupServo[GROUP_A][FEED_SERVO]];		HeadBox[GROUP_A][2][1] += Axis3Point[GROUP_A][1];		HeadBox[GROUP_A][2][2] += (Axis3Point[GROUP_A][2] - 850.0);
+								HeadBox[GROUP_A][3][0] = -MemoryDat.NowAxisAngle[GroupServo[GROUP_A][FEED_SERVO]];		HeadBox[GROUP_A][3][1] += Axis3Point[GROUP_A][1];		HeadBox[GROUP_A][3][2] += (Axis3Point[GROUP_A][2] - 850.0);
+
+								HeadBox[GROUP_B][0][0] = MemoryDat.NowAxisAngle[GroupServo[GROUP_B][FEED_SERVO]];		HeadBox[GROUP_B][0][1] += Axis3Point[GROUP_B][1];		HeadBox[GROUP_B][0][2] += (Axis3Point[GROUP_B][2] - 850.0);
+								HeadBox[GROUP_B][1][0] = MemoryDat.NowAxisAngle[GroupServo[GROUP_B][FEED_SERVO]];		HeadBox[GROUP_B][1][1] += Axis3Point[GROUP_B][1];		HeadBox[GROUP_B][1][2] += (Axis3Point[GROUP_B][2] - 850.0);
+								HeadBox[GROUP_B][2][0] = MemoryDat.NowAxisAngle[GroupServo[GROUP_B][FEED_SERVO]];		HeadBox[GROUP_B][2][1] += Axis3Point[GROUP_B][1];		HeadBox[GROUP_B][2][2] += (Axis3Point[GROUP_B][2] - 850.0);
+								HeadBox[GROUP_B][3][0] = MemoryDat.NowAxisAngle[GroupServo[GROUP_B][FEED_SERVO]];		HeadBox[GROUP_B][3][1] += Axis3Point[GROUP_B][1];		HeadBox[GROUP_B][3][2] += (Axis3Point[GROUP_B][2] - 850.0);
+								// 로보트 B의 z축 반전
+								HeadBox[GROUP_B][0][2] = 0 - HeadBox[GROUP_B][0][2];
+								HeadBox[GROUP_B][1][2] = 0 - HeadBox[GROUP_B][1][2];
+								HeadBox[GROUP_B][2][2] = 0 - HeadBox[GROUP_B][2][2];
+								HeadBox[GROUP_B][3][2] = 0 - HeadBox[GROUP_B][3][2];
+
+
+								rectA.vertices[0].x = HeadBox[GROUP_A][0][2];
+								rectA.vertices[0].y = HeadBox[GROUP_A][0][1];
+								rectA.vertices[1].x = HeadBox[GROUP_A][1][2];
+								rectA.vertices[1].y = HeadBox[GROUP_A][1][1];
+								rectA.vertices[2].x = HeadBox[GROUP_A][2][2];
+								rectA.vertices[2].y = HeadBox[GROUP_A][2][1];
+								rectA.vertices[3].x = HeadBox[GROUP_A][3][2];
+								rectA.vertices[3].y = HeadBox[GROUP_A][3][1];
+
+								rectB.vertices[0].x = HeadBox[GROUP_B][0][2];
+								rectB.vertices[0].y = HeadBox[GROUP_B][0][1];
+								rectB.vertices[1].x = HeadBox[GROUP_B][1][2];
+								rectB.vertices[1].y = HeadBox[GROUP_B][1][1];
+								rectB.vertices[2].x = HeadBox[GROUP_B][2][2];
+								rectB.vertices[2].y = HeadBox[GROUP_B][2][1];
+								rectB.vertices[3].x = HeadBox[GROUP_B][3][2];
+								rectB.vertices[3].y = HeadBox[GROUP_B][3][1];
+
+
+								if (is_rect_overlapping(rectA, rectB)) {
+									//printf("결과: 충돌함\n");
+									//kkk.Format(TEXT("결과: 충돌함 \n"));
+									//OutputDebugString(kkk);
+									stop = 11;
+								}
+	//							else {
+	//								//printf("결과: 충돌하지 않음\n");
+	//								kkk.Format(TEXT("결과: 충돌하지 않음 \n"));
+	//								OutputDebugString(kkk);
+	//							}
+							}
+						}
+						else
+						{
+							DistanceCheckState = 0;
+						}
+
+
+						//로보트 A 피딩 위치가 110 보다 작으면 정지
+						if (MemoryDat.NowAxisAngle[GroupServo[GROUP_A][FEED_SERVO]] < 100.0)	stop = 1;
+						//로보트 B 피딩 위치가 110 보다 작으면 정지  //만약 척회전이 -30 보다 같거나 작을때는 이동가능
+						if (MemoryDat.NowAxisAngle[GroupServo[GROUP_E][CHUCK_SERVO_ROTATE]] > (-29.9) && MemoryDat.NowAxisAngle[GroupServo[GROUP_B][FEED_SERVO]] < 110.0)	stop = 2;
+						//보조로보트는 A와 B의 사이가 (292 * 2) + 20 = 604 보다 작으면 정지
+						if ((MemoryDat.NowAxisAngle[GroupServo[GROUP_C][FEED_SERVO]] + MemoryDat.NowAxisAngle[GroupServo[GROUP_D][FEED_SERVO]])  < ((292 * 2) + 20))	stop = 3;
+
+						if (stop)
+						{
+							AutoState[GROUP_A] = STOP_STATE;
+							AutoState[GROUP_B] = STOP_STATE;
+							//급정지
+							ControlState[GROUP_A] = NON_CONTROL;
+							ControlState[GROUP_C] = NON_CONTROL;
+							ControlState[GROUP_B] = NON_CONTROL;
+							ControlState[GROUP_D] = NON_CONTROL;
+							ControlState[GROUP_E] = NON_CONTROL;
+
+							if (stop == 1)			EStopErrorBuffer |= 0x00000100;
+							else if (stop == 2)		EStopErrorBuffer |= 0x00000200;
+							else if (stop == 3)		EStopErrorBuffer |= 0x00000400;
+							else if (stop == 11)	EStopErrorBuffer |= 0x00000800;
+							/*
+							if (DistanceErrorFg == 0)
+							{
+								if (stop == 1)
+								{
+									if (Language_sel == 1)		kkk.Format(TEXT("로보트 A 피딩 위치가 100mm 보다 작습니다."));
+									else if (Language_sel == 2)	kkk.Format(TEXT("Robot A feeding position below 100mm."));
+								}
+								else if (stop == 2)
+								{
+									if (Language_sel == 1)		kkk.Format(TEXT("로보트 B 피딩 위치가 100mm 보다 작습니다.\n100mm 보다 작은 위치로 이동 할려면 척위치가 -30도 이상 되어야 함니다."));
+									else if (Language_sel == 2)	kkk.Format(TEXT("Robot B feeding position below 100mm .\nInterlock Error: Check Chuck Angle (Required: $\ge -30^\circ$ for Feeding < 100mm)"));
+								}
+								else if (stop == 3)
+								{
+									if (Language_sel == 1)		kkk.Format(TEXT("보조로보트의 A와 B의 사이가 604mm 보다 작습니다"));
+									else if (Language_sel == 2)	kkk.Format(TEXT("The clearance between Auxiliary Robot A and B is below 604mm."));
+								}
+								DistanceErrorFg = 1;
+								if (IDOK == AfxMessageBox(kkk, MB_OK))
+									DistanceErrorFg = 0;
+							}*/
+						}
+
+						// 리미트체크
+						for (int robot_group = 0; robot_group < 4; robot_group++)
+						{
+							for (int i = 0; i < GROUP_SERVO_COUNT; i++)
+							{
+								if (ParameterOD.LimitAxisAngleDown[GroupServo[robot_group][i]] > MemoryDat.NowAxisAngle[GroupServo[robot_group][i]] + 0.1
+										|| ParameterOD.LimitAxisAngleUp[GroupServo[robot_group][i]]	< MemoryDat.NowAxisAngle[GroupServo[robot_group][i]] - 0.1)
+								{
+									EStopErrorBuffer |= 0x00004000;  //리미트를 벗어날때
+									ServoErrorGroup = robot_group;
+									ServoErrorNumber = i;
+
+									LimiitErrorBuf[robot_group][i][0] = ParameterOD.LimitAxisAngleDown[GroupServo[robot_group][i]];
+									LimiitErrorBuf[robot_group][i][1] = ParameterOD.LimitAxisAngleUp[GroupServo[robot_group][i]];
+									LimiitErrorBuf[robot_group][i][2] = MemoryDat.NowAxisAngle[GroupServo[robot_group][i]];
+
+									break;
+								}
+							}
+							if (EStopErrorBuffer)	break;
+						}
+						if (!EStopErrorBuffer)
+						{
+							for (int i = 0; i < 2; i++) //척
+							{
+								//if (ParameterOD.LimitAxisAngleDown[GroupServo[GROUP_E][i]] + 0.1 || ParameterOD.LimitAxisAngleUp[GroupServo[GROUP_E][i]] < MemoryDat.NowAxisAngle[GroupServo[GROUP_E][i]] - 0.1)
+								if (ParameterOD.LimitAxisAngleDown[GroupServo[GROUP_E][i]] > MemoryDat.NowAxisAngle[GroupServo[GROUP_E][i]] + 0.1
+									|| ParameterOD.LimitAxisAngleUp[GroupServo[GROUP_E][i]] < MemoryDat.NowAxisAngle[GroupServo[GROUP_E][i]] - 0.1)
+								{
+									EStopErrorBuffer |= 0x00004000;  //리미트를 벗어날때
+									ServoErrorGroup = GROUP_E;
+									ServoErrorNumber = i;
+
+									LimiitErrorBuf[GROUP_E][i][0] = ParameterOD.LimitAxisAngleDown[GroupServo[GROUP_E][i]];
+									LimiitErrorBuf[GROUP_E][i][1] = ParameterOD.LimitAxisAngleUp[GroupServo[GROUP_E][i]];
+									LimiitErrorBuf[GROUP_E][i][2] = MemoryDat.NowAxisAngle[GroupServo[GROUP_E][i]];
+
+									break;
+								}
+							}
+						}
+						if (!EStopErrorBuffer)
+						{
+							if (ParameterOD.SupplyMachineData[SUPPLY_USE][1]) //공급장치 사용일때
+							{
+								for (int i = 0; i < 3; i++) //공급장치
+								{
+									if (ParameterOD.LimitAxisAngleDown[GroupServo[GROUP_F][i]] > MemoryDat.NowAxisAngle[GroupServo[GROUP_F][i]] + 0.1
+											|| ParameterOD.LimitAxisAngleUp[GroupServo[GROUP_F][i]] < MemoryDat.NowAxisAngle[GroupServo[GROUP_F][i]] - 0.1)
+									{
+										EStopErrorBuffer |= 0x00004000;  //리미트를 벗어날때
+										ServoErrorGroup = GROUP_F;
+										ServoErrorNumber = i;
+
+										LimiitErrorBuf[GROUP_F][i][0] = ParameterOD.LimitAxisAngleDown[GroupServo[GROUP_F][i]];
+										LimiitErrorBuf[GROUP_F][i][1] = ParameterOD.LimitAxisAngleUp[GroupServo[GROUP_F][i]];
+										LimiitErrorBuf[GROUP_F][i][2] = MemoryDat.NowAxisAngle[GroupServo[GROUP_F][i]];
+										break;
+									}
+								}
+							}
+						}
+
+//						char speed = 0;
+//						for (int robot_group = 0; robot_group < 4; robot_group++)
+//						{
+//							for (int aisx = 0; aisx < GROUP_SERVO_COUNT; aisx++)
+//							{
+//								float speed = MemoryDat.NowAxisAngle[GroupServo[robot_group][aisx]] - OldNowAxisAngle[GroupServo[robot_group][aisx]];
+//								//speed /= (RtOD.MainSpeed / 100);
+//								if (speed > 1 || speed < -1) //1/1000sec 사이에 1.0도 이상 회전시 에러
+//								{
+//									EStopErrorBuffer |= 0x00008000;  //속도 에러
+//									speed = 1;
+//									break;
+//								}
+//							}
+//							if(speed) break;
+//						}
+					}
+
+					if (state)
+					{
+						if (state == 1)
+							EStopErrorBuffer |= 0x00000001;
+						else if (state == 2)
+							EStopErrorBuffer |= 0x00000002;
+						else if (state == 3)
+							EStopErrorBuffer |= 0x00000004;  //SERVO ERROR
+						else if (state == 4)
+							EStopErrorBuffer |= 0x00000008;  //WorkCnt 상태
+						else if (state == 5)
+							EStopErrorBuffer |= 0x00000010;  //데이타를 보냈는데 받지못할때
+						else if (state == 6)
+							EStopErrorBuffer |= 0x00000020; //0x0641 (Statusword) Switched on이 off상태일때
+						else if (state == 7)
+							EStopErrorBuffer |= 0x00000040; //0x0641 (Statusword) Operation enabled이 off상태일때
+						else if (state == 8)
+							EStopErrorBuffer |= 0x00004000;  //리미트를 벗어날때
+						else if (state == 9)
+							EStopErrorBuffer |= 0x00008000;  //속도 에러
+
+//						if(state == 8)
+//						{	//자동상태일때만 리미트체크
+//							if(AutoState[GROUP_A] == AUTO_STATE || AutoState[GROUP_B] == AUTO_STATE)
+//							{
+//								for(int robot_group=0; robot_group<4; robot_group++)
+//								{
+//									for(int i=0; i<GROUP_SERVO_COUNT; i++)
+//									{
+//										if(ParameterOD.LimitAxisAngleDown[GroupServo[robot_group][i]] >  MemoryDat.NowAxisAngle[GroupServo[robot_group][i]] ||
+//												ParameterOD.LimitAxisAngleUp[GroupServo[robot_group][i]] <  MemoryDat.NowAxisAngle[GroupServo[robot_group][i]])
+//											EStopErrorBuffer |= 0x00004000;  //리미트를 벗어날때
+//									}
+//								}
+//								for(int i=0; i<2; i++) //척
+//								{
+//									if(ParameterOD.LimitAxisAngleDown[GroupServo[GROUP_E][i]] >  MemoryDat.NowAxisAngle[GroupServo[GROUP_E][i]] + 0.01 ||
+//											ParameterOD.LimitAxisAngleUp[GroupServo[GROUP_E][i]] <  MemoryDat.NowAxisAngle[GroupServo[GROUP_E][i]])
+//										EStopErrorBuffer |= 0x00004000;  //리미트를 벗어날때
+//								}
+//								if(ParameterOD.SupplyMachineData[SUPPLY_USE][1]) //공급장치 사용일때
+//								{
+//									for(int i=0; i<3; i++) //공급장치
+//									{
+//										if(ParameterOD.LimitAxisAngleDown[GroupServo[GROUP_F][i]] >  MemoryDat.NowAxisAngle[GroupServo[GROUP_F][i]] ||
+//												ParameterOD.LimitAxisAngleUp[GroupServo[GROUP_F][i]] <  MemoryDat.NowAxisAngle[GroupServo[GROUP_F][i]])
+//											EStopErrorBuffer |= 0x00004000;  //리미트를 벗어날때
+//									}
+//								}
+//							}
+//						}
+
+						//EtherCatInitState = ETHERCAT_INITIALIZING_ERROR;
+					}
+				}
+
+
+
+
+				/*
+				#define ISTOP_SW 		        3 //자동일때 스텝으로 변경한다
+				#define IAUTO_MANUAL            4 //셀렉트 스위치사용  //자동일때 수동으로 변경하면 감속 정지한다 //자동 상태일때이고 정지 버턴이 OFF일때 자동시작 할수있다
+
+				#define ILEFT_DOOR_SWITCH					32 //왼쪽문 스위치			 //자동일때 스텝으로 변경한다
+				#define IRIGHT_DOOR_SWITCH					33 //오른쪽문 스위치		 //자동일때 스텝으로 변경한다
+				#define ISUPPLY_GATE_AREA_SWITCH			34 //공급 에리어 스위치		 //자동일때 스텝으로 변경한다
+				#define ITAKE_OUT_AREA_SWITCH				35 //배출 에리어 스위치		 //자동일때 스텝으로 변경한다
+				*/
+
+				//자동에서 수동으로 변경될때이고  정지버턴이 on이거나 자동상태일때면 감속정지 한다
+				if(0 == InPut(IAUTO_MANUAL) && (InPut(IAUTO_MANUAL) || ManualAutoState) && (AutoState[GROUP_B] || AutoState[GROUP_B]))
+				{
+					ServoSlowStopAll();
+
+					AutoState[GROUP_A] = STOP_STATE;
+					AutoState[GROUP_B] = STOP_STATE;
+					ButtonDisp = ON;
+				}
+
+//				//자동상태일때 문이 열리면 스텝으로 변경한다 //
+//				if((AutoState[GROUP_A] == AUTO_STATE || AutoState[GROUP_B] == AUTO_STATE)
+//						&& ((0 == InPut(ILEFT_RIGHT_DOOR_SWITCH)) || (0 == InPut(ISUPPLY_GATE_AREA_SWITCH)) || (0 == InPut(ITAKE_OUT_AREA_SWITCH)) ))
+//				{
+//					if(GateStopTimer < 1000)	GateStopTimer++;
+//				}
+//				else GateStopTimer = 0;
+//
+//				if(GateStopTimer > 100)
+//				{
+//					AutoState[GROUP_A] = STEP_STATE;
+//					AutoState[GROUP_B] = STEP_STATE;
+//					ButtonDisp = ON;
+//				}
+
+
+
+
+				//비상정지일때
+				if (InPut(ISTOP_SW))
+				{
+					EStopErrorBuffer |= 0x00002000;
+				}
+//				else
+//				{   //비상정지 버턴이 눌렸을때는 버턴이 헤제되면 에러도 헤제한다
+//					if (EStopErrorBuffer == 0x00002000 || EStopErrorBuffer == 0x80002000)
+//						EStopErrorBuffer = 0;
+//				}
+
+				//에러가 아닐때
+				if (EStopErrorBuffer == 0 /*&& InPut(IESTOP_SW)*/)
+				{
+					OutPut(OBREAK_ROBOTA, ON);
+					OutPut(OBREAK_ROBOTB, ON);
+					OutPut(OBREAK_ROBOTC, ON);
+					OutPut(OBREAK_ROBOTD, ON);
+					OutPut(OBREAK_ROBOTE, ON);
+
+					//MpgEncoder=GetEncoderValue1();
+					//MpgEncoder += (int)((int)GetEncoderValue1() - ((float)MpgEncoder / 12.5));
+					//MpgEncoder += (int)(GetEncoderValue1() - (MpgEncoder / 12));
+
+					//MX_TIM2_Init  에서 4채배로 변경
+					//sConfig.EncoderMode = TIM_ENCODERMODE_TI1;  //2채배
+					//sConfig.EncoderMode = TIM_ENCODERMODE_TI12;  //4채배
+
+					Run();
+				}
+				else
+				{
+					ControlState[GROUP_A] = NON_CONTROL;
+					ControlState[GROUP_C] = NON_CONTROL;
+					ControlState[GROUP_B] = NON_CONTROL;
+					ControlState[GROUP_D] = NON_CONTROL;
+					ControlState[GROUP_E] = NON_CONTROL;
+
+					if (AutoState[GROUP_A] || AutoState[GROUP_B])
+					{
+						AutoState[GROUP_A] = STOP_STATE;
+						AutoState[GROUP_B] = STOP_STATE;
+						ButtonDisp = ON;
+					}
+					ServoSlowStopAll();
+
+					//ServoOnStateWrite(GROUP_A, SERVO_POWER_ALL_OFF, 0);
+
+					OutPut(OBREAK_ROBOTA, OFF);
+					OutPut(OBREAK_ROBOTB, OFF);
+					OutPut(OBREAK_ROBOTC, OFF);
+					OutPut(OBREAK_ROBOTD, OFF);
+					OutPut(OBREAK_ROBOTE, OFF);
+				}
+
+				//공급장치 비상정지일때
+//				if (!InPut(ISUPPLY_ESTOP_SW))
+//					SupplyEStopErrorBuffer |= 0x00002000;
+//				else
+//				{   //비상정지 버턴이 눌렸을때는 버턴이 헤제되면 에러도 헤제한다
+//					if (SupplyEStopErrorBuffer == 0x00002000 || SupplyEStopErrorBuffer == 0x80002000)
+//						SupplyEStopErrorBuffer = 0;
+//				}
+
+				if (ParameterOD.SupplyMachineData[SUPPLY_USE][1]) //공급장치 사용일때
+				{
+					//에러가 아닐때
+					if (SupplyEStopErrorBuffer == 0 /*&& InPut(IESTOP_SW)*/)
+					{
+						OutPut(OBREAK_ROBOTF, ON);
+						Supply();
+						SupplyRun();
+						SpplyHome();
+					}
+					else
+						OutPut(OBREAK_ROBOTF, OFF);
+				}
+			}
+		}
+
+
+
+
+
+//		//자동상태일때 에리어 센서가 받으면 스텝으로 변경한다 //
+//		if((AutoState[GROUP_A] == AUTO_STATE || AutoState[GROUP_B] == AUTO_STATE)
+//				//&& ((0 == InPut(ILEFT_RIGHT_DOOR_SWITCH)) || (0 == InPut(ISUPPLY_GATE_AREA_SWITCH)) || (0 == InPut(ITAKE_OUT_AREA_SWITCH)) ))
+//			&& ((0 == InPut(ISUPPLY_GATE_AREA_SWITCH)) || (0 == InPut(ITAKE_OUT_AREA_SWITCH)) ))
+//		{
+//			if(GateStopTimer < 3000)	GateStopTimer++;
+//		}
+//		else GateStopTimer = 0;
+//
+//		if(GateStopTimer > 2000)
+//		{
+//			AutoState[GROUP_A] = STEP_STATE;
+//			AutoState[GROUP_B] = STEP_STATE;
+//			ButtonDisp = ON;
+//
+//			if(0 == InPut(ISUPPLY_GATE_AREA_SWITCH))  //공급장치 정지
+//				SupplyAreaSensorStop = 1;
+//		}
+
+
+		//자동상태일때 에리어 센서가 받으면 스텝으로 변경한다 //
+		if((AutoState[GROUP_A] == AUTO_STATE || AutoState[GROUP_B] == AUTO_STATE) && (0 == InPut(ITAKE_OUT_AREA_SWITCH)))
+		{
+			if(GateStopTimer < 3000)	GateStopTimer++;
+		}
+		else GateStopTimer = 0;
+
+		if(GateStopTimer > 2000)
+		{
+			AutoState[GROUP_A] = STEP_STATE;
+			AutoState[GROUP_B] = STEP_STATE;
+			ButtonDisp = ON;
+		}
+
+
+
+		//자동동작과 스텝동작시에는 문이 열리지 않는다
+		if (AutoState[GROUP_A] == AUTO_STATE || AutoState[GROUP_A] == STEP_STATE //|| AutoState[GROUP_A] == MPG_STATE
+			|| AutoState[GROUP_B] == AUTO_STATE || AutoState[GROUP_B] == STEP_STATE) // || AutoState[GROUP_B] == MPG_STATE)
+			OutPut(OLEFT_DOOR_SWITCH_POWER, OFF); //왼쪽문 오른쪽문 스위치 전원공급
+		else
+			OutPut(OLEFT_DOOR_SWITCH_POWER, ON); //왼쪽문 오른쪽문 스위치 전원공급
+
+		//자동수동 키셀렉터 스위치 상태 저장
+		if(InPut(IAUTO_MANUAL)) 	ManualAutoState = 1;
+		else                    	ManualAutoState = 0;
+
+
+
+
+
+
+
+
+		if (SupplyHomeStepCnt < 12) //7부터는 공급 홈에서 램프사용
+		{
+			//공급장치가 자동운전과 스텝운전 상태일때 램프ON
+			if (SupplyAutoState == 1 || SupplyAutoState == 2)	OutPut(OSUPPLY_LAMP, ON);
+			else												OutPut(OSUPPLY_LAMP, OFF);
+		}
+
+		//에러일때 램프ON
+		if (EStopErrorBuffer || SupplyEStopErrorBuffer || SupplyErrorNo || IoErrorNumber || WorkCompleteAlarm || BelTimer)
+			OutPut(OERROR_LAMP, ON);
+		else
+			OutPut(OERROR_LAMP, OFF);
+
+		//자동운전일때 램프ON
+		if (AutoState[GROUP_A] == AUTO_STATE && AutoState[GROUP_B] == AUTO_STATE)
+			OutPut(OAUTO_LAMP, ON);
+		else
+			OutPut(OAUTO_LAMP, OFF);
+
+		//스텝운전일때 램프ON
+		if (AutoState[GROUP_A] == STEP_STATE || AutoState[GROUP_B] == STEP_STATE)
+			OutPut(OSTEP_LAMP, ON);
+		else
+			OutPut(OSTEP_LAMP, OFF);
+
+//        if(GraphicStart)
+//        {
+////        	GraphicData[0][GraphicCnt] = (int)MemoryDat.NowAxisAngle[GroupServo[RobotSelectState][FEED_SERVO]];
+////        	GraphicData[1][GraphicCnt] = (int)MemoryDat.NowAxisAngle[GroupServo[RobotSelectState][BEND_SERVO]];
+//
+//        	//GraphicData[0][GraphicCnt] = (float)MemoryDat.NowAxisAngle[GroupServo[RobotSelectState][BEND_SERVO]];
+//        	GraphicData[0][GraphicCnt] = (float)AbsoluteServoMotorPositionRd(RobotSelectState, BEND_ROLLER_SERVO) / ServoScale[GroupServo[RobotSelectState][BEND_ROLLER_SERVO]];
+//        	GraphicData[1][GraphicCnt] = (float)AbsoluteServoMotorPositionRd(RobotSelectState, BEND_SERVO) / ServoScale[GroupServo[RobotSelectState][BEND_SERVO]];
+//        	GraphicData[2][GraphicCnt] = (float)AbsoluteServoMotorPositionRd(RobotSelectState, FEED_SERVO) / ServoScale[GroupServo[RobotSelectState][FEED_SERVO]];
+//
+//        	//sprintf(str, "%0.5lf", AbsoluteServoMotorPositionRd(RobotSelectState, i) / ServoScale[GroupServo[RobotSelectState][i]]);
+//        	GraphicCnt++;
+//        }
+
+		//TIM7->ARR = 48000;   // 204Mhz/(4+1) = 48Mhz   // htim7.Init.Prescaler = 2; 48000000 / 1000 = 48000  = 1ms
+		//TIM7->ARR = 24000;   // 204Mhz/(9+1) = 24Mhz   // htim7.Init.Prescaler = 5; 24000000 / 1000 = 24000 =  1ms  = 48000 =  2ms
+
+	}
+
+	ExcTimeChk[9] = TIM7->CNT;        	//__HAL_TIM_GetCounter(&htim7);
+
+	Led1Off();
+
+//#if _USE_UART_DMA
+//    uart1_rx_dma_handler();
+//    uart3_rx_dma_handler();
+//#endif
+
+	/* Handle timeouts */
+	sys_check_timeouts();
+}
+
+#if _USE_USB_H_
+extern ApplicationTypeDef Appli_state;
+
+FRESULT print_files(char *path) {
+	char str_buf[300];
+
+	FRESULT res;
+	FILINFO fno;
+	DIR dir;
+	int i;
+	char *fn;
+
+	int line = 0;
+#if _USE_LFN
+	static char lfn[_MAX_LFN + 1];
+	//fno.fname = lfn;
+	//fno.lfsize = sizeof(lfn);
+#endif
+
+	res = f_opendir(&dir, path);
+
+	printf("path  ");
+	printf(path);
+	printf("\r\n");
+
+	if (res == FR_OK) {
+		i = strlen(path);
+		for (;;) {
+			res = f_readdir(&dir, &fno);
+			if (res != FR_OK || fno.fname[0] == 0)
+				break;
+#if _USE_LFN
+			fn = *fno.fname ? fno.fname : fno.fname;
+#else
+			fn = fno.fname;
+#endif
+			if (fno.fattrib & AM_DIR) {
+				char dirname[_MAX_LFN + 1];
+				if (fn[0] != '.') {
+					sprintf(dirname, "%s/%s", path, fn);
+
+//					printf("dirname  ");
+//					printf(dirname);
+//					printf("\r\n");
+
+					print_files(dirname);
+				}
+			} else {
+
+				sprintf(str_buf, "%s - %d byte", fn, fno.fsize);
+
+				if (line < 10) {
+#if _USE_TFTLCD_
+					//DebugPrint("%s/%s\t%dbyte\r\n", path, fn,fno.fsize);
+					BSP_LCD_DisplayStringAtLine(19 + line++, str_buf);
+#endif
+
+#if _USE_UART_DEBUG_
+                    printf(str_buf);
+                    printf("\r\n");
+                    #endif
+				}
+			}
+		}
+	} else {
+		//DebugPrint("path(%s) not found\r\n",path);
+#if _USE_TFTLCD_
+		BSP_LCD_DisplayStringAtLine(18, "path not found");
+#endif
+	}
+	return line;
+}
+
+static void MSC_Application(void) {
+	//FRESULT res;
+	int file_cnt = 0;
+	char str_buf[32];
+
+	int res;
+	char fg = 0;
+
+	res = f_mount(&USBHFatFS, (TCHAR const*) USBHPath, 0);
+
+	//res = f_mount(&USBHFatFS,FAT_DRIVER_USB,0);
+
+	if (res != FR_OK)
+
+	/* Register the file system object to the FatFs module */
+	//if(f_mount(&USBHFatFS, (TCHAR const*)USBHPath, 0) != FR_OK)
+			{
+		Message("USB 마운터에러", "", "", "", "", "");
+
+		/* FatFs Initialization Error */
+		Error_Handler();
+	} else {
+
+		file_cnt = print_files("0:");
+
+#if _USE_TFTLCD_
+		sprintf(str_buf, "USB File List (%d)", file_cnt);
+		BSP_LCD_DisplayStringAtLine(15, str_buf);
+#endif
+
+#if _USE_UART_DEBUG_
+        printf(str_buf);
+        printf("\r\n");
+		#endif
+	}
+}
+#endif
+
+#if _USE_SFLASH_
+void SflahTest(int sel) {
+	unsigned long sflash_addr = 0;
+	unsigned char sflash_rbuf[8] = { 0, };
+	unsigned char sflash_wbuf[8] = { 1, 2, 3, 4, 5, 6, 7, 8 };
+	char str_buf[32];
+
+	//占쏙옙占쏙옙 占쏙옙占쏙옙
+	S25_erase_4k(sflash_addr, sel);
+
+	//Sflash占쏙옙 占쏙옙占쏙옙
+	printf("Write\r\n");
+#if _USE_TFTLCD_
+	BSP_LCD_DisplayStringAtLine(6, "SFlash Write");
+#endif
+
+	sflash_wbuf[0] = 1;
+	sflash_wbuf[1] = 3;
+	sflash_wbuf[2] = 5;
+	sflash_wbuf[3] = 7;
+	S25_write(sflash_addr, sflash_wbuf, 8, sel);
+	Delay(1000);
+
+	sflash_wbuf[0] = 0;
+	sflash_wbuf[1] = 0;
+	sflash_wbuf[2] = 0;
+	sflash_wbuf[3] = 0;
+
+	printf("Read\r\n");
+	S25_read(sflash_addr, sflash_rbuf, 8, sel);
+
+	sprintf(str_buf, "SFlash = [%02x] [%02x] [%02x] [%02x]", sflash_rbuf[0],
+			sflash_rbuf[1], sflash_rbuf[2], sflash_rbuf[3]);
+
+#if _USE_TFTLCD_
+	BSP_LCD_DisplayStringAtLine(7, str_buf);
+#endif
+
+	printf(str_buf);
+	printf("\r\n");
+}
+#endif
+
+SRAM_HandleTypeDef dio_fmc;
+FMC_NORSRAM_TimingTypeDef SRAM_Timing;
+#define SRAM_MEMORY_WIDTH               FMC_NORSRAM_MEM_BUS_WIDTH_16
+
+#define SRAM_CONTINUOUS_CLOCK    FMC_CONTINUOUS_CLOCK_SYNC_ONLY
+//#define SRAM_CONTINUOUS_CLOCK    FMC_CONTINUOUS_CLOCK_SYNC_ASYNC
+
+#define SRAM_TIMEOUT     ((uint32_t)0xFFFF)
+
+void InitFMC_DIO(void) {
+	//return;
+	GPIO_InitTypeDef GPIO_Init_Structure;
+
+	hsram1.Instance = FMC_NORSRAM_DEVICE;
+	hsram1.Extended = FMC_NORSRAM_EXTENDED_DEVICE;
+
+	SRAM_Timing.AddressSetupTime = 2; //6;
+	SRAM_Timing.AddressHoldTime = 1;
+	SRAM_Timing.DataSetupTime = 20;
+	SRAM_Timing.BusTurnAroundDuration = 4;
+	SRAM_Timing.CLKDivision = 1;
+	SRAM_Timing.DataLatency = 15;
+
+	SRAM_Timing.AccessMode = FMC_ACCESS_MODE_A;
+
+	hsram1.Init.NSBank = FMC_NORSRAM_BANK1;
+	hsram1.Init.DataAddressMux = FMC_DATA_ADDRESS_MUX_DISABLE;
+	hsram1.Init.MemoryType = FMC_MEMORY_TYPE_SRAM;
+	hsram1.Init.MemoryDataWidth = FMC_NORSRAM_MEM_BUS_WIDTH_16;
+	hsram1.Init.BurstAccessMode = FMC_BURST_ACCESS_MODE_DISABLE;
+	hsram1.Init.WaitSignalPolarity = FMC_WAIT_SIGNAL_POLARITY_LOW;
+	hsram1.Init.WaitSignalActive = FMC_WAIT_TIMING_BEFORE_WS;
+	hsram1.Init.WriteOperation = FMC_WRITE_OPERATION_ENABLE;
+	hsram1.Init.WaitSignal = FMC_WAIT_SIGNAL_DISABLE;
+	hsram1.Init.ExtendedMode = FMC_EXTENDED_MODE_DISABLE;
+	hsram1.Init.AsynchronousWait = FMC_ASYNCHRONOUS_WAIT_DISABLE;
+	hsram1.Init.WriteBurst = FMC_WRITE_BURST_DISABLE;
+	hsram1.Init.ContinuousClock = FMC_CONTINUOUS_CLOCK_SYNC_ONLY;
+	hsram1.Init.WriteFifo = FMC_WRITE_FIFO_DISABLE;
+	hsram1.Init.PageSize = FMC_PAGE_SIZE_NONE;
+
+	/* Initialize the SRAM controller */
+	if (HAL_SRAM_Init(&hsram1, &SRAM_Timing, NULL) != HAL_OK) {
+		/* Initialization Error */
+		Error_Handler();
+	}
+
+}
+
+void InitFMC2_DIO(void) {
+	//return;
+	GPIO_InitTypeDef GPIO_Init_Structure;
+
+	hsram2.Instance = FMC_NORSRAM_DEVICE;
+	hsram2.Extended = FMC_NORSRAM_EXTENDED_DEVICE;
+
+//  SRAM_Timing.AddressSetupTime = 10;
+//  SRAM_Timing.AddressHoldTime = 10;
+//  SRAM_Timing.DataSetupTime = 10;
+//  SRAM_Timing.BusTurnAroundDuration = 4;
+//  SRAM_Timing.CLKDivision = 5;
+//  SRAM_Timing.DataLatency = 10;
+//  SRAM_Timing.AccessMode             = FMC_ACCESS_MODE_A;
+
+	SRAM_Timing.AddressSetupTime = 2; //6;
+	SRAM_Timing.AddressHoldTime = 1;
+	SRAM_Timing.DataSetupTime = 20;
+	SRAM_Timing.BusTurnAroundDuration = 4;
+	SRAM_Timing.CLKDivision = 1;
+	SRAM_Timing.DataLatency = 15;
+
+	hsram2.Instance = FMC_NORSRAM_DEVICE;
+	hsram2.Extended = FMC_NORSRAM_EXTENDED_DEVICE;
+	/* hsram2.Init */
+	//hsram2.Init.NSBank = FMC_NORSRAM_BANK1;
+	hsram2.Init.NSBank = FMC_NORSRAM_BANK2;
+	hsram2.Init.DataAddressMux = FMC_DATA_ADDRESS_MUX_DISABLE;
+	hsram2.Init.MemoryType = FMC_MEMORY_TYPE_SRAM;
+	hsram2.Init.MemoryDataWidth = FMC_NORSRAM_MEM_BUS_WIDTH_16;
+	hsram2.Init.BurstAccessMode = FMC_BURST_ACCESS_MODE_DISABLE;
+	hsram2.Init.WaitSignalPolarity = FMC_WAIT_SIGNAL_POLARITY_LOW;
+	hsram2.Init.WaitSignalActive = FMC_WAIT_TIMING_BEFORE_WS;
+	hsram2.Init.WriteOperation = FMC_WRITE_OPERATION_ENABLE;
+	hsram2.Init.WaitSignal = FMC_WAIT_SIGNAL_DISABLE;
+	hsram2.Init.ExtendedMode = FMC_EXTENDED_MODE_DISABLE;
+	hsram2.Init.AsynchronousWait = FMC_ASYNCHRONOUS_WAIT_DISABLE;
+	hsram2.Init.WriteBurst = FMC_WRITE_BURST_DISABLE;
+	hsram2.Init.ContinuousClock = FMC_CONTINUOUS_CLOCK_SYNC_ONLY;
+	hsram2.Init.WriteFifo = FMC_WRITE_FIFO_DISABLE;
+	hsram2.Init.PageSize = FMC_PAGE_SIZE_NONE;
+
+	/* Initialize the SRAM controller */
+	if (HAL_SRAM_Init(&hsram2, &SRAM_Timing, NULL) != HAL_OK) {
+		/* Initialization Error */
+		Error_Handler();
+	}
+}
+
+#if _USE_LASER_SENSOR
+unsigned int distance = 0;
+#define PACKET_HEAD				0x68
+#define PACKET_TAIL				0x16
+
+unsigned int gPkIndex = 0;
+unsigned int gPkCheck = 0;
+unsigned int gPacketCnt = 0;
+unsigned int gPackSize = 0;
+unsigned char gPackData[20] = { 0, };
+unsigned char address;
+unsigned char size;
+int yyy = 0;
+unsigned char Databuf[11];
+
+void ProcessLaserSensor(unsigned char rx_data) {
+	unsigned int val = 0;
+	unsigned char str_buf[64];
+	unsigned char ch1, ch2;
+	//printf("%x, ", rx_data);
+
+	switch (gPkIndex) {
+
+	case 0:
+		if (rx_data != PACKET_HEAD) //시작명령
+		{
+			gPkIndex = 0;
+
+			//printf("packet err %x\r\n", rx_data);
+
+		} else {
+			gPkIndex = 1;
+
+			Databuf[0] = rx_data;
+		}
+
+		break;
+
+	case 1: //주소
+		//Address
+		gPkIndex = 2;
+
+		gPkCheck += rx_data;
+
+		address = rx_data;
+		Databuf[1] = rx_data;
+		break;
+
+	case 2: //데이타 사이즈
+		//Size
+		gPackSize = rx_data - 3;
+		gPacketCnt = 0;  //데이타카운터 클리어
+		gPkIndex = 3;
+
+		gPkCheck += rx_data;
+
+		size = rx_data;
+		Databuf[2] = rx_data;
+		break;
+
+	case 3: //명령
+		//cmd
+		gPkIndex = 4;
+
+		gPkCheck += rx_data;
+
+		Databuf[3] = rx_data;
+		break;
+
+	case 4: //데이타
+		//data
+		if (gPacketCnt >= gPackSize - 1) {
+			gPkIndex = 5;
+		}
+
+		gPackData[gPacketCnt] = rx_data;  //첫번째 데이타읽기
+		gPacketCnt++;                     //데이타카운터 증가
+
+		gPkCheck += rx_data;
+
+		Databuf[4] = rx_data;
+		break;
+
+	case 5: //데이타
+		//check sum1
+		gPkIndex = 6;
+
+		gPackData[gPacketCnt] = rx_data; //두번째 데이타읽기
+		gPkCheck += rx_data;
+
+		ch1 = rx_data;
+
+		Databuf[5] = rx_data;
+		break;
+
+	case 6:
+		//check sum2
+		gPkIndex = 7;
+
+		gPackData[gPacketCnt + 1] = rx_data;
+		gPkCheck += rx_data;
+
+		ch2 = rx_data;
+
+		Databuf[6] = rx_data;
+		break;
+
+	case 7:
+		//tail
+
+		if (rx_data == PACKET_TAIL) {
+			distance = gPackData[0] | gPackData[1] << 8;
+			//sprintf(str_buf, "Laser Distance : %.2f mm (%x, %0x, %0x)", distance/100.0,  gPackData[gPacketCnt],  gPackData[gPacketCnt+1], gPkCheck);
+
+			sprintf(str_buf,
+					"Laser Distance : %.2f mm (%02x, %02x, %02x)  %d  %d  %d  ",
+					distance / 100.0, ch1, ch2, gPkCheck, address, size, yyy++);
+			BSP_LCD_DisplayStringAtLine(20, str_buf);
+
+			sprintf(str_buf, "  %d  %d  %d  %d  %d  %d  %d    ", Databuf[0],
+					Databuf[1], Databuf[2], Databuf[3], Databuf[4], Databuf[5],
+					Databuf[6]);
+			BSP_LCD_DisplayStringAtLine(22, str_buf);
+		} else {
+
+		}
+
+		gPkIndex = 0;
+		gPkCheck = 0;
+		break;
+	}
+
+}
+
+#define CMD_READ_DISTANCE	0x00
+void request_distance() {
+	unsigned char address = 0xff;
+	unsigned int cmd_size = 3;
+	unsigned int check = 0;
+	unsigned char cmd_buf[20] = { PACKET_HEAD, 0xff, 0x03, 0x00, 0x02, 0x01, PACKET_TAIL };
+	cmd_buf[1] = address;
+	cmd_buf[2] = cmd_size;
+	cmd_buf[3] = CMD_READ_DISTANCE;
+
+	for (int i = 0; i < cmd_size; i++) {
+		check += cmd_buf[1 + i];
+	}
+
+	cmd_buf[cmd_size + 1] = check & 0xff;
+	cmd_buf[cmd_size + 2] = check >> 8;
+
+	RS485_TxEnable();
+	Delay_us(50);
+	HAL_UART_Transmit(&huart1, cmd_buf, cmd_size + 4, 10000);
+	Delay_us(50);
+
+	// 송신 완료 확인 후 수신 모드로 복귀
+	while(__HAL_UART_GET_FLAG(&huart1, UART_FLAG_TC) == RESET);
+
+	RS485_RxEnable();
+}
+
+#endif
+
+
+
+
+// SM30BL 가속도 및 위치 동시 제어 함수
+// acc: 1 ~ 254 (0은 가속도 제어 없음)
+// position: 0 ~ 4095
+// time: 목표 위치까지 도달 시간 (단위: ms)
+// speed: 목표 속도
+void SM30BL_WritePosEx(uint8_t id, uint8_t acc, uint16_t position, uint16_t time, uint16_t speed) {
+    uint8_t packet[16];
+    uint8_t checksum = 0;
+
+    packet[0] = 0xFF; // Header
+    packet[1] = 0xFF; // Header
+    packet[2] = id;   // ID
+    packet[3] = 0x0A; // Length (기존 9에서 10으로 증가: Acc 추가됨)
+    packet[4] = 0x03; // Instruction: WRITE DATA
+    packet[5] = 0x29; // 시작 주소: 41 (Acceleration)
+
+    packet[6] = acc;                    // [41] 가속도
+    packet[7] = position & 0xFF;        // [42] 위치 Low (센서의 gPackData[0]과 같은 원리)
+    packet[8] = (position >> 8) & 0xFF; // [43] 위치 High (센서의 gPackData[1]과 같은 원리)
+    packet[9] = time & 0xFF;            // [44] 시간 Low
+    packet[10] = (time >> 8) & 0xFF;    // [45] 시간 High
+    packet[11] = speed & 0xFF;          // [46] 속도 Low
+    packet[12] = (speed >> 8) & 0xFF;   // [47] 속도 High
+
+    // 체크섬 계산 부분을 좀 더 명확하게 변경
+    uint32_t sum = 0;
+    for (int i = 2; i < 13; i++) {
+        sum += packet[i];
+    }
+    packet[13] = ~(uint8_t)(sum & 0xFF);
+
+    // RS485 송신 모드 활성화 (GPIO)
+    RS485_TxEnable();
+    Delay_us(50);
+    HAL_UART_Transmit(&huart1, packet, 14, 10);
+
+    // 송신 완료 확인 후 수신 모드로 복귀
+    while(__HAL_UART_GET_FLAG(&huart1, UART_FLAG_TC) == RESET);
+    RS485_RxEnable();
+    Delay_us(50);
+}
+
+// 현재 위치와 토크를 읽어오는 함수
+void SM30BL_ReadStatus(uint8_t id) {
+    uint8_t tx_packet[8];
+    uint8_t checksum = 0;
+
+    tx_packet[0] = 0xFF;
+    tx_packet[1] = 0xFF;
+    tx_packet[2] = id;
+    tx_packet[3] = 0x04; // Length: 주소(1) + 읽을길이(1) + 체크섬(1) + 명령어(1) = 4
+    tx_packet[4] = 0x02; // Instruction: READ DATA
+
+    tx_packet[5] = 56; // 시작 주소: 56 (Present Load/Torque부터 읽기 시작)
+    tx_packet[6] = 0x06; // 읽을 바이트 수: 6바이트
+
+    // 체크섬 계산
+    for (int i = 2; i < 7; i++) {
+        checksum += tx_packet[i];
+    }
+    tx_packet[7] = ~checksum;
+
+    // RS485 송신
+    RS485_TxEnable();
+    Delay_us(50);
+    HAL_UART_Transmit(&huart1, tx_packet, 8, 10);
+    while(__HAL_UART_GET_FLAG(&huart1, UART_FLAG_TC) == RESET);
+
+    // 수신 모드로 전환하여 응답 대기
+    RS485_RxEnable();
+    Delay_us(50);
+}
+
+void SM30BL_SetReturnLevel(uint8_t id, uint8_t level) {
+    uint8_t packet[8];
+    uint8_t checksum = 0;
+
+    packet[0] = 0xFF;
+    packet[1] = 0xFF;
+    packet[2] = id;
+    packet[3] = 0x04; // Length
+    packet[4] = 0x03; // Instruction: WRITE DATA
+    packet[5] = 8;   // Address: Status Return Level
+    //Value 0: Read 및 Ping 명령을 제외하고 응답 패킷을 보내지 않음 (우리가 원하는 값)
+    //Value 1: 모든 명령에 대해 응답 패킷을 보냄 (현재 상태)
+    packet[6] = level;
+
+    for (int i = 2; i < 7; i++) {
+        checksum += packet[i];
+    }
+    packet[7] = ~checksum;
+
+    RS485_TxEnable();
+    Delay_us(50);
+    HAL_UART_Transmit(&huart1, packet, 8, 10);
+    while(__HAL_UART_GET_FLAG(&huart1, UART_FLAG_TC) == RESET);
+    RS485_RxEnable();
+    Delay_us(50);
+}
+
+int main(void) {
+	union RWDat {
+		int DWord;
+		short Word;
+		char Byte[4];
+	} Dat;
+	int i, j, k;
+
+	unsigned char test_buf[64];
+	int cnt = 0;
+	unsigned char buffer[4] = { 0, 1, 2, 3 };
+	char str_buf[300];
+	int x, y;
+
+	long ecn_val1 = 1;
+	long ecn_val2 = 1;
+	int flag = 0;
+	int sw_flag = 0;
+	unsigned int adc_value = 0;
+	int res = 0;
+	unsigned int test_cnt = 0;
+
+	unsigned char Wsram_data = 0;
+	unsigned char Rsram_data = 0;
+	unsigned char Rsram_data1 = 0;
+
+	/* MCU Configuration--------------------------------------------------------*/
+	MPU_Config();
+
+	SCB_EnableICache();
+	SCB_EnableDCache();
+	SCB_DisableDCache();
+
+	/* Reset of all peripherals, Initializes the Flash interface and the Systick. */
+	HAL_Init();
+
+	/* Configure the system clock */
+	SystemClock_Config();
+
+	/* Initialize all configured peripherals */
+	MX_GPIO_Init();
+
+#if _USE_UART_DMA
+	MX_DMA_Init();
+#endif
+
+	MX_LWIP_Init();
+	MX_DMA2D_Init();
+	MX_LTDC_Init();
+	//MX_ADC1_Init();
+	MX_ADC3_Init();
+	MX_I2C1_Init();
+	//MX_SPI5_Init();
+	MX_SPI6_Init();
+	MX_USART1_UART_Init();
+	MX_USART2_UART_Init();
+	MX_USART3_UART_Init();
+
+	MX_RTC_Init();
+
+	MX_TIM2_Init();
+	MX_TIM3_Init();
+
+	MX_TIM13_Init();
+	MX_TIM14_Init();
+	MX_FATFS_Init();
+	MX_USB_HOST_Init();
+
+	MX_TIM6_Init();
+	MX_TIM7_Init();
+	HAL_TIM_Base_Stop(&htim7);
+
+#if _USE_TFTLCD_
+	BSP_LCD_Init();
+
+	BSP_LCD_LayerDefaultInit(1, LCD_FRAME_BUFFER_LAYER0);
+	/* Set Foreground Layer */
+	BSP_LCD_SelectLayer(1);
+	/* Clear the LCD */
+	BSP_LCD_Clear(FILE_COLOR);
+	//BSP_LCD_Clear(LCD_COLOR_RED);
+	//BSP_LCD_SetColorKeying(1, LCD_COLOR_RED);
+	BSP_LCD_SetLayerVisible(1, ENABLE);
+	BSP_LCD_SelectLayer(1);
+
+	BSP_LCD_DisplayOn();
+
+	BSP_LCD_DrawRect(0, 0, LCD_WIDTH - 1, LCD_HEIGHT - 1);
+	LcdBackLightOn();
+
+	//BSP_LCD_DisplayStringAtLine(1, " STM32H743. - LTDC (1024x768 @60hz) Test");
+#endif
+
+#if _USE_SFLASH_
+	S25_SFlashInit();
+	//HAL_Delay(2000);
+	//SflahTest(0);
+#endif
+
+#if _USE_TOUCH_
+	MX_SPI5_Init();
+	AR1020_CS_INIT(); AR1020_INT_INIT(); AR1020_SpiInit();
+
+	DisableTouch();
+	Delay(50);
+	EnableTouch();
+
+	u8 ver_buf[8];
+	GetVersion(ver_buf);
+	//sprintf(str_buf, "AR1020 Ver %d", ver_buf[0]);
+	//BSP_LCD_DisplayStringAtLine(3, str_buf);
+#endif
+
+#if _USE_ENCODER_
+	HAL_TIM_Encoder_Start(&htim2, TIM_CHANNEL_1 | TIM_CHANNEL_2);
+	HAL_TIM_Encoder_Start(&htim3, TIM_CHANNEL_1 | TIM_CHANNEL_2);
+#endif
+
+	Led1Off();
+
+	MX_FATFS_Init();
+	MX_USB_HOST_Init();
+
+#if _USE_DIO_
+	InitFMC_DIO();
+	InitFMC2_DIO();
+#endif
+
+#if _USE_W5300_
+	_InitW5300();
+	wizchip_getnetinfo(&gWIZNETINFO);
+
+	//sprintf(str_buf, "W5300 IP address : %d.%d.%d.%d",gWIZNETINFO.ip[0],gWIZNETINFO.ip[1],gWIZNETINFO.ip[2],gWIZNETINFO.ip[3]);
+	//BSP_LCD_DisplayStringAtLine(4, str_buf);
+#endif
+
+	//UART_INT_START1();
+	UART_INT_START2();
+	//UART_INT_START3();
+
+#if _USE_UART_DMA
+	HAL_UART_Receive_DMA(&huart1, uart1_rx_dma_buf, DMA_BUF_SIZE);
+	HAL_UART_Receive_DMA(&huart3, uart3_rx_dma_buf, DMA_BUF_SIZE);
+#else
+	UART_INT_START1();
+	UART_INT_START3();
+#endif
+	ComDataBufClear1();
+	ComDataBufClear3();
+
+	HAL_Delay(2000);
+
+	//HAL_TIM_Base_Start_IT(&htim6);
+	HAL_TIM_Base_Start_IT(&htim7);
+
+	//백업램 사용
+	bkSRAM_Init();
+
+
+
+
+
+
+	while (1) {
+		TimeDisplay();
+
+
+	}
+
+
+
+
+
+
+
+}
+
+
+
+/**
+ * @brief System Clock Configuration
+ * @retval None
+ */
+void SystemClock_Config() {  //크리스탈 25mhz
+
+	RCC_OscInitTypeDef RCC_OscInitStruct = { 0 };
+	RCC_ClkInitTypeDef RCC_ClkInitStruct = { 0 };
+
+	/** Supply configuration update enable
+	 */
+	HAL_PWREx_ConfigSupply(PWR_LDO_SUPPLY);
+
+	/** Configure the main internal regulator output voltage
+	 */
+	__HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
+
+	while (!__HAL_PWR_GET_FLAG(PWR_FLAG_VOSRDY)) {
+	}
+
+	__HAL_RCC_SYSCFG_CLK_ENABLE();
+	__HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE0);
+
+	while (!__HAL_PWR_GET_FLAG(PWR_FLAG_VOSRDY)) {
+	}
+
+	HAL_PWR_EnableBkUpAccess();
+	__HAL_RCC_LSEDRIVE_CONFIG(RCC_LSEDRIVE_HIGH);
+
+	/** Initializes the RCC Oscillators according to the specified parameters
+	 * in the RCC_OscInitTypeDef structure.
+	 */
+	RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI48
+			| RCC_OSCILLATORTYPE_HSI | RCC_OSCILLATORTYPE_LSE
+			| RCC_OSCILLATORTYPE_HSE;
+	RCC_OscInitStruct.HSEState = RCC_HSE_ON;
+	RCC_OscInitStruct.HSIState = RCC_HSI_DIV1;
+	RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+	RCC_OscInitStruct.LSEState = RCC_LSE_ON;
+	RCC_OscInitStruct.HSI48State = RCC_HSI48_ON;
+	RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+	RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSE;
+	RCC_OscInitStruct.PLL.PLLM = 5;
+	RCC_OscInitStruct.PLL.PLLN = 192;
+	RCC_OscInitStruct.PLL.PLLP = 2;
+	RCC_OscInitStruct.PLL.PLLQ = 3;
+	RCC_OscInitStruct.PLL.PLLR = 2;
+	RCC_OscInitStruct.PLL.PLLRGE = RCC_PLL1VCIRANGE_2;
+	RCC_OscInitStruct.PLL.PLLVCOSEL = RCC_PLL1VCOWIDE;
+	RCC_OscInitStruct.PLL.PLLFRACN = 0;
+	if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK) {
+		Error_Handler();
+	}
+
+	/** Initializes the CPU, AHB and APB buses clocks
+	 */
+	RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK
+			| RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2 | RCC_CLOCKTYPE_D3PCLK1
+			| RCC_CLOCKTYPE_D1PCLK1;
+	RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
+	RCC_ClkInitStruct.SYSCLKDivider = RCC_SYSCLK_DIV1;
+	RCC_ClkInitStruct.AHBCLKDivider = RCC_HCLK_DIV2;
+	RCC_ClkInitStruct.APB3CLKDivider = RCC_APB3_DIV2;
+	RCC_ClkInitStruct.APB1CLKDivider = RCC_APB1_DIV2;
+	RCC_ClkInitStruct.APB2CLKDivider = RCC_APB2_DIV2;
+	RCC_ClkInitStruct.APB4CLKDivider = RCC_APB4_DIV2;
+
+	if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_4) != HAL_OK) {
+		Error_Handler();
+	}
+}
+
+
+//void SystemClock_Config()  //크리스탈 8mhz
+//{
+////8Mhz
+//  RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+//  RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+//  /** Supply configuration update enable
+//  */
+//  HAL_PWREx_ConfigSupply(PWR_LDO_SUPPLY);
+//  /** Configure the main internal regulator output voltage
+//  */
+//  __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
+//  while(!__HAL_PWR_GET_FLAG(PWR_FLAG_VOSRDY)) {}
+//  __HAL_RCC_SYSCFG_CLK_ENABLE();
+//  __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE0);
+//  while(!__HAL_PWR_GET_FLAG(PWR_FLAG_VOSRDY)) {}
+//  /** Configure LSE Drive Capability
+//  */
+//  HAL_PWR_EnableBkUpAccess();
+//  __HAL_RCC_LSEDRIVE_CONFIG(RCC_LSEDRIVE_LOW);
+//  /** Initializes the RCC Oscillators according to the specified parameters
+//  * in the RCC_OscInitTypeDef structure.
+//  */
+//  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI48|RCC_OSCILLATORTYPE_HSI
+//                              |RCC_OSCILLATORTYPE_LSE;
+//  RCC_OscInitStruct.LSEState = RCC_LSE_ON;
+//  RCC_OscInitStruct.HSIState = RCC_HSI_DIV1;
+//  RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+//  RCC_OscInitStruct.HSI48State = RCC_HSI48_ON;
+//  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+//  RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI;
+//  RCC_OscInitStruct.PLL.PLLM = 4;
+//  RCC_OscInitStruct.PLL.PLLN = 60;
+//  RCC_OscInitStruct.PLL.PLLP = 2;
+//  RCC_OscInitStruct.PLL.PLLQ = 2;
+//  RCC_OscInitStruct.PLL.PLLR = 2;
+//  RCC_OscInitStruct.PLL.PLLRGE = RCC_PLL1VCIRANGE_3;
+//  RCC_OscInitStruct.PLL.PLLVCOSEL = RCC_PLL1VCOWIDE;
+//  RCC_OscInitStruct.PLL.PLLFRACN = 0;
+//  if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+//  {
+//    Error_Handler();
+//  }
+//  /** Initializes the CPU, AHB and APB buses clocks
+//  */
+//  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
+//                              |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2
+//                              |RCC_CLOCKTYPE_D3PCLK1|RCC_CLOCKTYPE_D1PCLK1;
+//  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
+//  RCC_ClkInitStruct.SYSCLKDivider = RCC_SYSCLK_DIV1;
+//  RCC_ClkInitStruct.AHBCLKDivider = RCC_HCLK_DIV2;
+//  RCC_ClkInitStruct.APB3CLKDivider = RCC_APB3_DIV2;
+//  RCC_ClkInitStruct.APB1CLKDivider = RCC_APB1_DIV2;
+//  RCC_ClkInitStruct.APB2CLKDivider = RCC_APB2_DIV2;
+//  RCC_ClkInitStruct.APB4CLKDivider = RCC_APB4_DIV2;
+//  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_4) != HAL_OK)
+//  {
+//    Error_Handler();
+//  }
+//}
+
+
+
+
+/**
+ * @brief ADC1 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_ADC1_Init(void) {
+
+	/* USER CODE BEGIN ADC1_Init 0 */
+
+	/* USER CODE END ADC1_Init 0 */
+
+	ADC_MultiModeTypeDef multimode = { 0 };
+	ADC_ChannelConfTypeDef sConfig = { 0 };
+
+	/* USER CODE BEGIN ADC1_Init 1 */
+
+	/* USER CODE END ADC1_Init 1 */
+
+	/** Common config
+	 */
+	hadc1.Instance = ADC1;
+	hadc1.Init.ClockPrescaler = ADC_CLOCK_ASYNC_DIV1;
+	hadc1.Init.Resolution = ADC_RESOLUTION_12B;
+	hadc1.Init.ScanConvMode = ADC_SCAN_DISABLE;
+	hadc1.Init.EOCSelection = ADC_EOC_SINGLE_CONV;
+	hadc1.Init.LowPowerAutoWait = DISABLE;
+	hadc1.Init.ContinuousConvMode = DISABLE;
+	hadc1.Init.NbrOfConversion = 1;
+	hadc1.Init.DiscontinuousConvMode = DISABLE;
+	hadc1.Init.ExternalTrigConv = ADC_SOFTWARE_START;
+	hadc1.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_NONE;
+	hadc1.Init.ConversionDataManagement = ADC_CONVERSIONDATA_DR;
+	hadc1.Init.Overrun = ADC_OVR_DATA_PRESERVED;
+	hadc1.Init.LeftBitShift = ADC_LEFTBITSHIFT_NONE;
+	hadc1.Init.OversamplingMode = DISABLE;
+	if (HAL_ADC_Init(&hadc1) != HAL_OK) {
+		Error_Handler();
+	}
+
+	/** Configure the ADC multi-mode
+	 */
+	multimode.Mode = ADC_MODE_INDEPENDENT;
+	if (HAL_ADCEx_MultiModeConfigChannel(&hadc1, &multimode) != HAL_OK) {
+		Error_Handler();
+	}
+
+	/** Configure Regular Channel
+	 */
+	sConfig.Channel = ADC_CHANNEL_12;
+	sConfig.Rank = ADC_REGULAR_RANK_1;
+	sConfig.SamplingTime = ADC_SAMPLETIME_1CYCLE_5;
+	sConfig.SingleDiff = ADC_SINGLE_ENDED;
+	sConfig.OffsetNumber = ADC_OFFSET_NONE;
+	sConfig.Offset = 0;
+	sConfig.OffsetSignedSaturation = DISABLE;
+	if (HAL_ADC_ConfigChannel(&hadc1, &sConfig) != HAL_OK) {
+		Error_Handler();
+	}
+	/* USER CODE BEGIN ADC1_Init 2 */
+
+	/* USER CODE END ADC1_Init 2 */
+
+}
+
+/**
+ * @brief ADC3 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_ADC3_Init(void) {
+
+	ADC_ChannelConfTypeDef sConfig = { 0 };
+
+	/* ADC Periph clock enable */
+	__HAL_RCC_ADC3_CLK_ENABLE();
+	/* ADC Periph interface clock configuration */
+	__HAL_RCC_ADC_CONFIG(RCC_ADCCLKSOURCE_CLKP);
+
+	/*##-1- Configure the ADC peripheral #######################################*/
+	hadc3.Instance = ADC3;
+
+	if (HAL_ADC_DeInit(&hadc3) != HAL_OK) {
+		/* ADC de-initialization Error */
+	}
+
+	hadc3.Init.ClockPrescaler = ADC_CLOCK_ASYNC_DIV2; /* Asynchronous clock mode, input ADC clock divided by 2*/
+	hadc3.Init.Resolution = ADC_RESOLUTION_16B; /* 16-bit resolution for converted data */
+	hadc3.Init.ScanConvMode = ENABLE; //DISABLE;                       /* Sequencer disabled (ADC conversion on only 1 channel: channel set on rank 1) */
+	hadc3.Init.EOCSelection = ADC_EOC_SINGLE_CONV; /* EOC flag picked-up to indicate conversion end */
+	hadc3.Init.LowPowerAutoWait = DISABLE; /* Auto-delayed conversion feature disabled */
+	hadc3.Init.ContinuousConvMode = ENABLE; /* Continuous mode disabled to have only 1 conversion at each conversion trig */
+	hadc3.Init.NbrOfConversion = 2; /* Parameter discarded because sequencer is disabled */
+	hadc3.Init.DiscontinuousConvMode = ENABLE; /* Parameter discarded because sequencer is disabled */
+	hadc3.Init.NbrOfDiscConversion = 1; /* Parameter discarded because sequencer is disabled */
+	hadc3.Init.ExternalTrigConv = ADC_SOFTWARE_START; /* Software start to trig the 1st conversion manually, without external event */
+	hadc3.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_NONE; /* Parameter discarded because software trigger chosen */
+	hadc3.Init.ConversionDataManagement = ADC_CONVERSIONDATA_DR; /* Regular Conversion data stored in DR register only */
+	hadc3.Init.Overrun = ADC_OVR_DATA_OVERWRITTEN; /* DR register is overwritten with the last conversion result in case of overrun */
+	hadc3.Init.OversamplingMode = DISABLE; /* No oversampling */
+	if (HAL_ADC_Init(&hadc3) != HAL_OK) {
+	}
+
+	/* ### - 2 - Start calibration ############################################ */
+	if (HAL_ADCEx_Calibration_Start(&hadc3, ADC_CALIB_OFFSET, ADC_SINGLE_ENDED)
+			!= HAL_OK) {
+	}
+
+	/*##-2- Configure ADC regular channel ######################################*/
+	sConfig.SamplingTime = ADC_SAMPLETIME_64CYCLES_5; /* Sampling time (number of clock cycles unit) */
+	sConfig.SingleDiff = ADC_SINGLE_ENDED; /* Single-ended input channel */
+	sConfig.OffsetNumber = ADC_OFFSET_NONE; /* No offset subtraction */
+	sConfig.Offset = 0; /* Parameter discarded because offset correction is disabled */
+
+	sConfig.Channel = ADC_CHANNEL_0;
+	sConfig.Rank = ADC_REGULAR_RANK_1;
+
+	if (HAL_ADC_ConfigChannel(&hadc3, &sConfig) != HAL_OK) {
+
+	}
+	sConfig.Channel = ADC_CHANNEL_TEMPSENSOR; /* Sampled channel number */
+	sConfig.Rank = ADC_REGULAR_RANK_2; /* Rank of sampled channel number ADCx_CHANNEL */
+	if (HAL_ADC_ConfigChannel(&hadc3, &sConfig) != HAL_OK) {
+		;
+	}
+
+	//HAL_ADC_Start(&hadc3);
+
+}
+
+/**
+ * @brief DMA2D Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_DMA2D_Init(void) {
+
+	/* USER CODE BEGIN DMA2D_Init 0 */
+
+	/* USER CODE END DMA2D_Init 0 */
+
+	/* USER CODE BEGIN DMA2D_Init 1 */
+
+	/* USER CODE END DMA2D_Init 1 */
+	hdma2d.Instance = DMA2D;
+	hdma2d.Init.Mode = DMA2D_M2M;
+	hdma2d.Init.ColorMode = DMA2D_OUTPUT_RGB565;
+	hdma2d.Init.OutputOffset = 0;
+	hdma2d.LayerCfg[1].InputOffset = 0;
+	hdma2d.LayerCfg[1].InputColorMode = DMA2D_INPUT_RGB565;
+	hdma2d.LayerCfg[1].AlphaMode = DMA2D_NO_MODIF_ALPHA;
+	hdma2d.LayerCfg[1].InputAlpha = 0;
+	hdma2d.LayerCfg[1].AlphaInverted = DMA2D_REGULAR_ALPHA;
+	hdma2d.LayerCfg[1].RedBlueSwap = DMA2D_RB_REGULAR;
+	hdma2d.LayerCfg[1].ChromaSubSampling = DMA2D_NO_CSS;
+	if (HAL_DMA2D_Init(&hdma2d) != HAL_OK) {
+		Error_Handler();
+	}
+	if (HAL_DMA2D_ConfigLayer(&hdma2d, 1) != HAL_OK) {
+		Error_Handler();
+	}
+	/* USER CODE BEGIN DMA2D_Init 2 */
+
+	/* USER CODE END DMA2D_Init 2 */
+
+}
+
+/**
+ * @brief I2C1 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_I2C1_Init(void) {
+
+	/* USER CODE BEGIN I2C1_Init 0 */
+
+	/* USER CODE END I2C1_Init 0 */
+
+	/* USER CODE BEGIN I2C1_Init 1 */
+
+	/* USER CODE END I2C1_Init 1 */
+	hi2c1.Instance = I2C1;
+	hi2c1.Init.Timing = 0x107075B0;
+	hi2c1.Init.OwnAddress1 = 0;
+	hi2c1.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
+	hi2c1.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
+	hi2c1.Init.OwnAddress2 = 0;
+	hi2c1.Init.OwnAddress2Masks = I2C_OA2_NOMASK;
+	hi2c1.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
+	hi2c1.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
+	if (HAL_I2C_Init(&hi2c1) != HAL_OK) {
+		Error_Handler();
+	}
+
+	/** Configure Analogue filter
+	 */
+	if (HAL_I2CEx_ConfigAnalogFilter(&hi2c1, I2C_ANALOGFILTER_ENABLE)
+			!= HAL_OK) {
+		Error_Handler();
+	}
+
+	/** Configure Digital filter
+	 */
+	if (HAL_I2CEx_ConfigDigitalFilter(&hi2c1, 0) != HAL_OK) {
+		Error_Handler();
+	}
+	/* USER CODE BEGIN I2C1_Init 2 */
+
+	/* USER CODE END I2C1_Init 2 */
+
+}
+
+/**
+ * @brief LTDC Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_LTDC_Init(void) {
+
+	/* USER CODE BEGIN LTDC_Init 0 */
+
+	/* USER CODE END LTDC_Init 0 */
+
+	LTDC_LayerCfgTypeDef pLayerCfg = { 0 };
+	LTDC_LayerCfgTypeDef pLayerCfg1 = { 0 };
+
+	/* USER CODE BEGIN LTDC_Init 1 */
+
+	/* USER CODE END LTDC_Init 1 */
+	hltdc.Instance = LTDC;
+	hltdc.Init.HSPolarity = LTDC_HSPOLARITY_AL;
+	hltdc.Init.VSPolarity = LTDC_VSPOLARITY_AL;
+	hltdc.Init.DEPolarity = LTDC_DEPOLARITY_AL;
+	hltdc.Init.PCPolarity = LTDC_PCPOLARITY_IPC;
+	hltdc.Init.HorizontalSync = 7;
+	hltdc.Init.VerticalSync = 3;
+	hltdc.Init.AccumulatedHBP = 14;
+	hltdc.Init.AccumulatedVBP = 5;
+	hltdc.Init.AccumulatedActiveW = 654;
+	hltdc.Init.AccumulatedActiveH = 485;
+	hltdc.Init.TotalWidth = 660;
+	hltdc.Init.TotalHeigh = 487;
+	hltdc.Init.Backcolor.Blue = 0;
+	hltdc.Init.Backcolor.Green = 0;
+	hltdc.Init.Backcolor.Red = 0;
+	if (HAL_LTDC_Init(&hltdc) != HAL_OK) {
+		Error_Handler();
+	}
+	pLayerCfg.WindowX0 = 0;
+	pLayerCfg.WindowX1 = 0;
+	pLayerCfg.WindowY0 = 0;
+	pLayerCfg.WindowY1 = 0;
+	pLayerCfg.PixelFormat = LTDC_PIXEL_FORMAT_ARGB8888;
+	pLayerCfg.Alpha = 0;
+	pLayerCfg.Alpha0 = 0;
+	pLayerCfg.BlendingFactor1 = LTDC_BLENDING_FACTOR1_CA;
+	pLayerCfg.BlendingFactor2 = LTDC_BLENDING_FACTOR2_CA;
+	pLayerCfg.FBStartAdress = 0;
+	pLayerCfg.ImageWidth = 0;
+	pLayerCfg.ImageHeight = 0;
+	pLayerCfg.Backcolor.Blue = 0;
+	pLayerCfg.Backcolor.Green = 0;
+	pLayerCfg.Backcolor.Red = 0;
+	if (HAL_LTDC_ConfigLayer(&hltdc, &pLayerCfg, 0) != HAL_OK) {
+		Error_Handler();
+	}
+	pLayerCfg1.WindowX0 = 0;
+	pLayerCfg1.WindowX1 = 0;
+	pLayerCfg1.WindowY0 = 0;
+	pLayerCfg1.WindowY1 = 0;
+	pLayerCfg1.PixelFormat = LTDC_PIXEL_FORMAT_ARGB8888;
+	pLayerCfg1.Alpha = 0;
+	pLayerCfg1.Alpha0 = 0;
+	pLayerCfg1.BlendingFactor1 = LTDC_BLENDING_FACTOR1_CA;
+	pLayerCfg1.BlendingFactor2 = LTDC_BLENDING_FACTOR2_CA;
+	pLayerCfg1.FBStartAdress = 0;
+	pLayerCfg1.ImageWidth = 0;
+	pLayerCfg1.ImageHeight = 0;
+	pLayerCfg1.Backcolor.Blue = 0;
+	pLayerCfg1.Backcolor.Green = 0;
+	pLayerCfg1.Backcolor.Red = 0;
+	if (HAL_LTDC_ConfigLayer(&hltdc, &pLayerCfg1, 1) != HAL_OK) {
+		Error_Handler();
+	}
+	/* USER CODE BEGIN LTDC_Init 2 */
+
+	/* USER CODE END LTDC_Init 2 */
+
+}
+
+/**
+ * @brief RTC Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_RTC_Init(void) {
+
+	/* USER CODE BEGIN RTC_Init 0 */
+
+	/* USER CODE END RTC_Init 0 */
+
+	/* USER CODE BEGIN RTC_Init 1 */
+
+	/* USER CODE END RTC_Init 1 */
+
+	/** Initialize RTC Only
+	 */
+	hrtc.Instance = RTC;
+	hrtc.Init.HourFormat = RTC_HOURFORMAT_24;
+	hrtc.Init.AsynchPrediv = 0x7F;
+	hrtc.Init.SynchPrediv = 0xFF;
+	hrtc.Init.OutPut = RTC_OUTPUT_DISABLE;
+	hrtc.Init.OutPutPolarity = RTC_OUTPUT_POLARITY_HIGH;
+	hrtc.Init.OutPutType = RTC_OUTPUT_TYPE_OPENDRAIN;
+	hrtc.Init.OutPutRemap = RTC_OUTPUT_REMAP_NONE;
+	if (HAL_RTC_Init(&hrtc) != HAL_OK) {
+		Error_Handler();
+	}
+	/* USER CODE BEGIN RTC_Init 2 */
+
+//  RTC_TimeTypeDef sTime = {0};
+//  sTime.Hours = 0x10;
+//  sTime.Minutes = 0x0;
+//  sTime.Seconds = 0x0;
+//  sTime.DayLightSaving = RTC_DAYLIGHTSAVING_NONE;
+//  sTime.StoreOperation = RTC_STOREOPERATION_RESET;
+//  if (HAL_RTC_SetTime(&hrtc, &sTime, RTC_FORMAT_BCD) != HAL_OK)
+//  {
+//    Error_Handler();
+//  }
+	/* USER CODE END RTC_Init 2 */
+
+}
+
+/**
+ * @brief SPI5 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_SPI5_Init(void) {
+
+	/* USER CODE BEGIN SPI5_Init 0 */
+
+	/* USER CODE END SPI5_Init 0 */
+
+	/* USER CODE BEGIN SPI5_Init 1 */
+
+	/* USER CODE END SPI5_Init 1 */
+	/* SPI5 parameter configuration*/
+	hspi5.Instance = SPI5;
+	hspi5.Init.Mode = SPI_MODE_MASTER;
+	hspi5.Init.Direction = SPI_DIRECTION_2LINES;
+	hspi5.Init.DataSize = SPI_DATASIZE_8BIT;
+	hspi5.Init.CLKPolarity = SPI_POLARITY_LOW;
+	hspi5.Init.CLKPhase = SPI_PHASE_2EDGE;
+	hspi5.Init.NSS = SPI_NSS_SOFT;
+	hspi5.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_64;
+	hspi5.Init.FirstBit = SPI_FIRSTBIT_MSB;
+	hspi5.Init.TIMode = SPI_TIMODE_DISABLE;
+	hspi5.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
+	hspi5.Init.CRCPolynomial = 0x7;
+	hspi5.Init.NSSPMode = SPI_NSS_PULSE_ENABLE; //-------------------------
+	hspi5.Init.NSSPolarity = SPI_NSS_POLARITY_LOW;
+	hspi5.Init.FifoThreshold = SPI_FIFO_THRESHOLD_01DATA;
+	hspi5.Init.TxCRCInitializationPattern =
+			SPI_CRC_INITIALIZATION_ALL_ZERO_PATTERN;
+	hspi5.Init.RxCRCInitializationPattern =
+			SPI_CRC_INITIALIZATION_ALL_ZERO_PATTERN;
+	hspi5.Init.MasterSSIdleness = SPI_MASTER_SS_IDLENESS_00CYCLE;
+	hspi5.Init.MasterInterDataIdleness = SPI_MASTER_INTERDATA_IDLENESS_00CYCLE;
+	hspi5.Init.MasterReceiverAutoSusp = SPI_MASTER_RX_AUTOSUSP_DISABLE;
+	hspi5.Init.MasterKeepIOState = SPI_MASTER_KEEP_IO_STATE_DISABLE;
+	hspi5.Init.IOSwap = SPI_IO_SWAP_DISABLE;
+	if (HAL_SPI_Init(&hspi5) != HAL_OK) {
+		Error_Handler();
+	}
+	/* USER CODE BEGIN SPI5_Init 2 */
+
+	/* USER CODE END SPI5_Init 2 */
+
+}
+
+/**
+ * @brief SPI6 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_SPI6_Init(void) {
+
+	/* USER CODE BEGIN SPI6_Init 0 */
+
+	/* USER CODE END SPI6_Init 0 */
+
+	/* USER CODE BEGIN SPI6_Init 1 */
+
+	/* USER CODE END SPI6_Init 1 */
+	/* SPI6 parameter configuration*/
+	hspi6.Instance = SPI6;
+	hspi6.Init.Mode = SPI_MODE_MASTER;
+	hspi6.Init.Direction = SPI_DIRECTION_2LINES;
+	hspi6.Init.DataSize = SPI_DATASIZE_8BIT;
+	hspi6.Init.CLKPolarity = SPI_POLARITY_HIGH;
+	hspi6.Init.CLKPhase = SPI_PHASE_2EDGE;
+	hspi6.Init.NSS = SPI_NSS_SOFT;
+	hspi6.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_64;
+	hspi6.Init.FirstBit = SPI_FIRSTBIT_MSB;
+	hspi6.Init.TIMode = SPI_TIMODE_DISABLE; //SPI_TIMODE_DISABLE;
+	hspi6.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE; //SPI_CRCCALCULATION_ENABLE;//SPI_CRCCALCULATION_DISABLE;
+	hspi6.Init.CRCPolynomial = 0x0;
+	hspi6.Init.NSSPMode = SPI_NSS_PULSE_DISABLE;
+	hspi6.Init.NSSPolarity = SPI_NSS_POLARITY_LOW;
+	hspi6.Init.FifoThreshold = SPI_FIFO_THRESHOLD_01DATA;
+	hspi6.Init.TxCRCInitializationPattern =
+			SPI_CRC_INITIALIZATION_ALL_ZERO_PATTERN;
+	hspi6.Init.RxCRCInitializationPattern =
+			SPI_CRC_INITIALIZATION_ALL_ZERO_PATTERN;
+	hspi6.Init.MasterSSIdleness = SPI_MASTER_SS_IDLENESS_00CYCLE;
+	hspi6.Init.MasterInterDataIdleness = SPI_MASTER_SS_IDLENESS_00CYCLE;
+	hspi6.Init.MasterReceiverAutoSusp = SPI_MASTER_RX_AUTOSUSP_DISABLE;
+	hspi6.Init.MasterKeepIOState = SPI_MASTER_KEEP_IO_STATE_ENABLE; // SPI_MASTER_KEEP_IO_STATE_ENABLE
+	hspi6.Init.IOSwap = SPI_IO_SWAP_DISABLE;
+	if (HAL_SPI_Init(&hspi6) != HAL_OK) {
+		Error_Handler();
+	}
+	/* USER CODE BEGIN SPI6_Init 2 */
+
+	/* USER CODE END SPI6_Init 2 */
+
+}
+
+/**
+ * @brief TIM2 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_TIM2_Init(void) {
+
+	/* USER CODE BEGIN TIM2_Init 0 */
+
+	/* USER CODE END TIM2_Init 0 */
+
+	TIM_Encoder_InitTypeDef sConfig = { 0 };
+	TIM_MasterConfigTypeDef sMasterConfig = { 0 };
+
+	/* USER CODE BEGIN TIM2_Init 1 */
+
+	/* USER CODE END TIM2_Init 1 */
+	htim2.Instance = TIM2;
+	htim2.Init.Prescaler = 0;
+	htim2.Init.CounterMode = TIM_COUNTERMODE_UP;
+	htim2.Init.Period = 4294967295;
+	htim2.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+	htim2.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+	//sConfig.EncoderMode = TIM_ENCODERMODE_TI1;  //2채배
+	sConfig.EncoderMode = TIM_ENCODERMODE_TI12;  //4채배
+	sConfig.IC1Polarity = TIM_ICPOLARITY_RISING;
+	sConfig.IC1Selection = TIM_ICSELECTION_DIRECTTI;
+	sConfig.IC1Prescaler = TIM_ICPSC_DIV1;
+	sConfig.IC1Filter = 0;
+	sConfig.IC2Polarity = TIM_ICPOLARITY_RISING;
+	sConfig.IC2Selection = TIM_ICSELECTION_DIRECTTI;
+	sConfig.IC2Prescaler = TIM_ICPSC_DIV1;
+	sConfig.IC2Filter = 0;
+	if (HAL_TIM_Encoder_Init(&htim2, &sConfig) != HAL_OK) {
+		Error_Handler();
+	}
+	sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+	sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+	if (HAL_TIMEx_MasterConfigSynchronization(&htim2, &sMasterConfig)
+			!= HAL_OK) {
+		Error_Handler();
+	}
+	/* USER CODE BEGIN TIM2_Init 2 */
+
+	/* USER CODE END TIM2_Init 2 */
+
+}
+
+/**
+ * @brief TIM3 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_TIM3_Init(void) {
+
+	/* USER CODE BEGIN TIM3_Init 0 */
+
+	/* USER CODE END TIM3_Init 0 */
+
+	TIM_Encoder_InitTypeDef sConfig = { 0 };
+	TIM_MasterConfigTypeDef sMasterConfig = { 0 };
+
+	/* USER CODE BEGIN TIM3_Init 1 */
+
+	/* USER CODE END TIM3_Init 1 */
+	htim3.Instance = TIM3;
+	htim3.Init.Prescaler = 0;
+	htim3.Init.CounterMode = TIM_COUNTERMODE_UP;
+	htim3.Init.Period = 65535;
+	htim3.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+	htim3.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+	//sConfig.EncoderMode = TIM_ENCODERMODE_TI1;  //2채배
+	sConfig.EncoderMode = TIM_ENCODERMODE_TI12;  //4채배
+	sConfig.IC1Polarity = TIM_ICPOLARITY_RISING;
+	sConfig.IC1Selection = TIM_ICSELECTION_DIRECTTI;
+	sConfig.IC1Prescaler = TIM_ICPSC_DIV1;
+	sConfig.IC1Filter = 0;
+	sConfig.IC2Polarity = TIM_ICPOLARITY_RISING;
+	sConfig.IC2Selection = TIM_ICSELECTION_DIRECTTI;
+	sConfig.IC2Prescaler = TIM_ICPSC_DIV1;
+	sConfig.IC2Filter = 0;
+	if (HAL_TIM_Encoder_Init(&htim3, &sConfig) != HAL_OK) {
+		Error_Handler();
+	}
+	sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+	sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+	if (HAL_TIMEx_MasterConfigSynchronization(&htim3, &sMasterConfig)
+			!= HAL_OK) {
+		Error_Handler();
+	}
+	/* USER CODE BEGIN TIM3_Init 2 */
+
+	/* USER CODE END TIM3_Init 2 */
+
+}
+
+/**
+ * @brief TIM6 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_TIM6_Init(void) {
+
+	/* USER CODE BEGIN TIM6_Init 0 */
+
+	/* USER CODE END TIM6_Init 0 */
+
+	TIM_MasterConfigTypeDef sMasterConfig = { 0 };
+
+	/* USER CODE BEGIN TIM6_Init 1 */
+
+	/* USER CODE END TIM6_Init 1 */
+	htim6.Instance = TIM6;
+
+	//TIM7->ARR = 48000;   // 204Mhz/(4+1) = 48Mhz   // htim7.Init.Prescaler = 4; 48000000 / 1000 = 48000  = 1ms
+	//TIM7->ARR = 24000;   // 204Mhz/(9+1) = 24Mhz   // htim7.Init.Prescaler = 9; 24000000 / 1000 = 24000 =  1ms  = 48000 =  2ms
+	htim6.Init.Prescaler = 4;
+	htim6.Init.CounterMode = TIM_COUNTERMODE_UP;
+	htim6.Init.Period = 48000;
+	htim6.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+	if (HAL_TIM_Base_Init(&htim6) != HAL_OK) {
+		Error_Handler();
+	}
+	sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+	sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+	if (HAL_TIMEx_MasterConfigSynchronization(&htim6, &sMasterConfig)
+			!= HAL_OK) {
+		Error_Handler();
+	}
+	/* USER CODE BEGIN TIM6_Init 2 */
+
+	/* USER CODE END TIM6_Init 2 */
+
+}
+
+/**
+ * @brief TIM7 Initialization Function
+ * @param None
+ * @retval None
+ */
+/*
+ static void MX_TIM7_Init(void)
+ {
+
+ TIM_MasterConfigTypeDef sMasterConfig = {0};
+
+ htim7.Instance = TIM7;
+ htim7.Init.Prescaler = 0;
+ htim7.Init.CounterMode = TIM_COUNTERMODE_UP;
+ htim7.Init.Period = 65535;
+ htim7.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+ if (HAL_TIM_Base_Init(&htim7) != HAL_OK)
+ {
+ Error_Handler();
+ }
+ sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+ sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+ if (HAL_TIMEx_MasterConfigSynchronization(&htim7, &sMasterConfig) != HAL_OK)
+ {
+ Error_Handler();
+ }
+
+
+ }*/
+
+static void MX_TIM7_Init(void) {
+
+	/* USER CODE BEGIN TIM7_Init 0 */
+
+	/* USER CODE END TIM7_Init 0 */
+
+	TIM_MasterConfigTypeDef sMasterConfig = { 0 };
+
+	/* USER CODE BEGIN TIM7_Init 1 */
+
+	/* USER CODE END TIM7_Init 1 */
+	htim7.Instance = TIM7;
+
+	//TIM7->ARR = 48000;   // 204Mhz/(4+1) = 48Mhz   // htim7.Init.Prescaler = 2; 48000000 / 1000 = 48000  = 1ms
+	//TIM7->ARR = 24000;   // 204Mhz/(9+1) = 24Mhz   // htim7.Init.Prescaler = 5; 24000000 / 1000 = 24000 =  1ms  = 48000 =  2ms
+
+	if (SYNC0TIME == 1000000)
+		htim7.Init.Prescaler = 4;
+	else
+		htim7.Init.Prescaler = 9;
+
+	htim7.Init.CounterMode = TIM_COUNTERMODE_UP;
+	//htim7.Init.Period = 1000-1;
+	htim7.Init.Period = 48000;
+
+	htim7.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+	if (HAL_TIM_Base_Init(&htim7) != HAL_OK) {
+		Error_Handler();
+	}
+	sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+	sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+	if (HAL_TIMEx_MasterConfigSynchronization(&htim7, &sMasterConfig)
+			!= HAL_OK) {
+		Error_Handler();
+	}
+	/* USER CODE BEGIN TIM7_Init 2 */
+
+	/* USER CODE END TIM7_Init 2 */
+
+}
+
+/**
+ * @brief TIM13 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_TIM13_Init(void) {
+
+	/* USER CODE BEGIN TIM13_Init 0 */
+
+	/* USER CODE END TIM13_Init 0 */
+
+	/* USER CODE BEGIN TIM13_Init 1 */
+
+	/* USER CODE END TIM13_Init 1 */
+	htim13.Instance = TIM13;
+	htim13.Init.Prescaler = 0;
+	htim13.Init.CounterMode = TIM_COUNTERMODE_UP;
+	htim13.Init.Period = 65535;
+	htim13.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+	htim13.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+	if (HAL_TIM_Base_Init(&htim13) != HAL_OK) {
+		Error_Handler();
+	}
+	/* USER CODE BEGIN TIM13_Init 2 */
+
+	/* USER CODE END TIM13_Init 2 */
+
+}
+
+/**
+ * @brief TIM14 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_TIM14_Init(void) {
+
+	/* USER CODE BEGIN TIM14_Init 0 */
+
+	/* USER CODE END TIM14_Init 0 */
+
+	/* USER CODE BEGIN TIM14_Init 1 */
+
+	/* USER CODE END TIM14_Init 1 */
+	htim14.Instance = TIM14;
+	htim14.Init.Prescaler = 0;
+	htim14.Init.CounterMode = TIM_COUNTERMODE_UP;
+	htim14.Init.Period = 65535;
+	htim14.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+	htim14.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+	if (HAL_TIM_Base_Init(&htim14) != HAL_OK) {
+		Error_Handler();
+	}
+	/* USER CODE BEGIN TIM14_Init 2 */
+
+	/* USER CODE END TIM14_Init 2 */
+
+}
+
+/**
+ * @brief USART1 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_USART1_UART_Init(void) {
+
+	/* USER CODE BEGIN USART1_Init 0 */
+
+	/* USER CODE END USART1_Init 0 */
+
+	/* USER CODE BEGIN USART1_Init 1 */
+
+	/* USER CODE END USART1_Init 1 */
+	huart1.Instance = USART1;
+	huart1.Init.BaudRate = 115200;
+	huart1.Init.WordLength = UART_WORDLENGTH_8B;
+	huart1.Init.StopBits = UART_STOPBITS_1;
+	huart1.Init.Parity = UART_PARITY_NONE;
+	huart1.Init.Mode = UART_MODE_TX_RX;
+	huart1.Init.HwFlowCtl = UART_HWCONTROL_NONE;
+	huart1.Init.OverSampling = UART_OVERSAMPLING_16;
+	huart1.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
+	huart1.Init.ClockPrescaler = UART_PRESCALER_DIV1;
+	huart1.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;
+	if (HAL_UART_Init(&huart1) != HAL_OK) {
+		Error_Handler();
+	}
+	if (HAL_UARTEx_SetTxFifoThreshold(&huart1, UART_TXFIFO_THRESHOLD_1_8)
+			!= HAL_OK) {
+		Error_Handler();
+	}
+	if (HAL_UARTEx_SetRxFifoThreshold(&huart1, UART_RXFIFO_THRESHOLD_1_8)
+			!= HAL_OK) {
+		Error_Handler();
+	}
+	if (HAL_UARTEx_DisableFifoMode(&huart1) != HAL_OK) {
+		Error_Handler();
+	}
+	/* USER CODE BEGIN USART1_Init 2 */
+
+	/* USER CODE END USART1_Init 2 */
+
+}
+static void MX_USART2_UART_Init(void) {
+
+	/* USER CODE BEGIN USART1_Init 0 */
+
+	/* USER CODE END USART1_Init 0 */
+
+	/* USER CODE BEGIN USART1_Init 1 */
+
+	/* USER CODE END USART1_Init 1 */
+	huart2.Instance = USART2;
+	huart2.Init.BaudRate = 9600;
+	huart2.Init.WordLength = UART_WORDLENGTH_8B;
+	huart2.Init.StopBits = UART_STOPBITS_1;
+	huart2.Init.Parity = UART_PARITY_NONE;
+	huart2.Init.Mode = UART_MODE_TX_RX;
+	huart2.Init.HwFlowCtl = UART_HWCONTROL_NONE;
+	huart2.Init.OverSampling = UART_OVERSAMPLING_16;
+	huart2.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
+	huart2.Init.ClockPrescaler = UART_PRESCALER_DIV1;
+	huart2.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;
+	if (HAL_UART_Init(&huart2) != HAL_OK) {
+		Error_Handler();
+	}
+	if (HAL_UARTEx_SetTxFifoThreshold(&huart2, UART_TXFIFO_THRESHOLD_1_8)
+			!= HAL_OK) {
+		Error_Handler();
+	}
+	if (HAL_UARTEx_SetRxFifoThreshold(&huart2, UART_RXFIFO_THRESHOLD_1_8)
+			!= HAL_OK) {
+		Error_Handler();
+	}
+	if (HAL_UARTEx_DisableFifoMode(&huart2) != HAL_OK) {
+		Error_Handler();
+	}
+	/* USER CODE BEGIN USART1_Init 2 */
+
+	/* USER CODE END USART1_Init 2 */
+
+}
+
+/**
+ * @brief USART3 Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_USART3_UART_Init(void) {
+
+	/* USER CODE BEGIN USART3_Init 0 */
+
+	/* USER CODE END USART3_Init 0 */
+
+	/* USER CODE BEGIN USART3_Init 1 */
+
+	/* USER CODE END USART3_Init 1 */
+	huart3.Instance = USART3;
+	huart3.Init.BaudRate = 115200;
+	huart3.Init.WordLength = UART_WORDLENGTH_8B;
+	huart3.Init.StopBits = UART_STOPBITS_1;
+	huart3.Init.Parity = UART_PARITY_NONE;
+	huart3.Init.Mode = UART_MODE_TX_RX;
+	huart3.Init.HwFlowCtl = UART_HWCONTROL_NONE;
+	huart3.Init.OverSampling = UART_OVERSAMPLING_16;
+	huart3.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
+	huart3.Init.ClockPrescaler = UART_PRESCALER_DIV1;
+	huart3.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;
+	if (HAL_UART_Init(&huart3) != HAL_OK) {
+		Error_Handler();
+	}
+	if (HAL_UARTEx_SetTxFifoThreshold(&huart3, UART_TXFIFO_THRESHOLD_1_8)
+			!= HAL_OK) {
+		Error_Handler();
+	}
+	if (HAL_UARTEx_SetRxFifoThreshold(&huart3, UART_RXFIFO_THRESHOLD_1_8)
+			!= HAL_OK) {
+		Error_Handler();
+	}
+	if (HAL_UARTEx_DisableFifoMode(&huart3) != HAL_OK) {
+		Error_Handler();
+	}
+	/* USER CODE BEGIN USART3_Init 2 */
+
+	/* USER CODE END USART3_Init 2 */
+
+}
+
+/**
+ * @brief GPIO Initialization Function
+ * @param None
+ * @retval None
+ */
+static void MX_GPIO_Init(void) {
+	GPIO_InitTypeDef GPIO_InitStruct = { 0 };
+	/* USER CODE BEGIN MX_GPIO_Init_1 */
+	/* USER CODE END MX_GPIO_Init_1 */
+
+	/* GPIO Ports Clock Enable */
+	__HAL_RCC_GPIOC_CLK_ENABLE();
+	__HAL_RCC_GPIOI_CLK_ENABLE();
+	__HAL_RCC_GPIOF_CLK_ENABLE();
+	__HAL_RCC_GPIOH_CLK_ENABLE();
+	__HAL_RCC_GPIOA_CLK_ENABLE();
+	__HAL_RCC_GPIOB_CLK_ENABLE();
+	__HAL_RCC_GPIOG_CLK_ENABLE();
+	__HAL_RCC_GPIOE_CLK_ENABLE();
+	__HAL_RCC_GPIOD_CLK_ENABLE();
+
+	/*Configure GPIO pin Output Level */
+	HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13 | GPIO_PIN_3, GPIO_PIN_RESET);
+
+	/*Configure GPIO pin Output Level */
+	HAL_GPIO_WritePin(GPIOF, GPIO_PIN_7, GPIO_PIN_RESET);
+	HAL_GPIO_WritePin(GPIOI, GPIO_PIN_3, GPIO_PIN_RESET); //GPIO_PIN_SET
+
+	HAL_GPIO_WritePin(GPIOF, GPIO_PIN_6, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOB, GPIO_PIN_9 | GPIO_PIN_10, GPIO_PIN_SET);
+
+	/*Configure GPIO pin Output Level */
+	HAL_GPIO_WritePin(GPIOB, GPIO_PIN_10 | GPIO_PIN_4 | GPIO_PIN_9, GPIO_PIN_RESET);
+	WIFI_RST_On();
+
+	/*Configure GPIO pins : PC13 PC3 */
+	GPIO_InitStruct.Pin = GPIO_PIN_13 | GPIO_PIN_3;
+	GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+	GPIO_InitStruct.Pull = GPIO_NOPULL;
+	GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+	HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+
+	/*Configure GPIO pin : PF7 */
+	GPIO_InitStruct.Pin = GPIO_PIN_6 | GPIO_PIN_7;
+	GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+	GPIO_InitStruct.Pull = GPIO_NOPULL;
+	GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+	HAL_GPIO_Init(GPIOF, &GPIO_InitStruct);
+
+	/*Configure GPIO pins : PB10 PB4 PB9 */
+	GPIO_InitStruct.Pin = GPIO_PIN_10 | GPIO_PIN_4 | GPIO_PIN_9;
+	GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+	GPIO_InitStruct.Pull = GPIO_NOPULL;
+	GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+	HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
+	/*Configure GPIO pin : PD3 */
+	GPIO_InitStruct.Pin = GPIO_PIN_3;
+	GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+	GPIO_InitStruct.Pull = GPIO_NOPULL;
+	HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
+
+	GPIO_InitStruct.Pin = GPIO_PIN_8;
+	GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+	GPIO_InitStruct.Pull = GPIO_PULLUP;
+	HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+	GPIO_InitStruct.Pin = GPIO_PIN_13;
+	GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+	GPIO_InitStruct.Pull = GPIO_NOPULL;
+	GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+	HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
+
+	GPIO_InitStruct.Pin = GPIO_PIN_2;
+	GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+	GPIO_InitStruct.Pull = GPIO_NOPULL;
+	HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
+
+	/*Configure GPIO pin : PI3 */  //IO RESET CONTROL
+	GPIO_InitStruct.Pin = GPIO_PIN_3;
+	GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+	GPIO_InitStruct.Pull = GPIO_NOPULL;
+	GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+	HAL_GPIO_Init(GPIOI, &GPIO_InitStruct);
+
+	GPIO_InitStruct.Pin = GPIO_PIN_12;
+	GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+	GPIO_InitStruct.Pull = GPIO_NOPULL;
+	GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+	HAL_GPIO_Init(GPIOG, &GPIO_InitStruct);
+
+	GPIO_InitStruct.Pin = GPIO_PIN_3;
+	GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+	GPIO_InitStruct.Pull = GPIO_PULLUP;
+	HAL_GPIO_Init(GPIOH, &GPIO_InitStruct);
+
+	GPIO_InitStruct.Pin = GPIO_PIN_2;
+	GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+	GPIO_InitStruct.Pull = GPIO_NOPULL;
+	GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+	HAL_GPIO_Init(GPIOH, &GPIO_InitStruct);
+
+	GPIO_InitStruct.Pin = GPIO_PIN_3 | GPIO_PIN_4;
+	GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+	GPIO_InitStruct.Pull = GPIO_PULLUP;
+	HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
+
+	/* USER CODE BEGIN MX_GPIO_Init_2 */
+	/* USER CODE END MX_GPIO_Init_2 */
+}
+
+/* USER CODE BEGIN 4 */
+
+/* USER CODE END 4 */
+
+/* MPU Configuration */
+
+void MPU_Config(void) {
+
+	MPU_Region_InitTypeDef MPU_InitStruct = { 0 };
+
+	/* Disables the MPU */
+	HAL_MPU_Disable();
+
+	/** Initializes and configures the Region and the memory to be protected
+	 */
+	MPU_InitStruct.Enable = MPU_REGION_ENABLE;
+	MPU_InitStruct.Number = MPU_REGION_NUMBER0;
+	MPU_InitStruct.BaseAddress = 0x0;
+	MPU_InitStruct.Size = MPU_REGION_SIZE_4GB;
+	MPU_InitStruct.SubRegionDisable = 0x87;
+	MPU_InitStruct.TypeExtField = MPU_TEX_LEVEL0;
+	MPU_InitStruct.AccessPermission = MPU_REGION_NO_ACCESS;
+	MPU_InitStruct.DisableExec = MPU_INSTRUCTION_ACCESS_DISABLE;
+	MPU_InitStruct.IsShareable = MPU_ACCESS_SHAREABLE;
+	MPU_InitStruct.IsCacheable = MPU_ACCESS_NOT_CACHEABLE;
+	MPU_InitStruct.IsBufferable = MPU_ACCESS_NOT_BUFFERABLE;
+
+	HAL_MPU_ConfigRegion(&MPU_InitStruct);
+
+	/** Initializes and configures the Region and the memory to be protected*/ //RAM D2
+	MPU_InitStruct.Number = MPU_REGION_NUMBER1;
+	MPU_InitStruct.BaseAddress = 0x30020000;
+	MPU_InitStruct.Size = MPU_REGION_SIZE_512KB;   //MPU_REGION_SIZE_128KB;
+	MPU_InitStruct.SubRegionDisable = 0x0;
+	MPU_InitStruct.TypeExtField = MPU_TEX_LEVEL1;
+	MPU_InitStruct.AccessPermission = MPU_REGION_FULL_ACCESS;
+	MPU_InitStruct.IsShareable = MPU_ACCESS_NOT_SHAREABLE;
+	MPU_InitStruct.IsBufferable = MPU_ACCESS_NOT_BUFFERABLE;
+
+	HAL_MPU_ConfigRegion(&MPU_InitStruct);
+
+	/** Initializes and configures the Region and the memory to be protected	  */
+	MPU_InitStruct.Number = MPU_REGION_NUMBER2;
+	MPU_InitStruct.BaseAddress = 0x30040000;
+	MPU_InitStruct.Size = MPU_REGION_SIZE_512B;
+	MPU_InitStruct.TypeExtField = MPU_TEX_LEVEL0;
+	MPU_InitStruct.IsShareable = MPU_ACCESS_SHAREABLE;
+	MPU_InitStruct.IsBufferable = MPU_ACCESS_NOT_BUFFERABLE; //MPU_ACCESS_BUFFERABLE;
+
+	HAL_MPU_ConfigRegion(&MPU_InitStruct);
+
+	/* Configure the MPU attributes as WT for SDRAM */
+	MPU_InitStruct.Enable = MPU_REGION_ENABLE;
+	MPU_InitStruct.BaseAddress = 0xD0000000;
+	MPU_InitStruct.Size = MPU_REGION_SIZE_64MB;   //MPU_REGION_SIZE_32MB;
+	MPU_InitStruct.AccessPermission = MPU_REGION_FULL_ACCESS;
+	MPU_InitStruct.IsBufferable = MPU_ACCESS_NOT_BUFFERABLE;
+	MPU_InitStruct.IsCacheable = MPU_ACCESS_CACHEABLE;
+	MPU_InitStruct.IsShareable = MPU_ACCESS_NOT_SHAREABLE;
+	MPU_InitStruct.Number = MPU_REGION_NUMBER1;
+	MPU_InitStruct.TypeExtField = MPU_TEX_LEVEL0;
+	MPU_InitStruct.SubRegionDisable = 0x00;
+	MPU_InitStruct.DisableExec = MPU_INSTRUCTION_ACCESS_ENABLE;
+
+	HAL_MPU_ConfigRegion(&MPU_InitStruct);
+
+	/// Enable the MPU for W5300
+	MPU_InitStruct.Enable = MPU_REGION_ENABLE;
+	MPU_InitStruct.BaseAddress = 0x60000000;
+	MPU_InitStruct.Size = MPU_REGION_SIZE_512MB;   //MPU_REGION_SIZE_1MB;
+	MPU_InitStruct.AccessPermission = MPU_REGION_FULL_ACCESS;
+	MPU_InitStruct.TypeExtField = MPU_TEX_LEVEL0;
+	MPU_InitStruct.IsCacheable = MPU_ACCESS_NOT_CACHEABLE;
+	MPU_InitStruct.IsBufferable = MPU_ACCESS_NOT_BUFFERABLE; //MPU_ACCESS_BUFFERABLE;
+	MPU_InitStruct.IsShareable = MPU_ACCESS_NOT_SHAREABLE;
+	MPU_InitStruct.Number = MPU_REGION_NUMBER0;
+	MPU_InitStruct.SubRegionDisable = 0x00;
+	MPU_InitStruct.DisableExec = MPU_INSTRUCTION_ACCESS_ENABLE;
+	HAL_MPU_ConfigRegion(&MPU_InitStruct);
+
+	/* Enables the MPU */
+	HAL_MPU_Enable(MPU_PRIVILEGED_DEFAULT);
+}
+
+/**
+ * @brief  This function is executed in case of error occurrence.
+ * @retval None
+ */
+void Error_Handler(void) {
+	/* USER CODE BEGIN Error_Handler_Debug */
+	/* User can add his own implementation to report the HAL error return state */
+	__disable_irq();
+	while (1) {
+	}
+	/* USER CODE END Error_Handler_Debug */
+}
+
+#ifdef  USE_FULL_ASSERT
+/**
+  * @brief  Reports the name of the source file and the source line number
+  *         where the assert_param error has occurred.
+  * @param  file: pointer to the source file name
+  * @param  line: assert_param error line source number
+  * @retval None
+  */
+void assert_failed(uint8_t *file, uint32_t line)
+{
+  /* USER CODE BEGIN 6 */
+  /* User can add his own implementation to report the file name and line number,
+     ex: printf("Wrong parameters value: file %s on line %d\r\n", file, line) */
+  /* USER CODE END 6 */
+}
+#endif /* USE_FULL_ASSERT */
+

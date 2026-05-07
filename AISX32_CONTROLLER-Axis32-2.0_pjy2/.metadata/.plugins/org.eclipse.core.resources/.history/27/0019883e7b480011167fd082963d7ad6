@@ -1,0 +1,6 @@
+../Core/Src/kcalib.c:56:6:TP_GetMedianAdXY	4
+../Core/Src/kcalib.c:127:6:Tget_xy	1
+../Core/Src/kcalib.c:140:6:TS_Calibration	2
+../Core/Src/kcalib.c:406:6:Calibration	5
+../Core/Src/kcalib.c:457:6:TouchPosition	4
+../Core/Src/kcalib.c:502:6:Bel	1

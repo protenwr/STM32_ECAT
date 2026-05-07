@@ -1,0 +1,4 @@
+Core/Src/Ether/ServoOn.o: ../Core/Src/Ether/ServoOn.c \
+ ../Core/Src/Ether/pdo_def.h ../Core/Src/Ether/ServoOn.h
+../Core/Src/Ether/pdo_def.h:
+../Core/Src/Ether/ServoOn.h:
