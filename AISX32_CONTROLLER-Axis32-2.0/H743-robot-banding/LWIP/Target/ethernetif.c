@@ -508,7 +508,7 @@ u32_t sys_now(void)
   * @retval None
   */
 
-void HAL_ETH_MspInit(ETH_HandleTypeDef* ethHandle)
+void HAL_ETH_MspInit_Generated_Stub(ETH_HandleTypeDef* ethHandle) // main.c와 충돌 방지
 {
   GPIO_InitTypeDef GPIO_InitStruct = {0};
   if(ethHandle->Instance==ETH)

@@ -93,11 +93,11 @@ SDRAM_HandleTypeDef hsdram2;
 /* NOTE: heth is defined here (not in ethernetif.c which was removed).
    SOEM nicdrv.c uses 'extern ETH_HandleTypeDef heth' to drive EtherCAT.
    DO NOT remove this definition. */
-ETH_HandleTypeDef heth;
+extern ETH_HandleTypeDef heth; // ethernetif.c¿¡ Á¤ÀÇµÊ
 
 #if defined ( __GNUC__ ) /* GNU Compiler */
-ETH_DMADescTypeDef DMARxDscrTab[ETH_RX_DESC_CNT] __attribute__((section(".RxDecripSection"))); /* Ethernet Rx DMA Descriptors */
-ETH_DMADescTypeDef DMATxDscrTab[ETH_TX_DESC_CNT] __attribute__((section(".TxDecripSection")));   /* Ethernet Tx DMA Descriptors */
+extern ETH_DMADescTypeDef DMARxDscrTab[ETH_RX_DESC_CNT]; // ethernetif.c¿¡ Á¤ÀÇµÊ
+extern ETH_DMADescTypeDef DMATxDscrTab[ETH_TX_DESC_CNT]; // ethernetif.c¿¡ Á¤ÀÇµÊ
 #endif
 
 void MX_ETH_Init(void)
@@ -1142,6 +1142,11 @@ int main(void) {
 	MX_DMA_Init();
 #endif
 
+	MX_USART1_UART_Init();
+  {
+    char *test_msg = "\r\n[DEBUG] Direct UART Test Success!\r\n";
+    HAL_UART_Transmit(&huart1, (uint8_t*)test_msg, 36, 1000);
+  }
 	MX_ETH_Init(); /* Added back to initialize ETH MAC, DMA, and PHY without LwIP */
 	
 	MX_DMA2D_Init();
@@ -1151,7 +1156,6 @@ int main(void) {
 	MX_I2C1_Init();
 	//MX_SPI5_Init();
 	MX_SPI6_Init();
-	MX_USART1_UART_Init();
 	MX_USART2_UART_Init();
 	MX_USART3_UART_Init();
 

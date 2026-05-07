@@ -7,7 +7,7 @@
 #include "soem/soem.h"
 #include "osal_defs.h"
 
-// STM32 í•˜ë“œì›¨ì–´ í—¤ë”
+// STM32 ÇÏµå¿ş¾î Çì´õ
 #include "main.h"
 #include "stm32h7xx_hal.h"
 #include "ec_sample.h"
@@ -32,8 +32,8 @@ static uint8 IOmap[16384] __attribute__((aligned(32)));
 static int expectedWKC = 0, wkc = 0;
 static int dorun = 0;
 volatile int check_state_req = 0;
-volatile int request_op_flag = 0; // ISR ë‚´ë¶€ ì•ˆì „í•œ OP ì „í™˜ì„ ìœ„í•œ í”Œë˜ê·¸
-int g_sdo_dump_enable = 0; // SDO êµ¬ê°„ TX/RX ë¤í”„ ì œì–´
+volatile int request_op_flag = 0; // ISR ³»ºÎ ¾ÈÀüÇÑ OP ÀüÈ¯À» À§ÇÑ ÇÃ·¡±×
+int g_sdo_dump_enable = 0; // SDO ±¸°£ TX/RX ´ıÇÁ Á¦¾î
 
 static int inOP = 0;
 
@@ -59,7 +59,7 @@ static int64_t cycletime = 1000000;
 /* ==========================================================================================
  * [2] HARDWARE SPECIFIC HELPERS (STM32 D-Cache)
  * ========================================================================================== */
-// STM32 ìºì‹œ ë¶ˆì¼ì¹˜ ë°©ì§€ìš© ë˜í¼ í•¨ìˆ˜
+// STM32 Ä³½Ã ºÒÀÏÄ¡ ¹æÁö¿ë ·¡ÆÛ ÇÔ¼ö
 static inline void CacheFlush(const void* addr, size_t size) {
     uint32_t start = (uint32_t)addr & ~31U;
     uint32_t end = ((uint32_t)addr + size + 31U) & ~31U;
@@ -77,9 +77,9 @@ static inline void CacheInvalidate(const void* addr, size_t size) {
  * ========================================================================================== */
 
 /**
- * @brief  SDO í†µì‹  ë˜í¼ í•¨ìˆ˜
- * @note   [ìš©ë„] ìŠ¬ë ˆì´ë¸Œì— SDO ë°ì´í„°ë¥¼ ì“°ê³  ê²°ê³¼ë¥¼ í„°ë¯¸ë„ì— ë¡œê¹…í•©ë‹ˆë‹¤.
- *         [ê¸°ëŠ¥] SDO í†µì‹  ì‹¤íŒ¨ ì‹œ ì—ëŸ¬ ì½”ë“œ(ALStatus)ë¥¼ ì¶œë ¥í•˜ì—¬ ë””ë²„ê¹…ì„ ë•ìŠµë‹ˆë‹¤.
+ * @brief  SDO Åë½Å ·¡ÆÛ ÇÔ¼ö
+ * @note   [¿ëµµ] ½½·¹ÀÌºê¿¡ SDO µ¥ÀÌÅÍ¸¦ ¾²°í °á°ú¸¦ ÅÍ¹Ì³Î¿¡ ·Î±ëÇÕ´Ï´Ù.
+ *         [±â´É] SDO Åë½Å ½ÇÆĞ ½Ã ¿¡·¯ ÄÚµå(ALStatus)¸¦ Ãâ·ÂÇÏ¿© µğ¹ö±ëÀ» µ½½À´Ï´Ù.
  */
 static int sdo_write_log(uint16_t slave, uint16_t idx, uint8_t sub, int psize, void *p) {
     int wkc = ecx_SDOwrite(&ctx, slave, idx, sub, FALSE, psize, p, 2000000);
@@ -92,13 +92,13 @@ static int sdo_write_log(uint16_t slave, uint16_t idx, uint8_t sub, int psize, v
 }
 
 /**
- * @brief  ìˆ˜ë™ PDO ë§µí•‘ ë° SM ì„¤ì • í•¨ìˆ˜
- * @note   [ìš©ë„] SOEM ìë™ ìŠ¤ìº” ì‹¤íŒ¨ í˜¹ì€ ì¤‘êµ­ì‚° ì„œë³´ëª¨í„° ë“± ë¹„í‘œì¤€ ì¥ë¹„ì˜ í˜¸í™˜ì„±ì„ ë§ì¶”ê¸° ìœ„í•´ ì‚¬ìš©.
- *         [ì´ìœ ] ì¼ë¶€ ì„œë³´ì—ì„œ Invalid SM config ì—ëŸ¬ê°€ ë°œìƒí•˜ë¯€ë¡œ SM2(Rx), SM3(Tx) í•˜ë“œì›¨ì–´ ë ˆì§€ìŠ¤í„°ë¥¼ ì§ì ‘ ê¸°ë¡.
- *         [ê¸°ëŠ¥] 
- *           1. SM2 / SM3 í™œì„±í™” ë° ê¸¸ì´ ìˆ˜ë™ ì§€ì •
- *           2. RxPDO(0x1601), TxPDO(0x1A01) ì˜¤ë¸Œì íŠ¸ ìˆ˜ë™ í• ë‹¹ (Zynq ì›ë³¸ ë§µ)
- *           3. CSP ëª¨ë“œ(8) ê°•ì œ ì§„ì… ë° DC Sync0 í™œì„±í™”
+ * @brief  ¼öµ¿ PDO ¸ÊÇÎ ¹× SM ¼³Á¤ ÇÔ¼ö
+ * @note   [¿ëµµ] SOEM ÀÚµ¿ ½ºÄµ ½ÇÆĞ È¤Àº Áß±¹»ê ¼­º¸¸ğÅÍ µî ºñÇ¥ÁØ ÀåºñÀÇ È£È¯¼ºÀ» ¸ÂÃß±â À§ÇØ »ç¿ë.
+ *         [ÀÌÀ¯] ÀÏºÎ ¼­º¸¿¡¼­ Invalid SM config ¿¡·¯°¡ ¹ß»ıÇÏ¹Ç·Î SM2(Rx), SM3(Tx) ÇÏµå¿ş¾î ·¹Áö½ºÅÍ¸¦ Á÷Á¢ ±â·Ï.
+ *         [±â´É] 
+ *           1. SM2 / SM3 È°¼ºÈ­ ¹× ±æÀÌ ¼öµ¿ ÁöÁ¤
+ *           2. RxPDO(0x1601), TxPDO(0x1A01) ¿ÀºêÁ§Æ® ¼öµ¿ ÇÒ´ç (Zynq ¿øº» ¸Ê)
+ *           3. CSP ¸ğµå(8) °­Á¦ ÁøÀÔ ¹× DC Sync0 È°¼ºÈ­
  */
 void smart_auto_pdo_config(uint16_t slave) {
     char slave_name[32];
@@ -106,14 +106,14 @@ void smart_auto_pdo_config(uint16_t slave) {
     ecx_siistring(&ctx, slave_name, slave, 0);
     printf("[PDO_CFG] Configuring slave %d [%s]...\r\n", slave, slave_name);
     
-    // SM2/SM3 ìˆ˜ë™ ì„¤ì •: Rx=13 bytes, Tx=12 bytes
+    // SM2/SM3 ¼öµ¿ ¼³Á¤: Rx=13 bytes, Tx=12 bytes
     uint16_t rx_bytes = 13;
     uint16_t tx_bytes = 12;
     uint16_t cfgadr   = ec_slave[slave].configadr;
 
     uint8_t dis = 0x00;
-    ecx_FPWR(&ctx.port, cfgadr, 0x0816, 1, &dis, EC_TIMEOUTRET); // SM2 ë¹„í™œì„±í™”
-    ecx_FPWR(&ctx.port, cfgadr, 0x081E, 1, &dis, EC_TIMEOUTRET); // SM3 ë¹„í™œì„±í™”
+    ecx_FPWR(&ctx.port, cfgadr, 0x0816, 1, &dis, EC_TIMEOUTRET); // SM2 ºñÈ°¼ºÈ­
+    ecx_FPWR(&ctx.port, cfgadr, 0x081E, 1, &dis, EC_TIMEOUTRET); // SM3 ºñÈ°¼ºÈ­
 
     // SM2 (RxPDO): start=0x1800, len=13, control=0x64
     ec_slave[slave].SM[2].StartAddr = htoes(0x1800);
@@ -176,7 +176,7 @@ void smart_auto_pdo_config(uint16_t slave) {
     printf("[PDO_CFG] Custom Zynq PDO Map 0x1601/0x1A01 Configured & Assigned\r\n");
     osal_usleep(50000);
 
-    // DC Sync CoE ì„¤ì • (CSP ëª¨ë“œ í•„ìˆ˜)
+    // DC Sync CoE ¼³Á¤ (CSP ¸ğµå ÇÊ¼ö)
     uint16_t dc_sync_type = 2; // 2 = DC Sync0
     ecx_SDOwrite(&ctx, slave, 0x1C32, 1, FALSE, sizeof(dc_sync_type), &dc_sync_type, EC_TIMEOUTRXM);
     ecx_SDOwrite(&ctx, slave, 0x1C33, 1, FALSE, sizeof(dc_sync_type), &dc_sync_type, EC_TIMEOUTRXM);
@@ -189,12 +189,12 @@ void smart_auto_pdo_config(uint16_t slave) {
  * ========================================================================================== */
 
 /**
- * @brief  1ms ì£¼ê¸° ì´ë”ìº£ í†µì‹  íƒ€ì´ë¨¸ ì¸í„°ëŸ½íŠ¸ (TIM7)
- * @note   [ìš©ë„] 1ms(1000us)ë§ˆë‹¤ ì •í™•í•˜ê²Œ ì´ë”ìº£ íŒ¨í‚·(Process Data)ì„ ì†¡ìˆ˜ì‹ í•©ë‹ˆë‹¤.
- *         [ì´ìœ ] Distributed Clock(DC) ë™ê¸°í™”ë¥¼ ìœ ì§€í•˜ê¸° ìœ„í•´ í•˜ë“œì›¨ì–´ íƒ€ì´ë¨¸ ìˆ˜ì¤€ì˜ ì •ì‹œì„±ì´ í•„ìš”í•©ë‹ˆë‹¤.
- *         [ê¸°ëŠ¥] TIM7 ì£¼ê¸° ë¯¸ì„¸ ì¡°ì •ì„ í†µí•œ ìœ„ìƒ ë™ê¸°í™”(Software PLL), PDO ë°ì´í„° ì†¡ìˆ˜ì‹  ë“±.
+ * @brief  1ms ÁÖ±â ÀÌ´õÄ¹ Åë½Å Å¸ÀÌ¸Ó ÀÎÅÍ·´Æ® (TIM7)
+ * @note   [¿ëµµ] 1ms(1000us)¸¶´Ù Á¤È®ÇÏ°Ô ÀÌ´õÄ¹ ÆĞÅ¶(Process Data)À» ¼Û¼ö½ÅÇÕ´Ï´Ù.
+ *         [ÀÌÀ¯] Distributed Clock(DC) µ¿±âÈ­¸¦ À¯ÁöÇÏ±â À§ÇØ ÇÏµå¿ş¾î Å¸ÀÌ¸Ó ¼öÁØÀÇ Á¤½Ã¼ºÀÌ ÇÊ¿äÇÕ´Ï´Ù.
+ *         [±â´É] TIM7 ÁÖ±â ¹Ì¼¼ Á¶Á¤À» ÅëÇÑ À§»ó µ¿±âÈ­(Software PLL), PDO µ¥ÀÌÅÍ ¼Û¼ö½Å µî.
  */
-void ec_sample_timer_isr(void) {
+__attribute__((section(".RamFunc"))) void ec_sample_timer_isr(void) {
     if (dorun > 0) {
         ecx_send_processdata(&ctx);
         wkc = ecx_receive_processdata(&ctx, 2000);
@@ -255,8 +255,8 @@ void ec_sample_timer_isr(void) {
 static int64_t max_jitter = 0;
 
 /**
- * @brief  ì´ë”ìº£ í†µì‹  ìƒíƒœ ëª¨ë‹ˆí„°ë§ (main.c while(1) ë£¨í”„ì—ì„œ í˜¸ì¶œ)
- * @note   [ìš©ë„] í†µì‹  ì—°ê²° ëŠê¹€ ì‹œ OP ìƒíƒœë¥¼ ìë™ ë³µêµ¬í•˜ê³  ì‹¤ì‹œê°„ Jitter ë° WKCë¥¼ ëª¨ë‹ˆí„°ë§.
+ * @brief  ÀÌ´õÄ¹ Åë½Å »óÅÂ ¸ğ´ÏÅÍ¸µ (main.c while(1) ·çÇÁ¿¡¼­ È£Ãâ)
+ * @note   [¿ëµµ] Åë½Å ¿¬°á ²÷±è ½Ã OP »óÅÂ¸¦ ÀÚµ¿ º¹±¸ÇÏ°í ½Ç½Ã°£ Jitter ¹× WKC¸¦ ¸ğ´ÏÅÍ¸µ.
  */
 void ec_sample_status_check(void) {
     static uint32_t last_time = 0;
@@ -307,9 +307,9 @@ extern volatile uint32_t g_soem_eth_error;
 extern volatile uint32_t g_soem_eth_state;
 
 /**
- * @brief  ì´ë”ë„· PHY ì¹©(DP83848 ë“±) ë§í¬ ì•ˆì •í™” ë° MAC ì„¤ì •
- * @note   [ìš©ë„] ë¬¼ë¦¬ì  ì´ë”ë„· ì¼€ì´ë¸”ì˜ ì—°ê²°(Link UP)ì„ ëŒ€ê¸°í•˜ê³  MAC ê³„ì¸µì„ ì´ˆê¸°í™”í•©ë‹ˆë‹¤.
- *         [ì´ìœ ] LwIP ìŠ¤íƒì´ ì œê±°ëœ í™˜ê²½ì´ë¯€ë¡œ, íŒì›¨ì–´ ìˆ˜ì¤€ì—ì„œ ì§ì ‘ PHY ì¹©ì„ ì œì–´í•˜ê³  DMAë¥¼ ì¼œì£¼ì–´ì•¼ í•©ë‹ˆë‹¤.
+ * @brief  ÀÌ´õ³İ PHY Ä¨(DP83848 µî) ¸µÅ© ¾ÈÁ¤È­ ¹× MAC ¼³Á¤
+ * @note   [¿ëµµ] ¹°¸®Àû ÀÌ´õ³İ ÄÉÀÌºíÀÇ ¿¬°á(Link UP)À» ´ë±âÇÏ°í MAC °èÃşÀ» ÃÊ±âÈ­ÇÕ´Ï´Ù.
+ *         [ÀÌÀ¯] LwIP ½ºÅÃÀÌ Á¦°ÅµÈ È¯°æÀÌ¹Ç·Î, Æß¿ş¾î ¼öÁØ¿¡¼­ Á÷Á¢ PHY Ä¨À» Á¦¾îÇÏ°í DMA¸¦ ÄÑÁÖ¾î¾ß ÇÕ´Ï´Ù.
  */
 static void wait_for_phy_link(void) {
     uint32_t regvalue = 0;
@@ -362,15 +362,17 @@ static void wait_for_phy_link(void) {
 int ecatbringup(char *ifname);
 
 void ec_sample_init(void) {
+    extern void MX_ETH_Init(void);
+    MX_ETH_Init(); // main.c¿¡¼­ È£ÃâÇÏÁö ¾ÊÀ¸¹Ç·Î ¿©±â¼­ Á÷Á¢ ÃÊ±âÈ­
     osal_dwt_init(); 
 
-    // [H743 í¬íŒ…] ì›ë˜ ì´ê³³ì— ìˆë˜ SCB_DisableDCache() ë¬´ì‹í•œ ë„ê¸° ì½”ë“œëŠ” ì œê±°í–ˆìŠµë‹ˆë‹¤.
-    // main.cì˜ MPU_Config()ê°€ ì´ë”ë„· ë©”ëª¨ë¦¬ë¥¼ Non-Cacheableë¡œ ì˜ ë³´í˜¸í•˜ê³  ìˆìœ¼ë¯€ë¡œ ë¶ˆí•„ìš”í•©ë‹ˆë‹¤.
-    printf("\r\n[CACHE] D-Cache remains ENABLED (MPU protects Ethernet SRAM)\r\n");
+    // [H743 Æ÷ÆÃ] MPU°¡ ÀÌ´õ³İ SRAMÀ» º¸È£ÇÏ¹Ç·Î ÀüÃ¼ Ä³½Ã ²ô±â´Â »ı·«ÇÕ´Ï´Ù.
+    printf("\r\n[CACHE] D-Cache remains ENABLED (MPU protects Ethernet SRAM)\r\n");         
 
     printf("\r\nSTM32 EtherCAT Master - RAW MAC/DMA (Expert Mode)\r\n");
 
-    // MAC ì—°ê²° ë¡œì§ì„ ecatbringup ë‚´ë¶€ê°€ ì•„ë‹Œ init í•œê³³ì— ëª¨ìŒ
+    // MAC ¿¬°á ·ÎÁ÷À» ecatbringup ³»ºÎ°¡ ¾Æ´Ñ init ÇÑ°÷¿¡ ¸ğÀ½
+    HAL_NVIC_DisableIRQ(ETH_IRQn); // LwIP ÀÎÅÍ·´Æ® Â÷´Ü
     wait_for_phy_link();
 
     ecatbringup("st_eth");
@@ -388,7 +390,10 @@ int ecatbringup(char *ifname) {
         return 0; 
     }
     
+    // [CRITICAL] STM32H7 AXI ¹ö½º µ¿±âÈ­
     CacheFlush(&ctx, sizeof(ctx));
+    __asm("dsb sy");
+    __asm("isb");
     __asm("dsb sy");
     __asm("isb");
 
@@ -467,7 +472,7 @@ int ecatbringup(char *ifname) {
 
     // 2. PDO Mapping
     for (int i = 0; i <= ec_slavecount; i++) {
-        ec_slave[i].blockLRW = 1; // íŠ¹ì„± íƒ€ëŠ” ì„œë³´ ëª¨í„°ë¥¼ ìœ„í•´ LWR/LRD ë¶„ë¦¬ ì ìš©
+        ec_slave[i].blockLRW = 1; // Æ¯¼º Å¸´Â ¼­º¸ ¸ğÅÍ¸¦ À§ÇØ LWR/LRD ºĞ¸® Àû¿ë
     }
     
     ecx_config_map_group(&ctx, IOmap, 0);
@@ -483,7 +488,7 @@ int ecatbringup(char *ifname) {
     // 3. DC Config (Distributed Clock)
     ecx_configdc(&ctx); 
 
-    // ëª¨ë“  ìŠ¬ë ˆì´ë¸Œì— DC Sync0 ì¸í„°ëŸ½íŠ¸ ëª…ì‹œì  í•˜ë“œì›¨ì–´ í™œì„±í™” (1ms ì£¼ê¸°)
+    // ¸ğµç ½½·¹ÀÌºê¿¡ DC Sync0 ÀÎÅÍ·´Æ® ¸í½ÃÀû ÇÏµå¿ş¾î È°¼ºÈ­ (1ms ÁÖ±â)
     for (int i = 1; i <= ec_slavecount; i++) {
         ecx_dcsync0(&ctx, i, TRUE, cycletime, 0);
     }
@@ -501,7 +506,7 @@ int ecatbringup(char *ifname) {
     // START ISR PUMPING FOR PERFECT DC SYNC BEFORE OP TRANSITION!
     dorun = 1;
 
-    // [DC Sync Lock] OP ì§„ì… ì „ 1000ë²ˆ(1ì´ˆ) íŒí•‘í•˜ì—¬ DC í´ëŸ­ ì™„ë²½ ë™ê¸°í™”
+    // [DC Sync Lock] OP ÁøÀÔ Àü 1000¹ø(1ÃÊ) ÆßÇÎÇÏ¿© DC Å¬·° ¿Ïº® µ¿±âÈ­
     printf("Pumping DC sync for 1 second (1000 frames) to stabilize clocks...\r\n");
     for (int i = 0; i < 1000; i++) {
         osal_usleep(1000); 
@@ -512,7 +517,7 @@ int ecatbringup(char *ifname) {
     expectedWKC = (ec_group[0].outputsWKC * 2) + ec_group[0].inputsWKC;
     printf("Requesting OP...\r\n");
     
-    // ISR ì•ˆì—ì„œ ìƒíƒœ ì „í™˜ì„ í•˜ë„ë¡ í”Œë˜ê·¸ ì „ë‹¬ (DC í´ëŸ­ ì¤‘ë‹¨ ë°©ì§€)
+    // ISR ¾È¿¡¼­ »óÅÂ ÀüÈ¯À» ÇÏµµ·Ï ÇÃ·¡±× Àü´Ş (DC Å¬·° Áß´Ü ¹æÁö)
     request_op_flag = 1;
     while(request_op_flag) {
         osal_usleep(100); 
@@ -523,7 +528,7 @@ int ecatbringup(char *ifname) {
     int all_op = 0;
     do {
         check_state_req = 1;
-        while(check_state_req); // ISRì—ì„œ ìƒíƒœ ì½ì„ ë•Œê¹Œì§€ ëŒ€ê¸°
+        while(check_state_req); // ISR¿¡¼­ »óÅÂ ÀĞÀ» ¶§±îÁö ´ë±â
         
         all_op = 1;
         for (int i = 1; i <= ec_slavecount; i++) {
