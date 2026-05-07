@@ -4,7 +4,7 @@
 #include "stm32h7xx.h"  /* CoreDebug, DWT registers */
 #include <stdlib.h>
 
-/* ---- DWT Cycle Counter for µs-resolution timing ---- */
+/* ---- DWT Cycle Counter for ?s-resolution timing ---- */
 static uint32 dwt_cpu_freq = 0;  /* CPU frequency in Hz (set by osal_dwt_init) */
 
 void osal_dwt_init(void)
@@ -19,7 +19,7 @@ void osal_dwt_init(void)
   }
 }
 
-/* Return current time with µs resolution using DWT CYCCNT */
+/* Return current time with ?s resolution using DWT CYCCNT */
 static uint32 dwt_get_us(void)
 {
   /* CYCCNT wraps every ~7.16 seconds at 600 MHz.
@@ -33,7 +33,7 @@ static void osal_set_time_from_tick(uint32 tick_ms, ec_timet *ts)
   {
     return;
   }
-  /* Combine ms-level HAL tick with µs-level DWT for sub-ms precision */
+  /* Combine ms-level HAL tick with ?s-level DWT for sub-ms precision */
   ts->tv_sec = (int64)(tick_ms / 1000U);
   /* Use DWT for sub-ms precision within the current ms */
   uint32 us_in_ms = dwt_get_us() % 1000U;
@@ -99,7 +99,7 @@ int osal_usleep(uint32 usec)
 {
   if (dwt_cpu_freq == 0U)
   {
-    /* DWT not initialised yet — fallback */
+    /* DWT not initialised yet ? fallback */
     if (usec >= 1000U)
     {
       HAL_Delay(usec / 1000U);

@@ -489,11 +489,11 @@ extern "C" {
 /**
  *  @ingroup Common_register_group_W5300
  *  @brief Memory Type Register
- *  @details W5300��s 128Kbytes data memory (Internal TX/RX memory) is composed of 16 memory blocks
+ *  @details W5300??s 128Kbytes data memory (Internal TX/RX memory) is composed of 16 memory blocks
  *  of 8Kbytes. MTYPER configures type of each 8KB memory block in order to select RX or TX memory. 
- *  The type of 8KB memory block corresponds to each bit of MTYPER. When the bit is ��1��, it is used as TX
- *  memory, and the bit is ��0��, it is used as RX memory. MTYPER is configured as TX memory type
- *  from the lower bit. The rest of the bits not configured as TX memory, should be set as ��0��.
+ *  The type of 8KB memory block corresponds to each bit of MTYPER. When the bit is ??1??, it is used as TX
+ *  memory, and the bit is ??0??, it is used as RX memory. MTYPER is configured as TX memory type
+ *  from the lower bit. The rest of the bits not configured as TX memory, should be set as ??0??.
  */
 #define MTYPER          (_W5300_IO_BASE_ + 0x30)
 
@@ -519,7 +519,7 @@ extern "C" {
 /**
  *  @ingroup Common_register_group_W5300
  *  @brief PPP LCP magic number register
- *  @details It configures byte value to be used for 4bytes ��Magic Number�� during LCP negotiation with PPPoE server.
+ *  @details It configures byte value to be used for 4bytes ??Magic Number?? during LCP negotiation with PPPoE server.
  */
 #define PMAGICR         (_W5300_IO_BASE_ + 0x38)
 
@@ -560,7 +560,7 @@ extern "C" {
  *  @ingroup Common_register_group_W5300 
  *  @brief Fragment MTU register
  *  @details When communicating with the peer having a different MTU, W5300 can receive an ICMP(Fragment MTU) packet. 
- *  At this case, IR(FMTU) becomes ��1�� and destination IP address and fragment MTU value of ICMP packet can be acquired through UIPR and FMTUR.
+ *  At this case, IR(FMTU) becomes ??1?? and destination IP address and fragment MTU value of ICMP packet can be acquired through UIPR and FMTUR.
  *  In order to keep communicating with the peer having Fragment MTU, set the FMTUR first in Sn_MSSR of the SOCKETn, and try the next communication. 
  */
 #define FMTUR           (_W5300_IO_BASE_ + 0x4E)
@@ -944,9 +944,9 @@ extern "C" {
 /**
  * @brief  MAC filter bit of \ref Sn_MR
  * @details It is valid in MACRAW(@ref Sn_MR_MACRAW).
- * When this bit is set as ��1��, W5300 can receive packet that is belong in itself or broadcasting.
- * When this bit is set as ��0��, W5300 can receive all packets on Ethernet.
- * When using the hybrid TCP/IP stack, it is recommended to be set as ��1�� for reducing the receiving overhead of host. \n
+ * When this bit is set as ??1??, W5300 can receive packet that is belong in itself or broadcasting.
+ * When this bit is set as ??0??, W5300 can receive all packets on Ethernet.
+ * When using the hybrid TCP/IP stack, it is recommended to be set as ??1?? for reducing the receiving overhead of host. \n
  * 0 : Disable, 1 : Enable
  */
 #define Sn_MR_MF           (1 << 6)             

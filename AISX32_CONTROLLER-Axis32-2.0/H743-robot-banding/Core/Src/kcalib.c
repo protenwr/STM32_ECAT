@@ -42,8 +42,8 @@
 //0x20015030  +  0x80
 
 unsigned short TSC_Value_X,TSC_Value_Y;
-extern unsigned short TouchX,TouchY; //í„°ì¹˜íŒë„¬ ìœ„ì¹˜ ì €ì¥
-extern float TOUCH_CLB[6]; //í„°ì¹˜ì¼ˆë¦¬ë¸Œë ˆì´ì…˜ ë°ì´íƒ€ë²„í¼
+extern unsigned short TouchX,TouchY; //ÅÍÄ¡ÆÇ³Ú À§Ä¡ ÀúÀå
+extern float TOUCH_CLB[6]; //ÅÍÄ¡ÄÌ¸®ºê·¹ÀÌ¼Ç µ¥ÀÌÅ¸¹öÆÛ
 
 
 //double TOUCH_CLB[0] = -0.203811, TOUCH_CLB[1] = -0.001328, TOUCH_CLB[2] = 825.413940, TOUCH_CLB[3] = -0.000720, TOUCH_CLB[4] = 0.125345, TOUCH_CLB[5] = -21.958294;
@@ -53,7 +53,7 @@ extern int BelTimer;
 
 
 
-void TP_GetMedianAdXY(void)	//10ë²ˆì„ ì½ì–´ì„œ 5ë²ˆì§¸ê°’ì„ ì €ì¥
+void TP_GetMedianAdXY(void)	//10¹øÀ» ÀĞ¾î¼­ 5¹øÂ°°ªÀ» ÀúÀå
 {
 	unsigned int xx,yy;
 	char buffer[60];
@@ -87,7 +87,7 @@ void TP_GetMedianAdXY(void)	//10ë²ˆì„ ì½ì–´ì„œ 5ë²ˆì§¸ê°’ì„ ì €ì¥
     
     TSC_Value_X = 0;
 	TSC_Value_Y = 0;
-    	//1ë²ˆì—ì„œ 9ë²ˆê¹Œì§€ í•©ì‚°í•˜ì—¬ 8ë¡œ ë‚˜ëˆˆë‹¤
+    	//1¹ø¿¡¼­ 9¹ø±îÁö ÇÕ»êÇÏ¿© 8·Î ³ª´«´Ù
     for (i=1; i<9; i++)
     {
         TSC_Value_X += madx[i];
@@ -167,16 +167,16 @@ void TS_Calibration(void)
   	{
   		tsi=i;
   		tsc=1;
-  		Ellipse(Xd[i], Yd[i] , 6,6, LCD_COLOR_RED);     //í„°ì¹˜ìœ„ì¹˜ ê·¸ë¦¬ê¸°(Xd[i], Yd[i]);
-  		Ellipse(Xd[i], Yd[i] , 5,5, LCD_COLOR_RED);     //í„°ì¹˜ìœ„ì¹˜ ê·¸ë¦¬ê¸°(Xd[i], Yd[i]);
-  		Ellipse(Xd[i], Yd[i] , 4,4, LCD_COLOR_RED);     //í„°ì¹˜ìœ„ì¹˜ ê·¸ë¦¬ê¸°(Xd[i], Yd[i]);
-  		Ellipse(Xd[i], Yd[i] , 3,3, LCD_COLOR_RED);     //í„°ì¹˜ìœ„ì¹˜ ê·¸ë¦¬ê¸°(Xd[i], Yd[i]);
-  		Ellipse(Xd[i], Yd[i] , 2,2, LCD_COLOR_RED);     //í„°ì¹˜ìœ„ì¹˜ ê·¸ë¦¬ê¸°(Xd[i], Yd[i]);
+  		Ellipse(Xd[i], Yd[i] , 6,6, LCD_COLOR_RED);     //ÅÍÄ¡À§Ä¡ ±×¸®±â(Xd[i], Yd[i]);
+  		Ellipse(Xd[i], Yd[i] , 5,5, LCD_COLOR_RED);     //ÅÍÄ¡À§Ä¡ ±×¸®±â(Xd[i], Yd[i]);
+  		Ellipse(Xd[i], Yd[i] , 4,4, LCD_COLOR_RED);     //ÅÍÄ¡À§Ä¡ ±×¸®±â(Xd[i], Yd[i]);
+  		Ellipse(Xd[i], Yd[i] , 3,3, LCD_COLOR_RED);     //ÅÍÄ¡À§Ä¡ ±×¸®±â(Xd[i], Yd[i]);
+  		Ellipse(Xd[i], Yd[i] , 2,2, LCD_COLOR_RED);     //ÅÍÄ¡À§Ä¡ ±×¸®±â(Xd[i], Yd[i]);
 
         //void Ellipse(long xcent, long ycent, long rx, long ry, unsigned int color){;
         
   		Delay(900);	//0.9 sec
-  		TP_GetMedianAdXY();		//í„°ì¹˜ì¢Œí‘œë¥¼ ì½ëŠ”ë‹¤
+  		TP_GetMedianAdXY();		//ÅÍÄ¡ÁÂÇ¥¸¦ ÀĞ´Â´Ù
 
   		Ellipse(Xd[i], Yd[i],8,8, LCD_COLOR_BLUE);
   		Delay(300);	//0.3 sec
@@ -278,7 +278,7 @@ void Calibration(void)
     
     DrawLine(0,(768/2)-10,0,(768/2)+10,LCD_COLOR_RED);  
     DrawLine(0,(768/2),15,(768/2),LCD_COLOR_RED);  
-    TP_GetMedianAdXY();		//í„°ì¹˜ì¢Œí‘œë¥¼ ì½ëŠ”ë‹¤
+    TP_GetMedianAdXY();		//ÅÍÄ¡ÁÂÇ¥¸¦ ÀĞ´Â´Ù
     int xx1 = TSC_Value_X;
     DrawLine(0,(768/2)-10,0,(768/2)+10,LCD_COLOR_BLACK);  
     DrawLine(0,(768/2),15,(768/2),LCD_COLOR_BLACK);  
@@ -289,7 +289,7 @@ void Calibration(void)
      
     DrawLine(1023,(768/2)-10,1023,(768/2)+10,LCD_COLOR_RED);  
     DrawLine(1023-15,(768/2),1023,(768/2),LCD_COLOR_RED);  
-    TP_GetMedianAdXY();		//í„°ì¹˜ì¢Œí‘œë¥¼ ì½ëŠ”ë‹¤
+    TP_GetMedianAdXY();		//ÅÍÄ¡ÁÂÇ¥¸¦ ÀĞ´Â´Ù
     int xx2 = TSC_Value_X;
     DrawLine(1023,(768/2)-10,1023,(768/2)+10,LCD_COLOR_BLACK);  
     DrawLine(1023-15,(768/2),1023,(768/2),LCD_COLOR_BLACK);  
@@ -300,7 +300,7 @@ void Calibration(void)
     
     DrawLine(1024/2,0,1024/2,10,LCD_COLOR_RED);  
     DrawLine((1024/2)-10,0,(1024/2)+10,0,LCD_COLOR_RED);  
-    TP_GetMedianAdXY();		//í„°ì¹˜ì¢Œí‘œë¥¼ ì½ëŠ”ë‹¤
+    TP_GetMedianAdXY();		//ÅÍÄ¡ÁÂÇ¥¸¦ ÀĞ´Â´Ù
     int yy1 = TSC_Value_Y;
     DrawLine(1024/2,0,1024/2,10,LCD_COLOR_BLACK);  
     DrawLine((1024/2)-10,0,(1024/2)+10,0,LCD_COLOR_BLACK);  
@@ -311,7 +311,7 @@ void Calibration(void)
      
     DrawLine(1024/2,767-15,1024/2,767,LCD_COLOR_RED);  
     DrawLine((1024/2)-10,767,(1024/2)+10,767,LCD_COLOR_RED);  
-    TP_GetMedianAdXY();		//í„°ì¹˜ì¢Œí‘œë¥¼ ì½ëŠ”ë‹¤
+    TP_GetMedianAdXY();		//ÅÍÄ¡ÁÂÇ¥¸¦ ÀĞ´Â´Ù
     int yy2 = TSC_Value_Y;
     DrawLine(1024/2,767-15,1024/2,767,LCD_COLOR_RED);  
     DrawLine((1024/2)-10,767,(1024/2)+10,767,LCD_COLOR_RED);  

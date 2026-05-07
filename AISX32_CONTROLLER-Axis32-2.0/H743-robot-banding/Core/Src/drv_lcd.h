@@ -70,14 +70,14 @@
      
 //HDMI 1027x768                 
 #define _HDMI_60MHZ                 1
-//ï¿½ï¼º LCD - LMS700
+//?£Ú LCD - LMS700
 #define _LCD_LMS700                 0
-//Ä¸ï¿½ï¿½Ä¡
+//©§???
 #define _LCD_7_CAP                  0
 
 
 
-//ï¿½ï¼º LCD - LMS700
+//?£Ú LCD - LMS700
 #if _LCD_LMS700
 #define LCD_WIDTH	 800
 #define LCD_HEIGHT	480
@@ -101,7 +101,7 @@
 
 
 #if _LCD_7_CAP
-//Ä¸ï¿½ï¿½Ä¡
+//©§???
 #define LCD_WIDTH  800
 #define LCD_HEIGHT 480
 #define HFP   210

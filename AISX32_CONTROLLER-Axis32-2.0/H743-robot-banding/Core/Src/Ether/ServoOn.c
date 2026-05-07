@@ -16,21 +16,21 @@
 extern Slave_Out_Map *output_pt[];
 extern Slave_In_Map  *input_pt[];
 
-// ê° ì¶•ì˜ ìƒíƒœ ê´€ë¦¬ ë³€ìˆ˜
+// °¢ ÃàÀÇ »óÅÂ °ü¸® º¯¼ö
 static double swing_angle = 0;
 static uint32_t wait_counter = 0;
 int32_t start_pos[MAX_SLAVES] = {0,};
 static int is_pos_captured[MAX_SLAVES] = {0,}; 
 static uint32_t state_stable_cnt[MAX_SLAVES] = {0,};
 
-// ì œì–´ íŒŒë¼ë¯¸í„° (Control Parameters)
-#define STATE_CONFIRM_CYCLES 50       // 50ms ëŒ€ê¸° (ì•ˆì •ì ì¸ ìƒíƒœ ì „í™˜ ë³´ì¥)
-#define SWING_WAIT_CYCLES    3000     // S-ON ì™„ë£Œ í›„ 3ì´ˆ(3000ms) ëŒ€ê¸°
-#define SWING_AMPLITUDE      209715200 // ìŠ¤ìœ™ ì§„í­ (200ë°”í€´ = 200 * 1048576)
-#define SWING_SPEED          0.0002    // ì£¼í–‰ ì†ë„ (200ë°”í€´ íšŒì „ ì‹œ ìµœëŒ€ 2400RPM ì œí•œ)
+// Á¦¾î ÆÄ¶ó¹ÌÅÍ (Control Parameters)
+#define STATE_CONFIRM_CYCLES 50       // 50ms ´ë±â (¾ÈÁ¤ÀûÀÎ »óÅÂ ÀüÈ¯ º¸Àå)
+#define SWING_WAIT_CYCLES    3000     // S-ON ¿Ï·á ÈÄ 3ÃÊ(3000ms) ´ë±â
+#define SWING_AMPLITUDE      209715200 // ½ºÀ® ÁøÆø (200¹ÙÄû = 200 * 1048576)
+#define SWING_SPEED          0.0002    // ÁÖÇà ¼Óµµ (200¹ÙÄû È¸Àü ½Ã ÃÖ´ë 2400RPM Á¦ÇÑ)
 
 /**
- * @brief ì„œë³´ ëª¨í„° ìƒíƒœ ë¨¸ì‹  ì œì–´ (1ms ë£¨í”„ ë‚´ ì‹¤í–‰)
+ * @brief ¼­º¸ ¸ğÅÍ »óÅÂ ¸Ó½Å Á¦¾î (1ms ·çÇÁ ³» ½ÇÇà)
  */
 __attribute__((section(".RamFunc"))) void ServoOnControl(int slave_count) {
     for (int i = 1; i <= slave_count; i++) {
@@ -43,16 +43,16 @@ __attribute__((section(".RamFunc"))) void ServoOnControl(int slave_count) {
         uint16_t status = in_data.statusword;
         uint16_t control = 0;
 
-        // 1. CSP ëª¨ë“œ ê³ ì • ë° ì´ˆê¸° ìœ„ì¹˜ ì¶”ì¢…
+        // 1. CSP ¸ğµå °íÁ¤ ¹× ÃÊ±â À§Ä¡ ÃßÁ¾
         out_data.mode_op = 8; 
 
-        // Operation Enabled (0x0027) ë„ë‹¬ ì „ê¹Œì§€ëŠ” í•­ìƒ í˜„ì¬ ìœ„ì¹˜ë¥¼ ëª©í‘œ ìœ„ì¹˜ë¡œ ì¶”ì¢…í•˜ì—¬ CSP ì§„ì… ì¡°ê±´ì„ ë§Œì¡±ì‹œí‚µë‹ˆë‹¤.
+        // Operation Enabled (0x0027) µµ´Ş Àü±îÁö´Â Ç×»ó ÇöÀç À§Ä¡¸¦ ¸ñÇ¥ À§Ä¡·Î ÃßÁ¾ÇÏ¿© CSP ÁøÀÔ Á¶°ÇÀ» ¸¸Á·½ÃÅµ´Ï´Ù.
         if ((status & 0x006f) != 0x0027) {
             out_data.target_pos = in_data.actual_pos;
             is_pos_captured[i-1] = 0; 
         }
 
-        // 2. ìƒíƒœ ë¨¸ì‹  ì œì–´
+        // 2. »óÅÂ ¸Ó½Å Á¦¾î
         if (status & 0x0008) { // Fault
             control = 0x0080; 
             state_stable_cnt[i-1] = 0;
@@ -82,7 +82,7 @@ __attribute__((section(".RamFunc"))) void ServoOnControl(int slave_count) {
 }
 
 /**
- * @brief ì •í˜„íŒŒ ìœ„ì¹˜ ìŠ¤ìœ™ ì œì–´ (1ms ë£¨í”„ ë‚´ ì‹¤í–‰)
+ * @brief Á¤ÇöÆÄ À§Ä¡ ½ºÀ® Á¦¾î (1ms ·çÇÁ ³» ½ÇÇà)
  */
 __attribute__((section(".RamFunc"))) void ServoSwing(int slave_count) {
     int all_on = 1;

@@ -100,15 +100,15 @@
 #define POST_TIME_1MS  48000
 
 /*
-64k BANKëŠ” 125ê°œì´ë‹¤
-S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 0
-64k BANK 0 ~ 5 ëŠ” í°íŠ¸ ì˜ì—­
-64k BANK 6 ~ 11 ëŠ” ê¸°ê³„ì‚¬ì§„ ì˜ì—­
-64k BANK 12 ëŠ” í„°ì¹˜ ë°ì´íƒ€ ì˜ì—­
-64k BANK 13 ëŠ” íŒŒë¼ë©”íƒ€ ì˜ì—­
+64k BANK´Â 125°³ÀÌ´Ù
+S25 ½Ã¸®¾óÇÃ·¡½¬ 0
+64k BANK 0 ~ 5 ´Â ÆùÆ® ¿µ¿ª
+64k BANK 6 ~ 11 ´Â ±â°è»çÁø ¿µ¿ª
+64k BANK 12 ´Â ÅÍÄ¡ µ¥ÀÌÅ¸ ¿µ¿ª
+64k BANK 13 ´Â ÆÄ¶ó¸ŞÅ¸ ¿µ¿ª
 
-S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 1
-64k BANK 0 ~ 79 ëŠ” ë°ì´íƒ€ ì˜ì—­
+S25 ½Ã¸®¾óÇÃ·¡½¬ 1
+64k BANK 0 ~ 79 ´Â µ¥ÀÌÅ¸ ¿µ¿ª
 */
 /*
 #define TOUCH_AREA                0
@@ -177,11 +177,11 @@ S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 1
 //#define  NO_SERVO_STOP	(-1)
 //#define  NO_SERVO_ONOFF	(-1)
 
-//ë°©í–¥
-#define  SERVO_CW	0  //ì‹œê³„ë°©í–¥
-#define  SERVO_CCW	1  //ë°˜ì‹œê³„ë°©í–¥
-#define  CW		0  //ì‹œê³„ë°©í–¥
-#define  CCW	1  //ë°˜ì‹œê³„ë°©í–¥
+//¹æÇâ
+#define  SERVO_CW	0  //½Ã°è¹æÇâ
+#define  SERVO_CCW	1  //¹İ½Ã°è¹æÇâ
+#define  CW		0  //½Ã°è¹æÇâ
+#define  CCW	1  //¹İ½Ã°è¹æÇâ
 #define  UP		0  //
 #define  DOWN	1  //
 
@@ -194,34 +194,34 @@ S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 1
 #define AUTO	1
 
 
-//ë³´ê°„ë™ì‘ìƒíƒœ
-#define  NON_INTERPOLATION			0 //ë³´ê°„ìƒíƒœì—†ìŒ
-#define  LINEAR_INTERPOLATION		1 //ì§ì„ ë³´ê°„ë™ì‘ìƒíƒœ
-#define  CIRCULAR_INTERPOLATION		2 //ì›í˜¸ë³´ê´€ë™ì‘ìƒíƒœ
-//ì„œë³´ë™ì‘ìƒíƒœ
+//º¸°£µ¿ÀÛ»óÅÂ
+#define  NON_INTERPOLATION			0 //º¸°£»óÅÂ¾øÀ½
+#define  LINEAR_INTERPOLATION		1 //Á÷¼±º¸°£µ¿ÀÛ»óÅÂ
+#define  CIRCULAR_INTERPOLATION		2 //¿øÈ£º¸°üµ¿ÀÛ»óÅÂ
+//¼­º¸µ¿ÀÛ»óÅÂ
 #define  POSITION_MODE	0
 #define  VELOCITY_MODE	1
 #define  TORQUE_MODE	2
-//ì„œë³´ì •ì§€ë°©ë²•
-#define NON_STOP		    0  //ìŠ¤í†± ì•ˆí•œë‹¤
-#define SLOW_STOP		    1  //ê°ì†ì •ì§€
-#define EMERGENCY_STOP	    2  //ê¸‰ì†ì •ì§€(ì•ŒëŒë°œìƒê³¼ ê´€ê³„ì—…ì´)
+//¼­º¸Á¤Áö¹æ¹ı
+#define NON_STOP		    0  //½ºÅé ¾ÈÇÑ´Ù
+#define SLOW_STOP		    1  //°¨¼ÓÁ¤Áö
+#define EMERGENCY_STOP	    2  //±Ş¼ÓÁ¤Áö(¾Ë¶÷¹ß»ı°ú °ü°è¾÷ÀÌ)
 
-//ì›ì ì°¾ê¸°ë°©ë²•
+//¿øÁ¡Ã£±â¹æ¹ı
 #define  NO_HOME				0
 #define  HOME_METHOD_SENSOR		1
 #define  HOME_METHOD_BATTERY	2
-//ì›ì ìƒíƒœ
+//¿øÁ¡»óÅÂ
 #define  HOME_ERROR		-2
 #define  HOME_COMPLETE	-1
 #define  HOME_STOP		0
 #define  HOME_START		1
 
-//í”„ë¡œíŒŒì¼ì‹œì‘
+//ÇÁ·ÎÆÄÀÏ½ÃÀÛ
 #define  PROFILE_STOP		0
 #define  PROFILE_START		1
 
-//ë³´ê°„
+//º¸°£
 #define  NO_INTERPOLATION	0
 #define  INTERPOLATION		1
 
@@ -237,16 +237,16 @@ S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 1
 
 
 //
-////ì„œë³´ ì´ˆê¸°í™” ê´€ë ¨ ë©”ì„¸ì§€
-//#define BEFOER_ETHERCAT_INITIALIZATION  				0   //ì´ˆê¸°í™”ì‹¤í–‰ì „
-//#define ETHERCAT_INITIALIZING_COMPLETE  				1   //ì´ˆê¸°í™”ì™„ë£Œ
-//#define ETHERCAT_INITIALIZING           				2   //ì´ˆê¸°í™”ì¤‘
-//#define ETHERCAT_INITIALIZING_SAFE_OP_ERROR     		3   //ì´ˆê¸°í™” SAFR_OP ì—ëŸ¬
-//#define ETHERCAT_INITIALIZING_OPERATIONAL_ERROR 		4   //ì´ˆê¸°í™” OP ì—ëŸ¬
-//#define ETHERCAT_INITIALIZING_POWER_CABLE_ERROR			5   //ì´ˆê¸°í™” ì „ì›ë˜ëŠ” ì¼€ì´ë¸”ì—ëŸ¬
-//#define ETHERCAT_INITIALIZING_MANY_SLAVE_COUNT_ERROR 	6   //ì´ˆê¸°í™” ìŠ¬ë ˆì´ë¸Œìˆ˜ê°€ ë§ì€ ì—ëŸ¬
-//#define ETHERCAT_INITIALIZING_FEWER_SLAVE_COUNT_ERROR 	7   //ì´ˆê¸°í™” ìŠ¬ë ˆì´ë¸Œìˆ˜ê°€ ì ì€ ì—ëŸ¬
-//#define ETHERCAT_INITIALIZING_ERROR 					8   //ì´ˆê¸°í™”ì—ëŸ¬
+////¼­º¸ ÃÊ±âÈ­ °ü·Ã ¸Ş¼¼Áö
+//#define BEFOER_ETHERCAT_INITIALIZATION  				0   //ÃÊ±âÈ­½ÇÇàÀü
+//#define ETHERCAT_INITIALIZING_COMPLETE  				1   //ÃÊ±âÈ­¿Ï·á
+//#define ETHERCAT_INITIALIZING           				2   //ÃÊ±âÈ­Áß
+//#define ETHERCAT_INITIALIZING_SAFE_OP_ERROR     		3   //ÃÊ±âÈ­ SAFR_OP ¿¡·¯
+//#define ETHERCAT_INITIALIZING_OPERATIONAL_ERROR 		4   //ÃÊ±âÈ­ OP ¿¡·¯
+//#define ETHERCAT_INITIALIZING_POWER_CABLE_ERROR			5   //ÃÊ±âÈ­ Àü¿ø¶Ç´Â ÄÉÀÌºí¿¡·¯
+//#define ETHERCAT_INITIALIZING_MANY_SLAVE_COUNT_ERROR 	6   //ÃÊ±âÈ­ ½½·¹ÀÌºê¼ö°¡ ¸¹Àº ¿¡·¯
+//#define ETHERCAT_INITIALIZING_FEWER_SLAVE_COUNT_ERROR 	7   //ÃÊ±âÈ­ ½½·¹ÀÌºê¼ö°¡ ÀûÀº ¿¡·¯
+//#define ETHERCAT_INITIALIZING_ERROR 					8   //ÃÊ±âÈ­¿¡·¯
 //
 
 
@@ -258,17 +258,17 @@ S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 1
 
 
 /*
-S25FL164  8MBYTE   64K  128ê°œ
-S25FL256  32MBYTE  64K  512ê°œ
+S25FL164  8MBYTE   64K  128°³
+S25FL256  32MBYTE  64K  512°³
 
-S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 0
-64k BANK 0 ~ 5 ëŠ” í°íŠ¸ ì˜ì—­
-64k BANK 6 ~ 11 ëŠ” ê¸°ê³„ì‚¬ì§„ ì˜ì—­
-64k BANK 12 ëŠ” í„°ì¹˜ ë°ì´íƒ€ ì˜ì—­
-64k BANK 13 ëŠ” íŒŒë¼ë©”íƒ€ ì˜ì—­
+S25 ½Ã¸®¾óÇÃ·¡½¬ 0
+64k BANK 0 ~ 5 ´Â ÆùÆ® ¿µ¿ª
+64k BANK 6 ~ 11 ´Â ±â°è»çÁø ¿µ¿ª
+64k BANK 12 ´Â ÅÍÄ¡ µ¥ÀÌÅ¸ ¿µ¿ª
+64k BANK 13 ´Â ÆÄ¶ó¸ŞÅ¸ ¿µ¿ª
 
-S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 1
-64k BANK 0 ~ 79 ëŠ” ë°ì´íƒ€ ì˜ì—­
+S25 ½Ã¸®¾óÇÃ·¡½¬ 1
+64k BANK 0 ~ 79 ´Â µ¥ÀÌÅ¸ ¿µ¿ª
 */
 
 #define TOUCH_AREA                0
@@ -298,10 +298,10 @@ S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 1
 #define GROUP_E                 4
 #define GROUP_F                 5
 
-#define MAX_GROUP_COUNT			6 //ì²œì²´ê·¸ë£¹ìˆ˜
-#define GROUP_SERVO_COUNT		7 //ê·¸ë£¹ë³„ ëª¨í„°ìˆ˜
-#define GROUP_SERVO_COUNT_BUF	(GROUP_SERVO_COUNT + 1) //ê·¸ë£¹ë³„ ë³´ê°„ë²„í¼
-#define GROUP_INTERPOLATION_BUF	(GROUP_SERVO_COUNT_BUF - 1) //ê·¸ë£¹ë³„ ë§ˆì§€ë§‰ ë³´ê°„ë²„í¼
+#define MAX_GROUP_COUNT			6 //ÃµÃ¼±×·ì¼ö
+#define GROUP_SERVO_COUNT		7 //±×·ìº° ¸ğÅÍ¼ö
+#define GROUP_SERVO_COUNT_BUF	(GROUP_SERVO_COUNT + 1) //±×·ìº° º¸°£¹öÆÛ
+#define GROUP_INTERPOLATION_BUF	(GROUP_SERVO_COUNT_BUF - 1) //±×·ìº° ¸¶Áö¸· º¸°£¹öÆÛ
 #define  SERVO_UN_USE	(-1)
 
 #define BENDING_ROBOT_COUNT	2
@@ -313,9 +313,9 @@ S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 1
 #define  ROBOT_AXIS5		4
 #define  ROBOT_AXIS6		5
 
-#define  BEND_SERVO			3	//ë°´ë”©
-#define  BEND_STOPE_SERVO	4 	//ë°´ë”© ìŠ¤í† í¼
-#define  BEND_ROLLER_SERVO	5	//ë°´ë”© ë¡¤ëŸ¬
+#define  BEND_SERVO			3	//¹êµù
+#define  BEND_STOPE_SERVO	4 	//¹êµù ½ºÅäÆÛ
+#define  BEND_ROLLER_SERVO	5	//¹êµù ·Ñ·¯
 
 #define  FEED_SERVO			6
 
@@ -334,16 +334,16 @@ S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 1
 #define  FRB_DATA		9999997
 #define  NOT_DATA		9999996
 
-#define  ROBOT_COORDINATE_SYSTEM		0  //ë¡œë³´íŠ¸ ì¢Œí‘œê³„
-#define  MACHINE_COORDINATE_SYSTEM		1  //ê¸°ê³„ ì¢Œí‘œê³„
+#define  ROBOT_COORDINATE_SYSTEM		0  //·Îº¸Æ® ÁÂÇ¥°è
+#define  MACHINE_COORDINATE_SYSTEM		1  //±â°è ÁÂÇ¥°è
 
 #define PI()   3.1415926535897932384626433832795
 #define DegreesToRadians (PI() / 180.0)
 #define RadiansToDegrees (180.0 / PI())
 
-#define NUMBER_OF_BENDING_TOOL_RADIUS	4  //ë°´ë”©íˆ´ ë°˜ê²½ê°¯ìˆ˜ //ë°´ë”©í™ˆ ë‹¨ìˆ˜
-#define BENDING_POINT_COUNT  4 //ë°´ë”©íˆ´ì˜ ë°´ë”©ë°˜ê²½ ìˆ˜
-#define CONTINUOUS_INTERPOLATION_BUFFER_COUNT  10 //ì—°ì†ë³´ê°„ ë²„í¼ ìˆ˜
+#define NUMBER_OF_BENDING_TOOL_RADIUS	4  //¹êµùÅø ¹İ°æ°¹¼ö //¹êµùÈ¨ ´Ü¼ö
+#define BENDING_POINT_COUNT  4 //¹êµùÅøÀÇ ¹êµù¹İ°æ ¼ö
+#define CONTINUOUS_INTERPOLATION_BUFFER_COUNT  10 //¿¬¼Óº¸°£ ¹öÆÛ ¼ö
 
 #define COORDINATE_DATA_TO_PULSE_SCALE		40000
 
@@ -367,12 +367,12 @@ S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 1
 #define GUIDE			1
 
 #define COMMAND			0
-#define RADIUS			1  //ë°˜ê²½ì´ ì–‘ìˆ˜ì¼ë•ŒëŠ” ì‹œê³„ë°©í–¥ì´ê³  ìŒìˆ˜ì¼ë•ŒëŠ” ë°˜ì‹œê³„ ë°©í–¥ìœ¼ë¡œ íšŒì „í•œë‹¤
+#define RADIUS			1  //¹İ°æÀÌ ¾ç¼öÀÏ¶§´Â ½Ã°è¹æÇâÀÌ°í À½¼öÀÏ¶§´Â ¹İ½Ã°è ¹æÇâÀ¸·Î È¸ÀüÇÑ´Ù
 #define START_ANG		2
-#define END_ANG			3 //mpgë¡œ ë™ì‘í• ë•Œ ì—­íšŒì „ì‹œì—ë§Œ ì‚¬ìš©ë¨
+#define END_ANG			3 //mpg·Î µ¿ÀÛÇÒ¶§ ¿ªÈ¸Àü½Ã¿¡¸¸ »ç¿ëµÊ
 #define LENGTH			4
 
-#define MOVE_DIRECTION	3 //ì§ì„ ì´ë™ì‹œ ì´ë™ë°©í–¥
+#define MOVE_DIRECTION	3 //Á÷¼±ÀÌµ¿½Ã ÀÌµ¿¹æÇâ
 #define BACK_OR_FRONT	0
 #define UP_OR_DOWN		1
 
@@ -408,10 +408,10 @@ S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 1
 
 
 
-#define BEFOER_ETHERCAT_INITIALIZATION  0   //ì´ˆê¸°í™”ì‹¤í–‰ì „
-#define ETHERCAT_INITIALIZING_COMPLETE  1   //ì´ˆê¸°í™”ì™„ë£Œ
-#define ETHERCAT_INITIALIZING           2   //ì´ˆê¸°í™”ì¤‘
-#define ETHERCAT_INITIALIZING_ERROR     3   //ì´ˆê¸°í™”ì—ëŸ¬
+#define BEFOER_ETHERCAT_INITIALIZATION  0   //ÃÊ±âÈ­½ÇÇàÀü
+#define ETHERCAT_INITIALIZING_COMPLETE  1   //ÃÊ±âÈ­¿Ï·á
+#define ETHERCAT_INITIALIZING           2   //ÃÊ±âÈ­Áß
+#define ETHERCAT_INITIALIZING_ERROR     3   //ÃÊ±âÈ­¿¡·¯
 
 
 
@@ -454,10 +454,10 @@ S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 1
 #define ABS		1
 #define LEFT	2
 #define RIGHT	3
-#define FDPO	4  //í”¼ë”©ìœ„ì¹˜
+#define FDPO	4  //ÇÇµùÀ§Ä¡
 
 
-//ê³µê¸‰ì¥ì¹˜
+//°ø±ŞÀåÄ¡
 #define SUPPLY_UP_DOWN_DOWN_POSITION            0 //300mm
 #define SUPPLY_UP_DOWN_DOWN_POSITION_1          1 //2mm
 #define SUPPLY_UP_DOWN_DOWN_POSITION_2          2 //-10mm
@@ -465,10 +465,10 @@ S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 1
 #define SUPPLY_MOVE_SCANNER_POSITION           	4 //200mm
 #define SUPPLY_MOVE_TAKE_OUT_POSITION           5 //495mm
 
-#define SUPPLY_SERVO_MOTOR_MANUAL_SPEED         7 //ëª¨í„°ìˆ˜ë™ì†ë„
-#define SUPPLY_AND_BENDING_DEVIATION            8 //íŒŒì´í”„ê³µê¸‰ì¥ì¹˜ ë° ë²¤ë”©ë¨¸ì‹ ì˜ ìœ„ì¹˜í¸ì°¨
-#define SUPPLY_USE                              9 //ê³µê¸‰ì¥ì¹˜ì‚¬ìš©
-#define SUPPLY_SENSE_TIMER                      10 //ì„¼ì„œ ìœ ì§€ íƒ€ì´ë¨¸
+#define SUPPLY_SERVO_MOTOR_MANUAL_SPEED         7 //¸ğÅÍ¼öµ¿¼Óµµ
+#define SUPPLY_AND_BENDING_DEVIATION            8 //ÆÄÀÌÇÁ°ø±ŞÀåÄ¡ ¹× º¥µù¸Ó½ÅÀÇ À§Ä¡ÆíÂ÷
+#define SUPPLY_USE                              9 //°ø±ŞÀåÄ¡»ç¿ë
+#define SUPPLY_SENSE_TIMER                      10 //¼¾¼­ À¯Áö Å¸ÀÌ¸Ó
 
 
 
@@ -502,14 +502,14 @@ S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 1
 
 
 
-//ì—ëŸ¬ ì¢…ë¥˜
+//¿¡·¯ Á¾·ù
 #define ROBOTA_FINGER_ROTATE_CY_SENSOR_ERROR	1
 #define ROBOTB_FINGER_ROTATE_CY_SENSOR_ERROR	2
 #define ROBOTA_FINGER_CY_SENSOR_ERROR			3
 #define ROBOTB_FINGER_CY_SENSOR_ERROR			4
 #define ROBOTC_FINGER_CY_SENSOR_ERROR			5
 #define ROBOTD_FINGER_CY_SENSOR_ERROR			6
-#define CHUCK_SENSOR_ERROR						7 //ì²™ íŒŒì´í”„ ê°ì§€
+#define CHUCK_SENSOR_ERROR						7 //Ã´ ÆÄÀÌÇÁ °¨Áö
 //#define ROBOTA_BENDING_HEAD_SENSOR_ERROR		8
 //#define ROBOTB_BENDING_HEAD_SENSOR_ERROR		9
 #define ROBOTA_FINGER_SENSOR_ERROR				10
@@ -524,11 +524,11 @@ S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 1
 #define TEKE_OUT_ROTATE_CYLINDER_LEFT_SENSOR_ERROR		17
 #define RTEKE_OUT_ROTATE_CYLINDER_RIGHT_SENSOR_ERROR	18
 
-#define ROBOTA_BENDING_FINGER_PIPE_CHECK_SENSOR_ERROR		19 //ë°´ë”©ë¡œë³´íŠ¸A í•‘ê±° íŒŒì´í”„ ê°ì§€ ì„¼ì„œ
-#define ROBOTB_BENDING_FINGER_PIPE_CHECK_SENSOR_ERROR		20 //ë°´ë”©ë¡œë³´íŠ¸B í•‘ê±° íŒŒì´í”„ ê°ì§€ ì„¼ì„œ
+#define ROBOTA_BENDING_FINGER_PIPE_CHECK_SENSOR_ERROR		19 //¹êµù·Îº¸Æ®A ÇÎ°Å ÆÄÀÌÇÁ °¨Áö ¼¾¼­
+#define ROBOTB_BENDING_FINGER_PIPE_CHECK_SENSOR_ERROR		20 //¹êµù·Îº¸Æ®B ÇÎ°Å ÆÄÀÌÇÁ °¨Áö ¼¾¼­
 
-#define AUXILIARY_ROBOTC_FINGER_PIPE_CHECK_SENSOR_ERROR		21 //ë³´ì¡°ë¡œë³´íŠ¸A í•‘ê±° íŒŒì´í”„ ê°ì§€ ì„¼ì„œ
-#define AUXILIARY_ROBOTD_FINGER_PIPE_CHECK_SENSOR_ERROR		22 //ë³´ì¡°ë¡œë³´íŠ¸B í•‘ê±° íŒŒì´í”„ ê°ì§€ ì„¼ì„œ
+#define AUXILIARY_ROBOTC_FINGER_PIPE_CHECK_SENSOR_ERROR		21 //º¸Á¶·Îº¸Æ®A ÇÎ°Å ÆÄÀÌÇÁ °¨Áö ¼¾¼­
+#define AUXILIARY_ROBOTD_FINGER_PIPE_CHECK_SENSOR_ERROR		22 //º¸Á¶·Îº¸Æ®B ÇÎ°Å ÆÄÀÌÇÁ °¨Áö ¼¾¼­
 
 
 
@@ -539,11 +539,11 @@ S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 1
 
 
 // InBuf
-//#define IESTOP_SW 		        0 //íŒŒì›Œ ì „ì›ì°¨ë‹¨, ì„œë³´ ë¸Œë ˆì´í¬ ì „ì› ì°¨ë‹¨ //ì»¨íŠ¸ë¡¤ ì „ì›ì€ ì°¨ë‹¨í•˜ì§€ ì•ŠëŠ”ë‹¤
+//#define IESTOP_SW 		        0 //ÆÄ¿ö Àü¿øÂ÷´Ü, ¼­º¸ ºê·¹ÀÌÅ© Àü¿ø Â÷´Ü //ÄÁÆ®·Ñ Àü¿øÀº Â÷´ÜÇÏÁö ¾Ê´Â´Ù
 #define IROBOTA_STEPRUN_SW 	    1
 #define IROBOTA_AUTO_SW 		2
-#define ISTOP_SW 		        3 //ìë™ì¼ë•Œ ìŠ¤í…ìœ¼ë¡œ ë³€ê²½í•œë‹¤
-#define IAUTO_MANUAL            4 //ì…€ë ‰íŠ¸ ìŠ¤ìœ„ì¹˜ì‚¬ìš©  //ìë™ì¼ë•Œ ìˆ˜ë™ìœ¼ë¡œ ë³€ê²½í•˜ë©´ ê°ì† ì •ì§€í•œë‹¤ //ìë™ ìƒíƒœì¼ë•Œì´ê³  ì •ì§€ ë²„í„´ì´ OFFì¼ë•Œ ìë™ì‹œì‘ í• ìˆ˜ìˆë‹¤
+#define ISTOP_SW 		        3 //ÀÚµ¿ÀÏ¶§ ½ºÅÜÀ¸·Î º¯°æÇÑ´Ù
+#define IAUTO_MANUAL            4 //¼¿·ºÆ® ½ºÀ§Ä¡»ç¿ë  //ÀÚµ¿ÀÏ¶§ ¼öµ¿À¸·Î º¯°æÇÏ¸é °¨¼Ó Á¤ÁöÇÑ´Ù //ÀÚµ¿ »óÅÂÀÏ¶§ÀÌ°í Á¤Áö ¹öÅÏÀÌ OFFÀÏ¶§ ÀÚµ¿½ÃÀÛ ÇÒ¼öÀÖ´Ù
 #define IROBOT_AB_STEPRUN_SW    5
 #define IROBOT_AB_AUTO_SW       6
 #define IROBOTB_STEPRUN_SW 	    7
@@ -557,42 +557,42 @@ S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 1
 #define IMPG_SCALE_1 	            12
 #define IMPG_SCALE_0 	            13
 
-#define IROBOTA_FINGER_WIRE_CHECK			14 //ë°´ë”©ë¡œë³´íŠ¸A í•‘ê±° íŒŒì´í”„ ìœ ë¬´ ì„¼ì„œ
-#define IROBOTB_FINGER_WIRE_CHECK			15 //ë°´ë”©ë¡œë³´íŠ¸B í•‘ê±° íŒŒì´í”„ ìœ ë¬´ ì„¼ì„œ
+#define IROBOTA_FINGER_WIRE_CHECK			14 //¹êµù·Îº¸Æ®A ÇÎ°Å ÆÄÀÌÇÁ À¯¹« ¼¾¼­
+#define IROBOTB_FINGER_WIRE_CHECK			15 //¹êµù·Îº¸Æ®B ÇÎ°Å ÆÄÀÌÇÁ À¯¹« ¼¾¼­
 
 
-#define IROBOTC_FINGER_WIRE_CHECK			17 //ë³´ì¡°ë¡œë³´íŠ¸C í•‘ê±° íŒŒì´í”„ ìœ ë¬´ ì„¼ì„œ
-#define IROBOTD_FINGER_WIRE_CHECK			16 //ë³´ì¡°ë¡œë³´íŠ¸D í•‘ê±° íŒŒì´í”„ ìœ ë¬´ ì„¼ì„œ
+#define IROBOTC_FINGER_WIRE_CHECK			17 //º¸Á¶·Îº¸Æ®C ÇÎ°Å ÆÄÀÌÇÁ À¯¹« ¼¾¼­
+#define IROBOTD_FINGER_WIRE_CHECK			16 //º¸Á¶·Îº¸Æ®D ÇÎ°Å ÆÄÀÌÇÁ À¯¹« ¼¾¼­
 
 
-#define IROBOTA_FINGER_ROTATE_FRONT 		18 //ë°´ë”©ë¡œë³´íŠ¸ íšŒì „ ì‹¤ë¦°ë”
-#define IROBOTA_FINGER_ROTATE_REVERSE		19 //ë°´ë”©ë¡œë³´íŠ¸ íšŒì „ ì‹¤ë¦°ë”
-#define IROBOTA_FINGER_FRONT 				20 //ë°´ë”©ë¡œë³´íŠ¸ í•‘ê±° ì‹¤ë¦°ë”
-#define IROBOTA_FINGER_REVERSE				21 //ë°´ë”©ë¡œë³´íŠ¸ í•‘ê±° ì‹¤ë¦°ë”
+#define IROBOTA_FINGER_ROTATE_FRONT 		18 //¹êµù·Îº¸Æ® È¸Àü ½Ç¸°´õ
+#define IROBOTA_FINGER_ROTATE_REVERSE		19 //¹êµù·Îº¸Æ® È¸Àü ½Ç¸°´õ
+#define IROBOTA_FINGER_FRONT 				20 //¹êµù·Îº¸Æ® ÇÎ°Å ½Ç¸°´õ
+#define IROBOTA_FINGER_REVERSE				21 //¹êµù·Îº¸Æ® ÇÎ°Å ½Ç¸°´õ
 
-#define IROBOTB_FINGER_ROTATE_FRONT 		22 //ë°´ë”©ë¡œë³´íŠ¸ íšŒì „ ì‹¤ë¦°ë”
-#define IROBOTB_FINGER_ROTATE_REVERSE		23 //ë°´ë”©ë¡œë³´íŠ¸ íšŒì „ ì‹¤ë¦°ë”
-#define IROBOTB_FINGER_FRONT 	            24 //ë°´ë”©ë¡œë³´íŠ¸ í•‘ê±° ì‹¤ë¦°ë”
-#define IROBOTB_FINGER_REVERSE              25 //ë°´ë”©ë¡œë³´íŠ¸ í•‘ê±° ì‹¤ë¦°ë”
+#define IROBOTB_FINGER_ROTATE_FRONT 		22 //¹êµù·Îº¸Æ® È¸Àü ½Ç¸°´õ
+#define IROBOTB_FINGER_ROTATE_REVERSE		23 //¹êµù·Îº¸Æ® È¸Àü ½Ç¸°´õ
+#define IROBOTB_FINGER_FRONT 	            24 //¹êµù·Îº¸Æ® ÇÎ°Å ½Ç¸°´õ
+#define IROBOTB_FINGER_REVERSE              25 //¹êµù·Îº¸Æ® ÇÎ°Å ½Ç¸°´õ
 
-#define IROBOTC_FINGER_FRONT 	            28 //ë³´ì¡°ë¡œë³´íŠ¸ í•‘ê±° ì‹¤ë¦°ë”
-#define IROBOTC_FINGER_REVERSE              29 //ë³´ì¡°ë¡œë³´íŠ¸ í•‘ê±° ì‹¤ë¦°ë”
+#define IROBOTC_FINGER_FRONT 	            28 //º¸Á¶·Îº¸Æ® ÇÎ°Å ½Ç¸°´õ
+#define IROBOTC_FINGER_REVERSE              29 //º¸Á¶·Îº¸Æ® ÇÎ°Å ½Ç¸°´õ
 
-#define IROBOTD_FINGER_FRONT 	            26 //ë³´ì¡°ë¡œë³´íŠ¸ í•‘ê±° ì‹¤ë¦°ë”
-#define IROBOTD_FINGER_REVERSE              27 //ë³´ì¡°ë¡œë³´íŠ¸ í•‘ê±° ì‹¤ë¦°ë”
-#define ICHUCK_PIPE_CHECK                   30 //ì²™ íŒŒì´í”„ê°ì§€ ê·¼ì ‘ìŠ¤ìœ„ì¹˜
+#define IROBOTD_FINGER_FRONT 	            26 //º¸Á¶·Îº¸Æ® ÇÎ°Å ½Ç¸°´õ
+#define IROBOTD_FINGER_REVERSE              27 //º¸Á¶·Îº¸Æ® ÇÎ°Å ½Ç¸°´õ
+#define ICHUCK_PIPE_CHECK                   30 //Ã´ ÆÄÀÌÇÁ°¨Áö ±ÙÁ¢½ºÀ§Ä¡
 //#define      			31
 
-//#define IROBOTA_FINGER_FR_FRONT			32 //ë°´ë”©ë¡œë³´íŠ¸A ì „í›„ ì‹¤ë¦°ë”
-//#define IROBOTA_FINGER_FR_REVERSE			33 //ë°´ë”©ë¡œë³´íŠ¸A ì „í›„ ì‹¤ë¦°ë”
-//#define IROBOTB_FINGER_FR_FRONT			34 //ë°´ë”©ë¡œë³´íŠ¸B ì „í›„ ì‹¤ë¦°ë”
-//#define IROBOTB_FINGER_FR_REVERSE			35 //ë°´ë”©ë¡œë³´íŠ¸B ì „í›„ ì‹¤ë¦°ë”
+//#define IROBOTA_FINGER_FR_FRONT			32 //¹êµù·Îº¸Æ®A ÀüÈÄ ½Ç¸°´õ
+//#define IROBOTA_FINGER_FR_REVERSE			33 //¹êµù·Îº¸Æ®A ÀüÈÄ ½Ç¸°´õ
+//#define IROBOTB_FINGER_FR_FRONT			34 //¹êµù·Îº¸Æ®B ÀüÈÄ ½Ç¸°´õ
+//#define IROBOTB_FINGER_FR_REVERSE			35 //¹êµù·Îº¸Æ®B ÀüÈÄ ½Ç¸°´õ
 
-#define ITEKE_OUT_ROTATE_CYLINDER_LEFT_FRONT		36 //ë°°ì¶œ ì¢Œì¸¡íšŒì „ì‹¤ë¦°ë” ì „ì§„ì„¼ì„œ
-#define ITEKE_OUT_ROTATE_CYLINDER_LEFT_REVERSE		37 //ë°°ì¶œ ì¢Œì¸¡íšŒì „ì‹¤ë¦°ë” í›„ì§„ì„¼ì„œ
+#define ITEKE_OUT_ROTATE_CYLINDER_LEFT_FRONT		36 //¹èÃâ ÁÂÃøÈ¸Àü½Ç¸°´õ ÀüÁø¼¾¼­
+#define ITEKE_OUT_ROTATE_CYLINDER_LEFT_REVERSE		37 //¹èÃâ ÁÂÃøÈ¸Àü½Ç¸°´õ ÈÄÁø¼¾¼­
 
-#define ITEKE_OUT_ROTATE_CYLINDER_RIGHT_FRONT		38 //ë°°ì¶œ ìš°ì¸¡íšŒì „ì‹¤ë¦°ë” ì „ì§„ì„¼ì„œ
-#define ITEKE_OUT_ROTATE_CYLINDER_RIGHT_REVERSE		39 //ë°°ì¶œ ìš°ì¸¡íšŒì „ì‹¤ë¦°ë” í›„ì§„ì„¼ì„œ
+#define ITEKE_OUT_ROTATE_CYLINDER_RIGHT_FRONT		38 //¹èÃâ ¿ìÃøÈ¸Àü½Ç¸°´õ ÀüÁø¼¾¼­
+#define ITEKE_OUT_ROTATE_CYLINDER_RIGHT_REVERSE		39 //¹èÃâ ¿ìÃøÈ¸Àü½Ç¸°´õ ÈÄÁø¼¾¼­
 
 //#define  	            40
 //#define  	            41
@@ -603,14 +603,14 @@ S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 1
 //#define  	            46
 //#define  				47
 
-#define ILEFT_RIGHT_DOOR_SWITCH				44 //ì™¼ìª½ë¬¸ ì˜¤ë¥¸ìª½ë¬¸ ìŠ¤ìœ„ì¹˜			 //ìë™ì¼ë•Œ ìŠ¤í…ìœ¼ë¡œ ë³€ê²½í•œë‹¤
-#define ISUPPLY_GATE_AREA_SWITCH		45 //ê³µê¸‰ ì—ë¦¬ì–´ ìŠ¤ìœ„ì¹˜		 //ìë™ì¼ë•Œ ìŠ¤í…ìœ¼ë¡œ ë³€ê²½í•œë‹¤
-#define ITAKE_OUT_AREA_SWITCH			46 //ë°°ì¶œ ì—ë¦¬ì–´ ìŠ¤ìœ„ì¹˜		 //ìë™ì¼ë•Œ ìŠ¤í…ìœ¼ë¡œ ë³€ê²½í•œë‹¤
-//#define ITAKE_OUT_AREA_SWITCH				47 //ë°°ì¶œ ì—ë¦¬ì–´ ìŠ¤ìœ„ì¹˜		 //ìë™ì¼ë•Œ ìŠ¤í…ìœ¼ë¡œ ë³€ê²½í•œë‹¤
+#define ILEFT_RIGHT_DOOR_SWITCH				44 //¿ŞÂÊ¹® ¿À¸¥ÂÊ¹® ½ºÀ§Ä¡			 //ÀÚµ¿ÀÏ¶§ ½ºÅÜÀ¸·Î º¯°æÇÑ´Ù
+#define ISUPPLY_GATE_AREA_SWITCH		45 //°ø±Ş ¿¡¸®¾î ½ºÀ§Ä¡		 //ÀÚµ¿ÀÏ¶§ ½ºÅÜÀ¸·Î º¯°æÇÑ´Ù
+#define ITAKE_OUT_AREA_SWITCH			46 //¹èÃâ ¿¡¸®¾î ½ºÀ§Ä¡		 //ÀÚµ¿ÀÏ¶§ ½ºÅÜÀ¸·Î º¯°æÇÑ´Ù
+//#define ITAKE_OUT_AREA_SWITCH				47 //¹èÃâ ¿¡¸®¾î ½ºÀ§Ä¡		 //ÀÚµ¿ÀÏ¶§ ½ºÅÜÀ¸·Î º¯°æÇÑ´Ù
 
 
-//ì¡°ì‘ ìŠ¤ìœ„ì¹˜
-//#define ISUPPLY_ESTOP_SW				     	48 //ê³µê¸‰ ë¹„ìƒì •ì§€
+//Á¶ÀÛ ½ºÀ§Ä¡
+//#define ISUPPLY_ESTOP_SW				     	48 //°ø±Ş ºñ»óÁ¤Áö
 #define ISUPPLY_SELECT_SW_0			   			49 //
 #define ISUPPLY_SELECT_SW_1			   			50 //
 #define ISUPPLY_SELECT_SW_2			   			51 //
@@ -622,29 +622,29 @@ S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 1
 
 
 
-#define ISUPPLY_PIPE_FIND_SENSE     			58 //íŒŒì´í”„ ì°¾ê¸° ì„¼ì„œ
-#define ISUPPLY_PIPE_HEIGHT_CHECK_SENSE     	59 //íŒŒì´í”„ ë†’ì´ì²´í¬ ì„¼ì„œ
+#define ISUPPLY_PIPE_FIND_SENSE     			58 //ÆÄÀÌÇÁ Ã£±â ¼¾¼­
+#define ISUPPLY_PIPE_HEIGHT_CHECK_SENSE     	59 //ÆÄÀÌÇÁ ³ôÀÌÃ¼Å© ¼¾¼­
 
-#define ISUPPLY_PIPE_HEIGHT_CHECK_CY_FRONT     	60 //íŒŒì´í”„ ë†’ì´ì²´í¬ ì‹¤ë¦°ë” ì „ì§„ì„¼ì„œ
-#define ISUPPLY_PIPE_HEIGHT_CHECK_CY_REVERSE   	61 //íŒŒì´í”„ ë†’ì´ì²´í¬ ì‹¤ë¦°ë” í›„ì§„ì„¼ì„œ
-#define ISUPPLY_PIPE_MAGNET_CY_FRONT     		62 //íŒŒì´í”„ ìì„ ì‹¤ë¦°ë” ì „ì§„ì„¼ì„œ
-#define ISUPPLY_PIPE_MAGNET_CY_REVERSE     		63 //íŒŒì´í”„ ìì„ ì‹¤ë¦°ë” í›„ì§„ì„¼ì„œ
-#define ISUPPLY_PIPE_CLAMP_CY_FRONT     		64 //íŒŒì´í”„ í´ë¨í”„ ì‹¤ë¦°ë” ì „ì§„ì„¼ì„œ
-#define ISUPPLY_PIPE_CLAMP_CY_REVERSE     		65 //íŒŒì´í”„ í´ë¨í”„ ì‹¤ë¦°ë” í›„ì§„ì„¼ì„œ
-#define ISUPPLY_PIPE_LEFT_FINGER_CY_FRONT		66 //íŒŒì´í”„ ì¢Œì¸¡ í•‘ê±° ì‹¤ë¦°ë” ì „ì§„ì„¼ì„œ
-#define ISUPPLY_PIPE_LEFT_FINGER_CY_REVERSE		67 //íŒŒì´í”„ ì¢Œì¸¡ í•‘ê±° ì‹¤ë¦°ë” í›„ì§„ì„¼ì„œ
-#define ISUPPLY_PIPE_RIGHT_FINGER_CY_FRONT		68 //íŒŒì´í”„ ìš°ì¸¡ í•‘ê±° ì‹¤ë¦°ë” ì „ì§„ì„¼ì„œ
-#define ISUPPLY_PIPE_RIGHT_FINGER_CY_REVERSE	69 //íŒŒì´í”„ ìš°ì¸¡ í•‘ê±° ì‹¤ë¦°ë” í›„ì§„ì„¼ì„œ
+#define ISUPPLY_PIPE_HEIGHT_CHECK_CY_FRONT     	60 //ÆÄÀÌÇÁ ³ôÀÌÃ¼Å© ½Ç¸°´õ ÀüÁø¼¾¼­
+#define ISUPPLY_PIPE_HEIGHT_CHECK_CY_REVERSE   	61 //ÆÄÀÌÇÁ ³ôÀÌÃ¼Å© ½Ç¸°´õ ÈÄÁø¼¾¼­
+#define ISUPPLY_PIPE_MAGNET_CY_FRONT     		62 //ÆÄÀÌÇÁ ÀÚ¼® ½Ç¸°´õ ÀüÁø¼¾¼­
+#define ISUPPLY_PIPE_MAGNET_CY_REVERSE     		63 //ÆÄÀÌÇÁ ÀÚ¼® ½Ç¸°´õ ÈÄÁø¼¾¼­
+#define ISUPPLY_PIPE_CLAMP_CY_FRONT     		64 //ÆÄÀÌÇÁ Å¬·¥ÇÁ ½Ç¸°´õ ÀüÁø¼¾¼­
+#define ISUPPLY_PIPE_CLAMP_CY_REVERSE     		65 //ÆÄÀÌÇÁ Å¬·¥ÇÁ ½Ç¸°´õ ÈÄÁø¼¾¼­
+#define ISUPPLY_PIPE_LEFT_FINGER_CY_FRONT		66 //ÆÄÀÌÇÁ ÁÂÃø ÇÎ°Å ½Ç¸°´õ ÀüÁø¼¾¼­
+#define ISUPPLY_PIPE_LEFT_FINGER_CY_REVERSE		67 //ÆÄÀÌÇÁ ÁÂÃø ÇÎ°Å ½Ç¸°´õ ÈÄÁø¼¾¼­
+#define ISUPPLY_PIPE_RIGHT_FINGER_CY_FRONT		68 //ÆÄÀÌÇÁ ¿ìÃø ÇÎ°Å ½Ç¸°´õ ÀüÁø¼¾¼­
+#define ISUPPLY_PIPE_RIGHT_FINGER_CY_REVERSE	69 //ÆÄÀÌÇÁ ¿ìÃø ÇÎ°Å ½Ç¸°´õ ÈÄÁø¼¾¼­
 
-#define ISUPPLY_ALIGNMENT_CY_FRONT          	70 //ì •ì—´ ì‹¤ë¦°ë”
-#define ISUPPLY_ALIGNMENT_CY_REVERSE        	71 //ì •ì—´ ì‹¤ë¦°ë”
-#define ISUPPLY_ALIGNMENT_TOUCH_SENSE       	72 //ì •ì—´ í„°ì¹˜ ì„¼ì„œ
-#define ISUPPLY_ALIGNMENT_PIPE_SENSE_LEFT      	73 //ì •ì—´ ì¢Œì¸¡ íŒŒì´í”„ ê°ì§€ ì„¼ì„œ
-#define ISUPPLY_ALIGNMENT_PIPE_SENSE_RIGHT     	74 //ì •ì—´ ìš°ì¸¡ íŒŒì´í”„ ê°ì§€ ì„¼ì„œ
-#define ISUPPLY_PIPE_LEFT_FINGER_PIPE_SENSE    	75 //íŒŒì´í”„ ì¢Œì¸¡ í•‘ê±° ì‹¤ë¦°ë” íŒŒì´í”„ ê°ì§€ ì„¼ì„œ
-#define ISUPPLY_PIPE_RIGHT_FINGER_PIPE_SENSE  	76 //íŒŒì´í”„ ìš°ì¸¡ í•‘ê±° ì‹¤ë¦°ë” íŒŒì´í”„ ê°ì§€ ì„¼ì„œ
+#define ISUPPLY_ALIGNMENT_CY_FRONT          	70 //Á¤¿­ ½Ç¸°´õ
+#define ISUPPLY_ALIGNMENT_CY_REVERSE        	71 //Á¤¿­ ½Ç¸°´õ
+#define ISUPPLY_ALIGNMENT_TOUCH_SENSE       	72 //Á¤¿­ ÅÍÄ¡ ¼¾¼­
+#define ISUPPLY_ALIGNMENT_PIPE_SENSE_LEFT      	73 //Á¤¿­ ÁÂÃø ÆÄÀÌÇÁ °¨Áö ¼¾¼­
+#define ISUPPLY_ALIGNMENT_PIPE_SENSE_RIGHT     	74 //Á¤¿­ ¿ìÃø ÆÄÀÌÇÁ °¨Áö ¼¾¼­
+#define ISUPPLY_PIPE_LEFT_FINGER_PIPE_SENSE    	75 //ÆÄÀÌÇÁ ÁÂÃø ÇÎ°Å ½Ç¸°´õ ÆÄÀÌÇÁ °¨Áö ¼¾¼­
+#define ISUPPLY_PIPE_RIGHT_FINGER_PIPE_SENSE  	76 //ÆÄÀÌÇÁ ¿ìÃø ÇÎ°Å ½Ç¸°´õ ÆÄÀÌÇÁ °¨Áö ¼¾¼­
 
-#define ISUPPLY_AREA_SWITCH						77 //ê³µê¸‰ ì—ë¦¬ì–´ ìŠ¤ìœ„ì¹˜
+#define ISUPPLY_AREA_SWITCH						77 //°ø±Ş ¿¡¸®¾î ½ºÀ§Ä¡
 
 
 
@@ -670,15 +670,15 @@ S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 1
 //#define OROBOTA_FINGER_FR_ON_OFF		14
 //#define OROBOTB_FINGER_FR_ON_OFF		15
 
-#define OLEFT_DOOR_SWITCH_POWER				11 //ì™¼ìª½ë¬¸ ì˜¤ë¥¸ìª½ë¬¸ ìŠ¤ìœ„ì¹˜ ì „ì›ê³µê¸‰
-//#define ORIGHT_DOOR_SWITCH					12 //ì˜¤ë¥¸ìª½ë¬¸ ìŠ¤ìœ„ì¹˜ ì „ì›ê³µê¸‰
+#define OLEFT_DOOR_SWITCH_POWER				11 //¿ŞÂÊ¹® ¿À¸¥ÂÊ¹® ½ºÀ§Ä¡ Àü¿ø°ø±Ş
+//#define ORIGHT_DOOR_SWITCH					12 //¿À¸¥ÂÊ¹® ½ºÀ§Ä¡ Àü¿ø°ø±Ş
 
-//ê³µê¸‰ì¥ì¹˜
-#define OSUPPLY_PIPE_HEIGHT_CHECK_CY  	16 //íŒŒì´í”„ ë†’ì´ì²´í¬ ì‹¤ë¦°ë”
-#define OSUPPLY_PIPE_MAGNET_CY  		17 //íŒŒì´í”„ ìì„ ì‹¤ë¦°ë”
-#define OSUPPLY_PIPE_CLAMP_CY  			18 //íŒŒì´í”„ í´ë¨í”„ ì‹¤ë¦°ë”
-#define OSUPPLY_PIPE_FINGER_CY 			19 //íŒŒì´í”„ ë¶„ë¦¬í•‘ê±° ì‹¤ë¦°ë”
-#define OSUPPLY_PIPE_ALIGNMENT_CY  		20 //íŒŒì´í”„ ì •ì—´ ì‹¤ë¦°ë”
+//°ø±ŞÀåÄ¡
+#define OSUPPLY_PIPE_HEIGHT_CHECK_CY  	16 //ÆÄÀÌÇÁ ³ôÀÌÃ¼Å© ½Ç¸°´õ
+#define OSUPPLY_PIPE_MAGNET_CY  		17 //ÆÄÀÌÇÁ ÀÚ¼® ½Ç¸°´õ
+#define OSUPPLY_PIPE_CLAMP_CY  			18 //ÆÄÀÌÇÁ Å¬·¥ÇÁ ½Ç¸°´õ
+#define OSUPPLY_PIPE_FINGER_CY 			19 //ÆÄÀÌÇÁ ºĞ¸®ÇÎ°Å ½Ç¸°´õ
+#define OSUPPLY_PIPE_ALIGNMENT_CY  		20 //ÆÄÀÌÇÁ Á¤¿­ ½Ç¸°´õ
 
 
 #define OSUPPLY_LAMP        22
@@ -701,10 +701,10 @@ S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 1
 #define SUPPLY_PIPE_LEFT_FINGER_CY_REVERSE_ERROR	4
 #define SUPPLY_PIPE_RIGHT_FINGER_CY_REVERSE_ERROR	5
 //#define SUPPLY_ALIGNMENT_CY_REVERSE_ERROR			6
-#define SUPPLY_TAKE_OUT_WORK_ERROR					7 //ë°°ì¶œì— ì¬ë£Œê°€ í•œìª½ ì„¼ì„œë§Œ ONì¼ë•Œ
-#define SUPPLY_SCANNER_ERROR						8 //ìŠ¤ìº”ì™„ë£Œí›„ ì¬ë£Œê°€ ì—†ì„ë•Œ
-//#define SUPPLY_PIPE_CLAMP_ERROR						9 //íŒŒì´í”„ í´ë¨í”„ì—ëŸ¬
-#define SUPPLY_DOWN_ERROR	     					10 //ìƒí•˜ í•˜ê°•í›„ ì¬ë£Œê°€ ì—†ì„ë•Œ
+#define SUPPLY_TAKE_OUT_WORK_ERROR					7 //¹èÃâ¿¡ Àç·á°¡ ÇÑÂÊ ¼¾¼­¸¸ ONÀÏ¶§
+#define SUPPLY_SCANNER_ERROR						8 //½ºÄµ¿Ï·áÈÄ Àç·á°¡ ¾øÀ»¶§
+//#define SUPPLY_PIPE_CLAMP_ERROR						9 //ÆÄÀÌÇÁ Å¬·¥ÇÁ¿¡·¯
+#define SUPPLY_DOWN_ERROR	     					10 //»óÇÏ ÇÏ°­ÈÄ Àç·á°¡ ¾øÀ»¶§
 
 
 
@@ -713,10 +713,10 @@ S25 ì‹œë¦¬ì–¼í”Œë˜ì‰¬ 1
 
 
 //---------------------------------main.c--------------------------------------
-//extern unsigned short  TotalSlave; //ì „ì²´ìŠ¬ë ˆì´ë¸Œìˆ˜
-//extern unsigned short  ServoMotor; //ì„œë³´ëª¨í„°ìˆ˜
-extern char EcatInitState; //ì´ˆê¸°í™” ìƒíƒœ
-extern unsigned short NowSlaveCount; //í˜„ì¬ ì—°ê²°ë˜ì–´ ìˆëŠ” ìŠ¬ë ˆì´ë¸Œìˆ˜
+//extern unsigned short  TotalSlave; //ÀüÃ¼½½·¹ÀÌºê¼ö
+//extern unsigned short  ServoMotor; //¼­º¸¸ğÅÍ¼ö
+extern char EcatInitState; //ÃÊ±âÈ­ »óÅÂ
+extern unsigned short NowSlaveCount; //ÇöÀç ¿¬°áµÇ¾î ÀÖ´Â ½½·¹ÀÌºê¼ö
 extern int StateReadTime;
 
 extern void TimeDisplay(void);
@@ -740,8 +740,8 @@ extern void SoftReset(void);
 
 
 
-extern char wifi_ssid[32]; // APì˜ SSID
-extern char wifi_password[32];// APì˜ ë¹„ë°€ë²ˆí˜¸
+extern char wifi_ssid[32]; // APÀÇ SSID
+extern char wifi_password[32];// APÀÇ ºñ¹Ğ¹øÈ£
 
 
 extern char Language;
@@ -757,16 +757,16 @@ extern char InternalFileSave;
 extern int FatTime;
 extern int FileNo;
 extern int RtFilePanelButton;
-extern volatile unsigned short OutPutBuf1,OutPutBuf2,InBuf1,InBuf2,InBuf3,InBuf4,InBuf5; //ì…ì¶œë ¥ ë²„í¼
+extern volatile unsigned short OutPutBuf1,OutPutBuf2,InBuf1,InBuf2,InBuf3,InBuf4,InBuf5; //ÀÔÃâ·Â ¹öÆÛ
 extern char TestMode;
-//íƒ€ì´ë¨¸
-extern int IntDelayCount,MassageIntDelayCount; //íƒ€ì´ë¨¸ë¡œì‚¬ìš© ì¸í„°ëŸ½í„° ë‚´ë¶€ì—ì„œ ì¹´ìš´í„°í•¨
-extern int IntToggleCount; //ë””ìŠ¤í”Œë ˆì´ íƒ€ì´ë¨¸ë¡œì‚¬ìš© ì¸í„°ëŸ½í„° ë‚´ë¶€ì—ì„œ ì¹´ìš´í„°í•¨
-extern int BelTimer; //0ì´ ì•„ë‹ˆë©´ ì¸í„°ëŸ½í„°ì—ì„œ ë·°ì ¸ë¥¼ ìš¸ë¦°ë‹¤?
-extern int CycleTimer;  //ìë™ì‹œì— í•œì‹¸ì´í´ì„ ì²´í¬í•˜ê¸° ìœ„í•´ì‚¬ìš©
+//Å¸ÀÌ¸Ó
+extern int IntDelayCount,MassageIntDelayCount; //Å¸ÀÌ¸Ó·Î»ç¿ë ÀÎÅÍ·´ÅÍ ³»ºÎ¿¡¼­ Ä«¿îÅÍÇÔ
+extern int IntToggleCount; //µğ½ºÇÃ·¹ÀÌ Å¸ÀÌ¸Ó·Î»ç¿ë ÀÎÅÍ·´ÅÍ ³»ºÎ¿¡¼­ Ä«¿îÅÍÇÔ
+extern int BelTimer; //0ÀÌ ¾Æ´Ï¸é ÀÎÅÍ·´ÅÍ¿¡¼­ ºäÁ®¸¦ ¿ï¸°´Ù?
+extern int CycleTimer;  //ÀÚµ¿½Ã¿¡ ÇÑ½ÎÀÌÅ¬À» Ã¼Å©ÇÏ±â À§ÇØ»ç¿ë
 
 
-//íŒŒì¼ëª…ë²„í¼
+//ÆÄÀÏ¸í¹öÆÛ
 extern char OpenFileName[60];
 
 #define FRB 	1
@@ -784,10 +784,10 @@ extern short InsideAreaTouchStateY[2];
 
 
 
-extern int EStopErrorBuffer;   //ì¸í„°ëŸ½í„°ì—ì„œ ì—ëŸ¬ê°€ ë°œìƒí•˜ë©´ ì—ëŸ¬ ë‚´ìš©ì„ ì €ì¥í•˜ëŠ” ë²„í¼
-extern int SupplyEStopErrorBuffer;   //ì¸í„°ëŸ½í„°ì—ì„œ ì—ëŸ¬ê°€ ë°œìƒí•˜ë©´ ì—ëŸ¬ ë‚´ìš©ì„ ì €ì¥í•˜ëŠ” ë²„í¼
+extern int EStopErrorBuffer;   //ÀÎÅÍ·´ÅÍ¿¡¼­ ¿¡·¯°¡ ¹ß»ıÇÏ¸é ¿¡·¯ ³»¿ëÀ» ÀúÀåÇÏ´Â ¹öÆÛ
+extern int SupplyEStopErrorBuffer;   //ÀÎÅÍ·´ÅÍ¿¡¼­ ¿¡·¯°¡ ¹ß»ıÇÏ¸é ¿¡·¯ ³»¿ëÀ» ÀúÀåÇÏ´Â ¹öÆÛ
 //#include "KDataSend.h"
-extern char EtherCatInitState;  //ì´ë”ìº£ ì´ˆê¸°í™”ìƒíƒœ
+extern char EtherCatInitState;  //ÀÌ´õÄ¹ ÃÊ±âÈ­»óÅÂ
 extern char *MassPtr0,*MassPtr1,*MassPtr2,*MassPtr3;
 
 extern int ServoOnTimer;
@@ -798,7 +798,7 @@ extern char ButtonDisp;
 extern char IoErrorNumber;
 extern int rrtcnt[2];
 
-extern volatile char CommunicationError;  //0.1ì´ˆë™ì•ˆ í†µì‹ ì´ ë˜ì§€ ì•Šìœ¼ë©´ ì—ëŸ¬ì²˜ë¦¬ë¥¼ í•˜ê¸°ìœ„í•œ ì¹´ìš´í„°
+extern volatile char CommunicationError;  //0.1ÃÊµ¿¾È Åë½ÅÀÌ µÇÁö ¾ÊÀ¸¸é ¿¡·¯Ã³¸®¸¦ ÇÏ±âÀ§ÇÑ Ä«¿îÅÍ
 
 extern int ParameterRobotSelect;
 extern int ProgramRobotSelect;
@@ -827,19 +827,19 @@ extern double ManualScale;
 extern double ManualAng45;
 
 extern float FrbToolRadiusToRadius[2][4];
-extern float FrbBendingAngleToAngle[2][FRB_MAX_LINE]; //FRBë°´ë”©ê°ë„ì— ëŒ€í•œ ë³€ê²½ëœ ë°´ë”©ê°ë„
-extern float FrbBendingAngleToArcLen[2][FRB_MAX_LINE]; //FRBë°´ë”©ê°ë„ì— ëŒ€í•œ í˜¸ê¸°ì¥
-extern float FrbFeedingToFeeding[2][FRB_MAX_LINE]; //FRBí”¼ë”©ì— ëŒ€í•œ ë³€ê²½ëœ í”¼ë”©
-extern float FrbBendingAngleToSpringBackAngle[2][FRB_MAX_LINE]; //FRBë°´ë”©ê°ë„ì— ëŒ€í•œ ìŠ¤í”„ë§ë°±ê°ë„
-//extern float FrbBendingAngleToSpringBackFeeding[2][FRB_MAX_LINE]; //FRBë°´ë”©ê°ë„ì— ëŒ€í•œ ìŠ¤í”„ë§ë°±í”¼ë”©
+extern float FrbBendingAngleToAngle[2][FRB_MAX_LINE]; //FRB¹êµù°¢µµ¿¡ ´ëÇÑ º¯°æµÈ ¹êµù°¢µµ
+extern float FrbBendingAngleToArcLen[2][FRB_MAX_LINE]; //FRB¹êµù°¢µµ¿¡ ´ëÇÑ È£±âÀå
+extern float FrbFeedingToFeeding[2][FRB_MAX_LINE]; //FRBÇÇµù¿¡ ´ëÇÑ º¯°æµÈ ÇÇµù
+extern float FrbBendingAngleToSpringBackAngle[2][FRB_MAX_LINE]; //FRB¹êµù°¢µµ¿¡ ´ëÇÑ ½ºÇÁ¸µ¹é°¢µµ
+//extern float FrbBendingAngleToSpringBackFeeding[2][FRB_MAX_LINE]; //FRB¹êµù°¢µµ¿¡ ´ëÇÑ ½ºÇÁ¸µ¹éÇÇµù
 extern float RunEndPipeLength[2];
-//extern float Data90[2][4]; //90ë„ë¥¼ ë°´ë”©í•˜ê³  ì¸¡ì •í•œí•œ ê²°ê³¼ë¥¼ ì €ì¥   //3ë‹¨ 86.4   4ë‹¨ 85.46
+//extern float Data90[2][4]; //90µµ¸¦ ¹êµùÇÏ°í ÃøÁ¤ÇÑÇÑ °á°ú¸¦ ÀúÀå   //3´Ü 86.4   4´Ü 85.46
 
 struct MeasurementData
 {
-	float BendRadius; //ë°´ë”©ë°˜ê²½
-	float BendAngle; //ë°´ë”©ê°ë„
-	float DelayTime; //ë°´ë”©í›„ì§€ì—°ì‹œê°„
+	float BendRadius; //¹êµù¹İ°æ
+	float BendAngle; //¹êµù°¢µµ
+	float DelayTime; //¹êµùÈÄÁö¿¬½Ã°£
 	float Data[4][300];
 	char Point;
 	short DispStart;
@@ -873,7 +873,7 @@ extern char MpgScaleOld;
 extern char MpgSelect;
 extern char MpgSelectOld;
 extern char PortableMpgState;
-extern char LimitRelease; //ì œí•œ í•´ì œ
+extern char LimitRelease; //Á¦ÇÑ ÇØÁ¦
 
 extern char ManualAutoState;
 extern int GateStopTimer;
@@ -882,26 +882,26 @@ extern int GateStopTimer;
 
 
 
-//extern char AutomaticChuckPosition; //ìë™ì‹œ íŒŒì´í”„ ì´ë™ì„ ìœ„í•´ ì²™ì„ ì˜¤í”ˆ
+//extern char AutomaticChuckPosition; //ÀÚµ¿½Ã ÆÄÀÌÇÁ ÀÌµ¿À» À§ÇØ Ã´À» ¿ÀÇÂ
 
 
 
 struct MemoryData {
- 	double NowAxisAngle[MAX_SERVO_MOTOR_COUNT]; //í˜„ì¬ê°ë„
+ 	double NowAxisAngle[MAX_SERVO_MOTOR_COUNT]; //ÇöÀç°¢µµ
  	double SpringBackBending[2];
  	//double SpringBackFeeding[2];
  	int RunFrbLine[2];
  	int RunInSideLine[2];
- 	int BendingPositionCnt[NUMBER_OF_BENDING_TOOL_RADIUS * 2];  //ë°´ë”©íˆ´ì˜ ë°´ë”©ìœ„ì¹˜ ì„ íƒ ë²ˆí˜¸  //ë³´ì¡°ë¡œë´‡ì—ì„œ í– ìˆ˜ë£° ë¶€ë¥¼ë•Œì— í•„ìš”ì—†ì´ í˜¸ì¶œí•˜ë¯€ë¡œ 4ê°œë¥¼ ë§Œë“ ë‹¤
- 	int BendingPositionCntMem[NUMBER_OF_BENDING_TOOL_RADIUS * 2];  //ë°´ë”©íˆ´ì˜ ë°´ë”©ìœ„ì¹˜ ì„ íƒ ë²ˆí˜¸  //ë³´ì¡°ë¡œë´‡ì—ì„œ í– ìˆ˜ë£° ë¶€ë¥¼ë•Œì— í•„ìš”ì—†ì´ í˜¸ì¶œí•˜ë¯€ë¡œ 4ê°œë¥¼ ë§Œë“ ë‹¤
+ 	int BendingPositionCnt[NUMBER_OF_BENDING_TOOL_RADIUS * 2];  //¹êµùÅøÀÇ ¹êµùÀ§Ä¡ ¼±ÅÃ ¹øÈ£  //º¸Á¶·Îº¿¿¡¼­ ¤Ô¤¾¤Á¤±¼ö·ê ºÎ¸¦¶§¿¡ ÇÊ¿ä¾øÀÌ È£ÃâÇÏ¹Ç·Î 4°³¸¦ ¸¸µç´Ù
+ 	int BendingPositionCntMem[NUMBER_OF_BENDING_TOOL_RADIUS * 2];  //¹êµùÅøÀÇ ¹êµùÀ§Ä¡ ¼±ÅÃ ¹øÈ£  //º¸Á¶·Îº¿¿¡¼­ ¤Ô¤¾¤Á¤±¼ö·ê ºÎ¸¦¶§¿¡ ÇÊ¿ä¾øÀÌ È£ÃâÇÏ¹Ç·Î 4°³¸¦ ¸¸µç´Ù
  	double RunWireRotate;
- 	char RobotWait[2]; //1==ëŒ€ê¸°  2==ë™ì‘ //2ëŠ” ìƒëŒ€ë°©ì´ ëŒ€ê¸° ìƒíƒœê°€ ë ë•Œê¹Œì§€ ëŒ€ê¸°í•˜ê³  ìˆë‹¤ê°€ ìƒëŒ€ë°©ì´ ëŒ€ê¸° ìƒíƒœê°€ë˜ë©´ ë™ì‘í•œë‹¤
+ 	char RobotWait[2]; //1==´ë±â  2==µ¿ÀÛ //2´Â »ó´ë¹æÀÌ ´ë±â »óÅÂ°¡ µÉ¶§±îÁö ´ë±âÇÏ°í ÀÖ´Ù°¡ »ó´ë¹æÀÌ ´ë±â »óÅÂ°¡µÇ¸é µ¿ÀÛÇÑ´Ù
  	char RobotWaitNumber[2];
  	double WirePosition[3];
- 	char WhenTheRobotBendsAuxiliaryRobotSynchronousOperationStatus[2]; //ë¡œë³´íŠ¸ê°€ ë°´ë”©í• ë•Œ ë³´ì¡°ë¡œë³´íŠ¸ ë™ê¸°ë™ì‘ìƒíƒœ
+ 	char WhenTheRobotBendsAuxiliaryRobotSynchronousOperationStatus[2]; //·Îº¸Æ®°¡ ¹êµùÇÒ¶§ º¸Á¶·Îº¸Æ® µ¿±âµ¿ÀÛ»óÅÂ
  	char AuxiliaryRobotUse[2];
 
- 	char SypplyCommandFg;					 //openglì—ì„œ ì‚¬ìš©í•˜ëŠ” ë°´ë”©ìœ„ì¹˜
+ 	char SypplyCommandFg;					 //opengl¿¡¼­ »ç¿ëÇÏ´Â ¹êµùÀ§Ä¡
 };
 extern struct MemoryData MemoryDat;
 
@@ -926,58 +926,58 @@ typedef struct {
 
 
 
-//íŒŒë¼ë©”íƒ€
+//ÆÄ¶ó¸ŞÅ¸
 struct ParameterData {
-	double CmdRatedRpm[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];		//ì •ê²©ì†ë„ rpm  384
-	double CmdMotorEncoder[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];	//ëª¨í„° ì—”ì½”ë” ìˆ˜  384
-	double CmdStartSpeedPps[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];	//ì‹œì‘ì†ë„  384
-	double CmdAccellTime[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];		//ê°€ì†ì‹œê°„  //Accellì€ ì •ê²©ì†ë„ê¹Œì§€ ë„ë‹¬í•˜ëŠ” ì‹œê°„ì´ë‹¤  384
-	double CmdDecellTime[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];		//ê°ì†ì‹œê°„  //Decellì€ ì •ê²©ì†ë„ê¹Œì§€ ë„ë‹¬í•˜ëŠ” ì‹œê°„ì´ë‹¤  384
+	double CmdRatedRpm[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];		//Á¤°İ¼Óµµ rpm  384
+	double CmdMotorEncoder[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];	//¸ğÅÍ ¿£ÄÚ´õ ¼ö  384
+	double CmdStartSpeedPps[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];	//½ÃÀÛ¼Óµµ  384
+	double CmdAccellTime[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];		//°¡¼Ó½Ã°£  //AccellÀº Á¤°İ¼Óµµ±îÁö µµ´ŞÇÏ´Â ½Ã°£ÀÌ´Ù  384
+	double CmdDecellTime[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];		//°¨¼Ó½Ã°£  //DecellÀº Á¤°İ¼Óµµ±îÁö µµ´ŞÇÏ´Â ½Ã°£ÀÌ´Ù  384
 
 	double LimitAxisAngleUp[MAX_SERVO_MOTOR_COUNT];	//264
 	double LimitAxisAngleDown[MAX_SERVO_MOTOR_COUNT];	//264
 
-	int InitPositionBuf[MAX_SERVO_MOTOR_COUNT]; //ì„œë³´ ì´ˆê¸°ìœ„ì¹˜ë¥¼ ê¸°ë¡
+	int InitPositionBuf[MAX_SERVO_MOTOR_COUNT]; //¼­º¸ ÃÊ±âÀ§Ä¡¸¦ ±â·Ï
 
 	double Axis1HightY[MAX_GROUP_COUNT];
 	double Axis1HightZ[MAX_GROUP_COUNT];
-	double Arm1Length[MAX_GROUP_COUNT];  //1ì¶•ì•”ê¸°ì¥
-	double Arm2ToArm3Hight[MAX_GROUP_COUNT];  //2ì¶•ì—ì„œ3ì¶•ì˜ë†’ì´
-	double Arm2Length[MAX_GROUP_COUNT];  //2ì¶•ì•”ê¸°ì¥
+	double Arm1Length[MAX_GROUP_COUNT];  //1Ãà¾Ï±âÀå
+	double Arm2ToArm3Hight[MAX_GROUP_COUNT];  //2Ãà¿¡¼­3ÃàÀÇ³ôÀÌ
+	double Arm2Length[MAX_GROUP_COUNT];  //2Ãà¾Ï±âÀå
 	double Arm3Length[MAX_GROUP_COUNT];
 	double Arm4Length[MAX_GROUP_COUNT];
 	double Arm5Length[MAX_GROUP_COUNT];
-	double Arm6Length[MAX_GROUP_COUNT];     //ë°´ë”©ë°•ìŠ¤ ì¤‘ì•™(íŒì§€)ì—ì„œ ë°´ë”©í•€ì¤‘ì•™ê¹Œì§€ì˜ ê±°ë¦¬
-	double Arm7Length[MAX_GROUP_COUNT];     //ë°´ë”©ë°•ìŠ¤ ì¤‘ì•™(íŒì§€)ì—ì„œ ë°´ë”©í•€ì¤‘ì•™ê¹Œì§€ì˜ ê±°ë¦¬
-	double Arm2XLength[MAX_GROUP_COUNT];  //í”„ë¡œíŒŒì¼
+	double Arm6Length[MAX_GROUP_COUNT];     //¹êµù¹Ú½º Áß¾Ó(ÈùÁö)¿¡¼­ ¹êµùÇÉÁß¾Ó±îÁöÀÇ °Å¸®
+	double Arm7Length[MAX_GROUP_COUNT];     //¹êµù¹Ú½º Áß¾Ó(ÈùÁö)¿¡¼­ ¹êµùÇÉÁß¾Ó±îÁöÀÇ °Å¸®
+	double Arm2XLength[MAX_GROUP_COUNT];  //ÇÁ·ÎÆÄÀÏ
 	double Arm2YLength[MAX_GROUP_COUNT];
-	double Arm3XLength[MAX_GROUP_COUNT];  //ì¹´ë³¸íŒŒì´í”„
+	double Arm3XLength[MAX_GROUP_COUNT];  //Ä«º»ÆÄÀÌÇÁ
 
-	double SetupRotateAnguleCwLimit; //ë¡œë³´íŠ¸ ë°´ë”©ì‹œ ì •ë°©í–¥ íšŒì „ ë¦¬ë¯¸íŠ¸
-	double SetupRotateAnguleCcwLimit; //ë¡œë³´íŠ¸ ë°´ë”©ì‹œ ì—­ë°©í–¥ íšŒì „ ë¦¬ë¯¸íŠ¸
-	double RobotToBendingWorkPositionZDistance[2]; //ë¡œë³´íŠ¸ì—ì„œ ë°´ë”© ìœ„ì¹˜ê¹Œì§€ì˜ Zì¶• ê±°ë¦¬
-	double WireSupplyPosition[3]; //ê³µê¸‰ìœ„ì¹˜
-	double BendingWorkPosition[3]; //ë°´ë”©ì‘ì—…ìœ„ì¹˜
-	double RollerCuttingWidth; //ë°´ë”©ë¡¤ëŸ¬ ì ˆë‹¨í­
-	double ToolPositionWhenSupplied;//ê³µê¸‰ì‹œ íˆ´ìœ„ì¹˜
-	double ToolMiddlePosition; //íˆ´ ì¤‘ê°„ìœ„ì¹˜
-	double FingerWidth; //í•‘ê±°í­
+	double SetupRotateAnguleCwLimit; //·Îº¸Æ® ¹êµù½Ã Á¤¹æÇâ È¸Àü ¸®¹ÌÆ®
+	double SetupRotateAnguleCcwLimit; //·Îº¸Æ® ¹êµù½Ã ¿ª¹æÇâ È¸Àü ¸®¹ÌÆ®
+	double RobotToBendingWorkPositionZDistance[2]; //·Îº¸Æ®¿¡¼­ ¹êµù À§Ä¡±îÁöÀÇ ZÃà °Å¸®
+	double WireSupplyPosition[3]; //°ø±ŞÀ§Ä¡
+	double BendingWorkPosition[3]; //¹êµùÀÛ¾÷À§Ä¡
+	double RollerCuttingWidth; //¹êµù·Ñ·¯ Àı´ÜÆø
+	double ToolPositionWhenSupplied;//°ø±Ş½Ã ÅøÀ§Ä¡
+	double ToolMiddlePosition; //Åø Áß°£À§Ä¡
+	double FingerWidth; //ÇÎ°ÅÆø
 	double SetUpToolPoint[MAX_GROUP_COUNT][3];
-	double SetUpToolClampDistance[MAX_GROUP_COUNT]; //ë³´ì¡°ë¡œë³´íŠ¸ í•‘ê±°ì—ì„œ í•‘ê±°ì•ˆìª½ì˜ í´ë¨í”„ê¹Œì§€ ê±°ë¦¬
-	double DistanceBetweenTheRobotBendingToolCenterAndTheFingerCenter; //ë¡œë´‡ì˜ ë°´ë”©íˆ´ì¤‘ì‹¬ì—ì„œ í•‘ê±°ì¤‘ì‹¬ ì‚¬ì´ì˜ ê±°ë¦¬
-	//double PositionDeviationOfPipeSupplyDeviceAndBendingMachine; //íŒŒì´í”„ê³µê¸‰ì¥ì¹˜ ë° ë²¤ë”©ë¨¸ì‹ ì˜ ìœ„ì¹˜í¸ì°¨
-	float SupplyMachineData[20][2]; //ê³µê¸‰ì¥ì¹˜ ë°ì´íƒ€
+	double SetUpToolClampDistance[MAX_GROUP_COUNT]; //º¸Á¶·Îº¸Æ® ÇÎ°Å¿¡¼­ ÇÎ°Å¾ÈÂÊÀÇ Å¬·¥ÇÁ±îÁö °Å¸®
+	double DistanceBetweenTheRobotBendingToolCenterAndTheFingerCenter; //·Îº¿ÀÇ ¹êµùÅøÁß½É¿¡¼­ ÇÎ°ÅÁß½É »çÀÌÀÇ °Å¸®
+	//double PositionDeviationOfPipeSupplyDeviceAndBendingMachine; //ÆÄÀÌÇÁ°ø±ŞÀåÄ¡ ¹× º¥µù¸Ó½ÅÀÇ À§Ä¡ÆíÂ÷
+	float SupplyMachineData[20][2]; //°ø±ŞÀåÄ¡ µ¥ÀÌÅ¸
 };
 extern struct ParameterData ParameterOD;
 
 
 extern char AutoRunState;
-extern char ErrorMessageDuringOperation[MAX_GROUP_COUNT];  //ë™ì‘ì¤‘ ì—ëŸ¬ ë©”ì„¸ì§€
+extern char ErrorMessageDuringOperation[MAX_GROUP_COUNT];  //µ¿ÀÛÁß ¿¡·¯ ¸Ş¼¼Áö
 //extern double BendingSpringScale[MAX_GROUP_COUNT];
 extern char RunNextToolNo[2];
 extern double RunNextRotateAngle[2];
 extern char ChuckPositionNo;
-extern int LineChange[2]; //ë³´ì¡°ë¡œë³´íŠ¸ë¥¼ ë°´ë”© ìœ„ì¹˜ë¡œ ì´ë™í• ë•Œ ë‹¤ìŒ ë¼ì¸ìœ¼ë¡œ ë°”ë€Œì—ˆëŠ”ì§€ íŒë‹¨
+extern int LineChange[2]; //º¸Á¶·Îº¸Æ®¸¦ ¹êµù À§Ä¡·Î ÀÌµ¿ÇÒ¶§ ´ÙÀ½ ¶óÀÎÀ¸·Î ¹Ù²î¾ú´ÂÁö ÆÇ´Ü
 extern int MpgEncoder;
 extern char MpgState;
 extern char RobotSelectState;
@@ -987,54 +987,54 @@ extern double ManualSpeedOld[MAX_GROUP_COUNT];
 extern double ManualRotate;
 
 
-extern int StepFg[2];  //ìŠ¤í…ë²„í„´ ëˆŒë¦°ìƒíƒœ ê¸°ë¡
-extern int AutoState[2]; //0==ì •ì§€ 1==ìë™  2==ìŠ¤í…  3==MPG   4==ìë™ì™ˆë£Œ   5==ì—ëŸ¬
+extern int StepFg[2];  //½ºÅÜ¹öÅÏ ´­¸°»óÅÂ ±â·Ï
+extern int AutoState[2]; //0==Á¤Áö 1==ÀÚµ¿  2==½ºÅÜ  3==MPG   4==ÀÚµ¿¿Ğ·á   5==¿¡·¯
 
 
-extern int  DelayTimer[2]; //ì§€ì—°ì‹œê°„ ëª…ë ¹ì¼ë•Œ ì‚¬ìš©
-extern char RunState[2];  //0==ëª…ë ¹ì´ ì‹¤í–‰ì¢…ë£Œ  1==ëª…ë ¹ì´ ì‹¤í–‰ì¤‘
+extern int  DelayTimer[2]; //Áö¿¬½Ã°£ ¸í·ÉÀÏ¶§ »ç¿ë
+extern char RunState[2];  //0==¸í·ÉÀÌ ½ÇÇàÁ¾·á  1==¸í·ÉÀÌ ½ÇÇàÁß
 
 
 
-extern double BendToolPointMem[MAX_GROUP_COUNT][3]; //ë°´ë”©íˆ´ì¢Œí‘œ
-extern double BendToolPoint[MAX_GROUP_COUNT][3]; //ë°´ë”©íˆ´ì¢Œí‘œ
-extern double AxisControlData[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];  //ì¶•ì œì–´ ê°ë„ë°ì´íƒ€
-extern double ControlSpeed[MAX_GROUP_COUNT];    //ì†ë„ë°ì´íƒ€
+extern double BendToolPointMem[MAX_GROUP_COUNT][3]; //¹êµùÅøÁÂÇ¥
+extern double BendToolPoint[MAX_GROUP_COUNT][3]; //¹êµùÅøÁÂÇ¥
+extern double AxisControlData[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];  //ÃàÁ¦¾î °¢µµµ¥ÀÌÅ¸
+extern double ControlSpeed[MAX_GROUP_COUNT];    //¼Óµµµ¥ÀÌÅ¸
 
 extern double RelRotateData[FRB_MAX_LINE];
 extern double SerchWireLength[2];
 
 
-extern double ContinuousInterpolationFeeding[MAX_GROUP_COUNT]; //ì—°ì†ë³´ê°„ì œì–´ í”¼ë”©ë°ì´íƒ€ë²„í¼
-extern double ContinuousInterpolationAngule[MAX_GROUP_COUNT]; //ì—°ì†ë³´ê°„ì œì–´ íšŒì „ë°ì´íƒ€ë²„í¼
-extern double ContinuousInterpolationData[MAX_GROUP_COUNT][CONTINUOUS_INTERPOLATION_BUFFER_COUNT][10]; //ì—°ì†ë³´ê°„ì œì–´ ë°ì´íƒ€ë²„í¼
-extern double ContinuousInterpolationStartAngule[MAX_GROUP_COUNT]; //ì—°ì†ë³´ê°„ì œì–´ ë°´ë”©í—¤ë“œê°ë„
-extern double CircleControlData[MAX_GROUP_COUNT][9];  //íšŒì „ë™ì‘ìš©
+extern double ContinuousInterpolationFeeding[MAX_GROUP_COUNT]; //¿¬¼Óº¸°£Á¦¾î ÇÇµùµ¥ÀÌÅ¸¹öÆÛ
+extern double ContinuousInterpolationAngule[MAX_GROUP_COUNT]; //¿¬¼Óº¸°£Á¦¾î È¸Àüµ¥ÀÌÅ¸¹öÆÛ
+extern double ContinuousInterpolationData[MAX_GROUP_COUNT][CONTINUOUS_INTERPOLATION_BUFFER_COUNT][10]; //¿¬¼Óº¸°£Á¦¾î µ¥ÀÌÅ¸¹öÆÛ
+extern double ContinuousInterpolationStartAngule[MAX_GROUP_COUNT]; //¿¬¼Óº¸°£Á¦¾î ¹êµùÇìµå°¢µµ
+extern double CircleControlData[MAX_GROUP_COUNT][9];  //È¸Àüµ¿ÀÛ¿ë
 
 
 
 #define	TOOL_MAX_POSITION	8
 
-extern double RobotCoordinateMoveData[MAX_GROUP_COUNT][3]; //ë¡œë³´íŠ¸ ì¢Œí‘œ ì´ì†¡ ë°ì´íƒ€
-extern double RobotCoordinateAngleData[MAX_GROUP_COUNT][3]; //ë¡œë³´íŠ¸ ì¢Œí‘œ íšŒì „ ë°ì´íƒ€
+extern double RobotCoordinateMoveData[MAX_GROUP_COUNT][3]; //·Îº¸Æ® ÁÂÇ¥ ÀÌ¼Û µ¥ÀÌÅ¸
+extern double RobotCoordinateAngleData[MAX_GROUP_COUNT][3]; //·Îº¸Æ® ÁÂÇ¥ È¸Àü µ¥ÀÌÅ¸
 
-extern int ControlState[MAX_GROUP_COUNT];  //ì œì–´ë°©ë²•
+extern int ControlState[MAX_GROUP_COUNT];  //Á¦¾î¹æ¹ı
 extern char OpControlState[MAX_GROUP_COUNT];
 
 
-extern char RobotABSync; //ë¡œë³´íŠ¸ AB ë™ì‹œë™ì‘  //í”¼ë”©ê³¼ íšŒì „ë§Œ ë™ì‹œë™ì‘ ê°€ëŠ¥
-extern char RobotOrToolCoordinateControl[MAX_GROUP_COUNT]; //ë¡œë³´íŠ¸ì¢Œí‘œ
+extern char RobotABSync; //·Îº¸Æ® AB µ¿½Ãµ¿ÀÛ  //ÇÇµù°ú È¸Àü¸¸ µ¿½Ãµ¿ÀÛ °¡´É
+extern char RobotOrToolCoordinateControl[MAX_GROUP_COUNT]; //·Îº¸Æ®ÁÂÇ¥
 
 
-extern double BendToolAngule[MAX_GROUP_COUNT][3];  // ê°ë„xyz
+extern double BendToolAngule[MAX_GROUP_COUNT][3];  // °¢µµxyz
 
 
 
 extern double xyz[XYZR_MAX_DATA][6];
-extern double m_EndRotateAngule[BENDING_ROBOT_COUNT]; //ëë‹¨ê°ë„
+extern double m_EndRotateAngule[BENDING_ROBOT_COUNT]; //³¡´Ü°¢µµ
 extern double m_EndPipeLength[BENDING_ROBOT_COUNT];
 
-extern char RotationFollowStatusWhenBanding[MAX_GROUP_COUNT]; //CMD_BENDF, CMD_BENDFëª…ë ¹ì—ì„œì‚¬ìš© ë°´ë”©ì‹œ íšŒì „ë”°ë¼ê°€ê¸° ìƒíƒœ
+extern char RotationFollowStatusWhenBanding[MAX_GROUP_COUNT]; //CMD_BENDF, CMD_BENDF¸í·É¿¡¼­»ç¿ë ¹êµù½Ã È¸Àüµû¶ó°¡±â »óÅÂ
 
 
 extern int FrbLastLine;
@@ -1043,22 +1043,22 @@ struct RtOpenData {
 	char Head[256];
 	float MainSpeed;
 	float XYZSetupSpeed;
-	float BandingCoordinateOfTheTool[BENDING_ROBOT_COUNT][BENDING_POINT_COUNT][4];  //0==Xì¢Œí‘œ(ë°˜ê²½)  1==Yì¢Œí‘œ  2==Zì¢Œí‘œ  3==ë°´ë”©í™ˆë°˜ê²½
-	//float xBandingCoordinateOfTheTool[BENDING_ROBOT_COUNT][5][4];  //ì‚¬ìš©ì•ˆí•¨
+	float BandingCoordinateOfTheTool[BENDING_ROBOT_COUNT][BENDING_POINT_COUNT][4];  //0==XÁÂÇ¥(¹İ°æ)  1==YÁÂÇ¥  2==ZÁÂÇ¥  3==¹êµùÈ¨¹İ°æ
+	//float xBandingCoordinateOfTheTool[BENDING_ROBOT_COUNT][5][4];  //»ç¿ë¾ÈÇÔ
 
 	float bbb[30];
 
-	float Data90[2][4]; //90ë„ë¥¼ ë°´ë”©í•˜ê³  ì¸¡ì •í•œí•œ ê²°ê³¼ë¥¼ ì €ì¥   //3ë‹¨ 86.4   4ë‹¨ 85.46
+	float Data90[2][4]; //90µµ¸¦ ¹êµùÇÏ°í ÃøÁ¤ÇÑÇÑ °á°ú¸¦ ÀúÀå   //3´Ü 86.4   4´Ü 85.46
 	float SetupMeasuringAngle[2];
 
 	float m_TotalPipeLength[BENDING_ROBOT_COUNT];
 	float TotalPipeLength[BENDING_ROBOT_COUNT];
 
-	float EndRotateAngule[BENDING_ROBOT_COUNT]; //ëë‹¨ê°ë„
+	float EndRotateAngule[BENDING_ROBOT_COUNT]; //³¡´Ü°¢µµ
 	float EndPipeLength[BENDING_ROBOT_COUNT];
 
-	float XyzWireRotateAngule; //ì¢Œí‘œ ë³€í™˜ì „ xì¶• íšŒì „ì–‘
-	int FebDataToolLeftRightChangeCount[BENDING_ROBOT_COUNT]; //FRBë°ì´íƒ€ì˜ íˆ´ì¢Œìš°ë³€ê²½íšŸìˆ˜ //ì‚¬ìš©ì•ˆí•¨
+	float XyzWireRotateAngule; //ÁÂÇ¥ º¯È¯Àü xÃà È¸Àü¾ç
+	int FebDataToolLeftRightChangeCount[BENDING_ROBOT_COUNT]; //FRBµ¥ÀÌÅ¸ÀÇ ÅøÁÂ¿ìº¯°æÈ½¼ö //»ç¿ë¾ÈÇÔ
 
 	float OrgXyzrt[XYZ_MAX_LINE][5];
 	int OrgXyzrtCnt;
@@ -1077,41 +1077,41 @@ struct RtOpenData {
 	float xBendingSpringBackP3[BENDING_ROBOT_COUNT];
 	float xBendingSpringBackP4[BENDING_ROBOT_COUNT];
 
-	//////////////////////////////////ì‚­ì œ///////////////////////////////////////////////////
-//	int XYZSerchBendPosition;	//ì°¾ì„ë°´ë”©ìœ„ì¹˜
-//	float XYZWireClampPosition;	//ì„ ì¬ í´ë¨í•‘ìœ„ì¹˜
-//	float XYZWireMoveData;	//ì„ ì¬ì´ë™ëŸ‰
-	//////////////////////////////////ì‚­ì œ///////////////////////////////////////////////////
+	//////////////////////////////////»èÁ¦///////////////////////////////////////////////////
+//	int XYZSerchBendPosition;	//Ã£À»¹êµùÀ§Ä¡
+//	float XYZWireClampPosition;	//¼±Àç Å¬·¥ÇÎÀ§Ä¡
+//	float XYZWireMoveData;	//¼±ÀçÀÌµ¿·®
+	//////////////////////////////////»èÁ¦///////////////////////////////////////////////////
 
-	int XYZRobotTotalBend_position[BENDING_ROBOT_COUNT];	//ì „ì²´ë°´ë”©ìˆ˜
+	int XYZRobotTotalBend_position[BENDING_ROBOT_COUNT];	//ÀüÃ¼¹êµù¼ö
 
-	float SetupFeedAfterBend; //ì‚¬ìš©ì•ˆí•¨
+	float SetupFeedAfterBend; //»ç¿ë¾ÈÇÔ
 
 	char ClampDownPosition[BENDING_ROBOT_COUNT];
 	char ClampPosition[BENDING_ROBOT_COUNT];
 
-	float HeadDistanceWhenChangingTools[BENDING_ROBOT_COUNT]; //íˆ´ë³€ê²½ì‹œ í—¤ë“œ ê±°ë¦¬
+	float HeadDistanceWhenChangingTools[BENDING_ROBOT_COUNT]; //Åøº¯°æ½Ã Çìµå °Å¸®
 
-	float DistanceBetweenRobotFingerAndAuxiliaryRobotFinger; //ë¡œë´‡í•‘ê±°ì™€ ë³´ì¡°ë¡œë´‡ í•‘ê±°ì‚¬ì´ì˜ ê±°ë¦¬
+	float DistanceBetweenRobotFingerAndAuxiliaryRobotFinger; //·Îº¿ÇÎ°Å¿Í º¸Á¶·Îº¿ ÇÎ°Å»çÀÌÀÇ °Å¸®
 
 	float StartBendingPoint[BENDING_ROBOT_COUNT][NUMBER_OF_BENDING_TOOL_RADIUS];
 	float TakeOutPosition[3];
 	char WaitPosition[BENDING_ROBOT_COUNT];
 	//float SupplyMachineData[10];
 
-	double SupplySeparationPosition[2]; //ê³µê¸‰ì¥ì¹˜ ì¢Œìš° ì´ì†¡ê±°ë¦¬
+	double SupplySeparationPosition[2]; //°ø±ŞÀåÄ¡ ÁÂ¿ì ÀÌ¼Û°Å¸®
 
 
-	double BendStopeServoLeftOpenPosition[2];     //ì™¼ìª½ OPENì¼ë•Œì˜ ìŠ¤í† í¼ ìœ„ì¹˜
-	double BendStopeServoLeftClosePositionP1[2];    //ì™¼ìª½ CLOSEì¼ë•Œì˜ ìŠ¤í† í¼ ìœ„ì¹˜
-	double BendStopeServoLeftClosePositionP3[2];    //ì™¼ìª½ CLOSEì¼ë•Œì˜ ìŠ¤í† í¼ ìœ„ì¹˜
-	double BendStopeServoLeftClosePositionP5[2];    //ì™¼ìª½ CLOSEì¼ë•Œì˜ ìŠ¤í† í¼ ìœ„ì¹˜
-	double BendStopeServoLeftClosePositionP7[2];    //ì™¼ìª½ CLOSEì¼ë•Œì˜ ìŠ¤í† í¼ ìœ„ì¹˜
-	double BendStopeServoRightOpenPosition[2];    //ì˜¤ë¥¸ìª½ OPENì¼ë•Œì˜ ìŠ¤í† í¼ ìœ„ì¹˜
-	double BendStopeServoRightClosePositionP2[2];   //ì˜¤ë¥¸ìª½ CLOSEì¼ë•Œì˜ ìŠ¤í† í¼ ìœ„ì¹˜
-	double BendStopeServoRightClosePositionP4[2];   //ì˜¤ë¥¸ìª½ CLOSEì¼ë•Œì˜ ìŠ¤í† í¼ ìœ„ì¹˜
-	double BendStopeServoRightClosePositionP6[2];   //ì˜¤ë¥¸ìª½ CLOSEì¼ë•Œì˜ ìŠ¤í† í¼ ìœ„ì¹˜
-	double BendStopeServoRightClosePositionP8[2];   //ì˜¤ë¥¸ìª½ CLOSEì¼ë•Œì˜ ìŠ¤í† í¼ ìœ„ì¹˜
+	double BendStopeServoLeftOpenPosition[2];     //¿ŞÂÊ OPENÀÏ¶§ÀÇ ½ºÅäÆÛ À§Ä¡
+	double BendStopeServoLeftClosePositionP1[2];    //¿ŞÂÊ CLOSEÀÏ¶§ÀÇ ½ºÅäÆÛ À§Ä¡
+	double BendStopeServoLeftClosePositionP3[2];    //¿ŞÂÊ CLOSEÀÏ¶§ÀÇ ½ºÅäÆÛ À§Ä¡
+	double BendStopeServoLeftClosePositionP5[2];    //¿ŞÂÊ CLOSEÀÏ¶§ÀÇ ½ºÅäÆÛ À§Ä¡
+	double BendStopeServoLeftClosePositionP7[2];    //¿ŞÂÊ CLOSEÀÏ¶§ÀÇ ½ºÅäÆÛ À§Ä¡
+	double BendStopeServoRightOpenPosition[2];    //¿À¸¥ÂÊ OPENÀÏ¶§ÀÇ ½ºÅäÆÛ À§Ä¡
+	double BendStopeServoRightClosePositionP2[2];   //¿À¸¥ÂÊ CLOSEÀÏ¶§ÀÇ ½ºÅäÆÛ À§Ä¡
+	double BendStopeServoRightClosePositionP4[2];   //¿À¸¥ÂÊ CLOSEÀÏ¶§ÀÇ ½ºÅäÆÛ À§Ä¡
+	double BendStopeServoRightClosePositionP6[2];   //¿À¸¥ÂÊ CLOSEÀÏ¶§ÀÇ ½ºÅäÆÛ À§Ä¡
+	double BendStopeServoRightClosePositionP8[2];   //¿À¸¥ÂÊ CLOSEÀÏ¶§ÀÇ ½ºÅäÆÛ À§Ä¡
 
 	double SensorUseState;
 
@@ -1128,9 +1128,9 @@ struct RtOpenData {
 	float FrbRotateData[BENDING_ROBOT_COUNT][FRB_MAX_LINE];
 	float FrbBendSpeed[BENDING_ROBOT_COUNT][FRB_MAX_LINE];
 	float FrbBendData[BENDING_ROBOT_COUNT][FRB_MAX_LINE];
-	float FrbBendingCorrection[BENDING_ROBOT_COUNT][FRB_MAX_LINE]; //ë°´ë”© ë³´ì •ê°’
-	float FrbPipeRadius[BENDING_ROBOT_COUNT][FRB_MAX_LINE]; //ë¡¤ëŸ¬ë²ˆí˜¸
-	float FrbRotateCorrection[BENDING_ROBOT_COUNT][FRB_MAX_LINE]; //íšŒì „ ë³´ì •ê°’
+	float FrbBendingCorrection[BENDING_ROBOT_COUNT][FRB_MAX_LINE]; //¹êµù º¸Á¤°ª
+	float FrbPipeRadius[BENDING_ROBOT_COUNT][FRB_MAX_LINE]; //·Ñ·¯¹øÈ£
+	float FrbRotateCorrection[BENDING_ROBOT_COUNT][FRB_MAX_LINE]; //È¸Àü º¸Á¤°ª
 
 
 	char FrbInSideRobotSelect[BENDING_ROBOT_COUNT][FRB_MAX_LINE][10];
@@ -1147,7 +1147,7 @@ struct RtOpenData {
 	float FrbInSideData8[BENDING_ROBOT_COUNT][FRB_MAX_LINE][10];
 	float FrbInSideData9[BENDING_ROBOT_COUNT][FRB_MAX_LINE][10];
 
-	float FrbFeedingCorrection[BENDING_ROBOT_COUNT][FRB_MAX_LINE]; //í”¼ë”© ë³´ì •ê°’
+	float FrbFeedingCorrection[BENDING_ROBOT_COUNT][FRB_MAX_LINE]; //ÇÇµù º¸Á¤°ª
 
 	//
 	//float StepPosition[4][50][10][3];
@@ -1159,7 +1159,7 @@ extern struct RtOpenData RtOD;
 
 
 
-//ë³µì‚¬ ë¶™ì—¬ë„£ê¸°ìš© ë²„í¼
+//º¹»ç ºÙ¿©³Ö±â¿ë ¹öÆÛ
 extern char CopyFrbBreakState;
 extern char CopyFrbCommand[4];
 extern float CopyFrbFeedSpeed;
@@ -1195,7 +1195,7 @@ extern double m_BendingRadius[2][XYZR_MAX_DATA / 2];
 extern double m_PipeRadius[2][XYZR_MAX_DATA / 2];
 
 
-extern char RobotOpPanelDesignButtonState; //ë²„í„´ì„ í´ë¦­í•œ ìœ„ì¹˜ë¥¼ ê¸°ë¡
+extern char RobotOpPanelDesignButtonState; //¹öÅÏÀ» Å¬¸¯ÇÑ À§Ä¡¸¦ ±â·Ï
 
 extern int MpgServoSelect[MAX_GROUP_COUNT];
 extern double AnguleBuf[MAX_GROUP_COUNT];
@@ -1218,50 +1218,50 @@ extern double RunBendStartData[MAX_GROUP_COUNT];
 
 //servo.c//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-// ì›í˜¸ë³´ê°„ì œì–´
+// ¿øÈ£º¸°£Á¦¾î
 extern double ArcLength[MAX_GROUP_COUNT], ArcPx[MAX_GROUP_COUNT], ArcPy[MAX_GROUP_COUNT], ArcRadius[MAX_GROUP_COUNT], ArcStartAngule[MAX_GROUP_COUNT], ArcEndAngule[MAX_GROUP_COUNT], ArcAllAngule[MAX_GROUP_COUNT], ArcLineDist[MAX_GROUP_COUNT], ArcCenter[MAX_GROUP_COUNT], ArcToPointAngule[MAX_GROUP_COUNT], ArcCenterPointAngule[MAX_GROUP_COUNT], ArcXCenterPoint[MAX_GROUP_COUNT], ArcYCenterPoint[MAX_GROUP_COUNT];
 extern double ArcPxBuf[MAX_GROUP_COUNT], ArcPyBuf[MAX_GROUP_COUNT], ArcPxBufNew[MAX_GROUP_COUNT], ArcPyBufNew[MAX_GROUP_COUNT], ArcPxBufOld[MAX_GROUP_COUNT], ArcPyBufOld[MAX_GROUP_COUNT];
 extern char ArcCw[MAX_GROUP_COUNT];
 
-//ì„œë³´ ì½˜íŠ¸ë¡¤ ë²„í¼
-extern double CmdXYPost;  //ê¸°ì¤€ì‹œê°„ì†ë„
-extern double CmdObjectPulse[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];		//ëª©í‘œê±°ë¦¬
-//extern double CmdRatedRpm[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];		//ì •ê²©ì†ë„ rpm
-//extern double CmdMotorEncoder[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];	//ëª¨í„° ì—”ì½”ë” ìˆ˜
-//extern double CmdStartSpeedPps[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];	//ì‹œì‘ì†ë„
-//extern double CmdAccellTime[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];		//ê°€ì†ì‹œê°„  //Accellì€ ì •ê²©ì†ë„ê¹Œì§€ ë„ë‹¬í•˜ëŠ” ì‹œê°„ì´ë‹¤
-//extern double CmdDecellTime[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];		//ê°ì†ì‹œê°„  //Decellì€ ì •ê²©ì†ë„ê¹Œì§€ ë„ë‹¬í•˜ëŠ” ì‹œê°„ì´ë‹¤
-extern double CmdObjectSpeedPps[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];		//ëª©í‘œì†ë„
+//¼­º¸ ÄÜÆ®·Ñ ¹öÆÛ
+extern double CmdXYPost;  //±âÁØ½Ã°£¼Óµµ
+extern double CmdObjectPulse[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];		//¸ñÇ¥°Å¸®
+//extern double CmdRatedRpm[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];		//Á¤°İ¼Óµµ rpm
+//extern double CmdMotorEncoder[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];	//¸ğÅÍ ¿£ÄÚ´õ ¼ö
+//extern double CmdStartSpeedPps[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];	//½ÃÀÛ¼Óµµ
+//extern double CmdAccellTime[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];		//°¡¼Ó½Ã°£  //AccellÀº Á¤°İ¼Óµµ±îÁö µµ´ŞÇÏ´Â ½Ã°£ÀÌ´Ù
+//extern double CmdDecellTime[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];		//°¨¼Ó½Ã°£  //DecellÀº Á¤°İ¼Óµµ±îÁö µµ´ŞÇÏ´Â ½Ã°£ÀÌ´Ù
+extern double CmdObjectSpeedPps[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];		//¸ñÇ¥¼Óµµ
 
-extern char AccellDecllState[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];         //ê°€ê°ì† ìƒíƒœ   //0==STOP_STATE 1==ACCELL_STATE 2==SPEED_DOWN_STATE 3==CONTINUITY_STATE 4==DECELL_STATE
-extern char ServoStopCommand[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];         //ì •ì§€ìƒíƒœ      //0==NON_STOP 1==SLOW_STOP   2==EMERGENCY_STOP
-extern char DirectionOfRotation[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];      //íšŒì „ë°©í–¥      //0 = ì •ë°©í–¥  1 = ì—­ë°©í–¥
+extern char AccellDecllState[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];         //°¡°¨¼Ó »óÅÂ   //0==STOP_STATE 1==ACCELL_STATE 2==SPEED_DOWN_STATE 3==CONTINUITY_STATE 4==DECELL_STATE
+extern char ServoStopCommand[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];         //Á¤Áö»óÅÂ      //0==NON_STOP 1==SLOW_STOP   2==EMERGENCY_STOP
+extern char DirectionOfRotation[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];      //È¸Àü¹æÇâ      //0 = Á¤¹æÇâ  1 = ¿ª¹æÇâ
 
-//extern unsigned char HomeExeCmd[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];                       //í™ˆì‹¤í–‰ëª…ë ¹
-//extern unsigned char HomeExeState[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];                     //í™ˆì‹¤í–‰ìƒíƒœ
+//extern unsigned char HomeExeCmd[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];                       //È¨½ÇÇà¸í·É
+//extern unsigned char HomeExeState[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];                     //È¨½ÇÇà»óÅÂ
 
 extern double HoganScale[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];
 extern double CoordinateHoganScale[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];
 
-//ë§ˆìŠ¤íƒ€ ì—°ì‚° ë²„í¼
+//¸¶½ºÅ¸ ¿¬»ê ¹öÆÛ
 extern double MasterRadius[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];
 extern double MasterCurveHeight[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];
 extern double MasterCurveTime[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];
 
-//ì—°ì‚° ë²„í¼
-extern double RatedSpeed1ms[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];  //ì •ê²©ì†ë„ pulse/1ms
-//MotorEncoderRateëŠ” RPMì„ 1msì˜ ì†ë„ë¡œ í™˜ì‚°í• ë•Œ ì†ë„ë¥¼ ë¹ ë¥´ê²Œ í•˜ê¸°ìœ„í•´ì„œ ë¯¸ë¦¬ ì—°ì‚°ì„ í•´ë‘ëŠ” ë²„í¼ì´ë‹¤
+//¿¬»ê ¹öÆÛ
+extern double RatedSpeed1ms[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];  //Á¤°İ¼Óµµ pulse/1ms
+//MotorEncoderRate´Â RPMÀ» 1msÀÇ ¼Óµµ·Î È¯»êÇÒ¶§ ¼Óµµ¸¦ ºü¸£°Ô ÇÏ±âÀ§ÇØ¼­ ¹Ì¸® ¿¬»êÀ» ÇØµÎ´Â ¹öÆÛÀÌ´Ù
 //(MotorEncoderRate[servo]  =  CmdMotorEncoder[servo] / 60000)    524288 / 60000
 // RatedSpeed1ms[servo] = MotorEncoderRate[servo] * CmdRatedRpm[servo];
 extern double MotorEncoderRate[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];
-extern double StartSpeed1ms[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];  //ì‹œì‘ì†ë„ pulse/1ms
-extern double ObSpeed1ms[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];		//ëª©í‘œì†ë„ pulse/1ms
+extern double StartSpeed1ms[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];  //½ÃÀÛ¼Óµµ pulse/1ms
+extern double ObSpeed1ms[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];		//¸ñÇ¥¼Óµµ pulse/1ms
 extern double AccellRatio[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];
 extern double DecellRatio[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];
 extern double ExcObjectSpeed[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];
-extern long ConstantTime[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];  //ë“±ì†ì •ìˆ˜ì‹œê°„
+extern long ConstantTime[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];  //µî¼ÓÁ¤¼ö½Ã°£
 
-extern double NowSpeed[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];  //í˜„ì¬ì†ë„ì˜ ê°’ì„ ì €ì¥í•œë‹¤
+extern double NowSpeed[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];  //ÇöÀç¼ÓµµÀÇ °ªÀ» ÀúÀåÇÑ´Ù
 extern double ObjectSpeedBuf[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];
 extern double OldObjectSpeedBuf[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];
 extern double TotalPulseOut[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];
@@ -1294,7 +1294,7 @@ extern double TotalPulseOut4[MAX_GROUP_COUNT];
 extern double TotalPulseOut5[MAX_GROUP_COUNT];
 extern double TotalPulseOut6[MAX_GROUP_COUNT];
 
-//ì´ë”ìº£ í†µì‹  ë²„í¼
+//ÀÌ´õÄ¹ Åë½Å ¹öÆÛ
 extern double ServoCountWr[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];
 extern double ServoCountWrBuf[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];
 
@@ -1303,30 +1303,30 @@ extern double ServoCountWrBuf[MAX_GROUP_COUNT][GROUP_SERVO_COUNT_BUF];
 //robot.c//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //extern double Axis1HightY[MAX_GROUP_COUNT];
 //extern double Axis1HightZ[MAX_GROUP_COUNT];
-//extern double Arm1Length[MAX_GROUP_COUNT];  //1ì¶•ì•”ê¸°ì¥
-//extern double Arm2ToArm3Hight[MAX_GROUP_COUNT];  //2ì¶•ì—ì„œ3ì¶•ì˜ë†’ì´
-extern double Arm2ToArm3Distance[MAX_GROUP_COUNT];  //2ì¶•ì—ì„œ3ì¶•ì˜ê±°ë¦¬
-//extern double Arm2Length[MAX_GROUP_COUNT];  //2ì¶•ì•”ê¸°ì¥
+//extern double Arm1Length[MAX_GROUP_COUNT];  //1Ãà¾Ï±âÀå
+//extern double Arm2ToArm3Hight[MAX_GROUP_COUNT];  //2Ãà¿¡¼­3ÃàÀÇ³ôÀÌ
+extern double Arm2ToArm3Distance[MAX_GROUP_COUNT];  //2Ãà¿¡¼­3ÃàÀÇ°Å¸®
+//extern double Arm2Length[MAX_GROUP_COUNT];  //2Ãà¾Ï±âÀå
 //extern double Arm3Length[MAX_GROUP_COUNT];
 extern double Axis2ToAxis3InitAngle[MAX_GROUP_COUNT];
 //extern double Arm5Length[MAX_GROUP_COUNT];
-//extern double Arm6Length[MAX_GROUP_COUNT];     //ë°´ë”©ë°•ìŠ¤ ì¤‘ì•™(íŒì§€)ì—ì„œ ë°´ë”©í•€ì¤‘ì•™ê¹Œì§€ì˜ ê±°ë¦¬
-//extern double Arm7Length[MAX_GROUP_COUNT];     //ë°´ë”©ë°•ìŠ¤ ì¤‘ì•™(íŒì§€)ì—ì„œ ë°´ë”©í•€ì¤‘ì•™ê¹Œì§€ì˜ ê±°ë¦¬
+//extern double Arm6Length[MAX_GROUP_COUNT];     //¹êµù¹Ú½º Áß¾Ó(ÈùÁö)¿¡¼­ ¹êµùÇÉÁß¾Ó±îÁöÀÇ °Å¸®
+//extern double Arm7Length[MAX_GROUP_COUNT];     //¹êµù¹Ú½º Áß¾Ó(ÈùÁö)¿¡¼­ ¹êµùÇÉÁß¾Ó±îÁöÀÇ °Å¸®
 //extern double Arm3Width[MAX_GROUP_COUNT];
 
-//extern double Arm2XLength[MAX_GROUP_COUNT];  //í”„ë¡œíŒŒì¼
+//extern double Arm2XLength[MAX_GROUP_COUNT];  //ÇÁ·ÎÆÄÀÏ
 //extern double Arm2YLength[MAX_GROUP_COUNT];
 extern double Arm2Arm3XYAngle[MAX_GROUP_COUNT];
-//extern double Arm3XLength[MAX_GROUP_COUNT];  //ì¹´ë³¸íŒŒì´í”„
+//extern double Arm3XLength[MAX_GROUP_COUNT];  //Ä«º»ÆÄÀÌÇÁ
 
-extern double Axis4ToAxis6DiagonalLen[MAX_GROUP_COUNT]; //4ì¶•ê³¼ 6ì¶•ì´ 90ë„ë¥¼ ì´ë£°ë•Œ ëŒ€ê°ì„  ê¸°ì¥ì„ ë¯¸ë¦¬ ì—°ì‚°í•œë‹¤
+extern double Axis4ToAxis6DiagonalLen[MAX_GROUP_COUNT]; //4Ãà°ú 6ÃàÀÌ 90µµ¸¦ ÀÌ·ê¶§ ´ë°¢¼± ±âÀåÀ» ¹Ì¸® ¿¬»êÇÑ´Ù
 extern double AxisAngle[MAX_GROUP_COUNT][GROUP_SERVO_COUNT];
 
 
 //extern double LimitAxisAngleUp[MAX_SERVO_MOTOR_COUNT];
 //extern double LimitAxisAngleDown[MAX_SERVO_MOTOR_COUNT];
 extern double ServoScale[MAX_SERVO_MOTOR_COUNT];
-//extern double InitPositionBuf[MAX_SERVO_MOTOR_COUNT]; //ì„œë³´ ì´ˆê¸°ìœ„ì¹˜ë¥¼ ê¸°ë¡
+//extern double InitPositionBuf[MAX_SERVO_MOTOR_COUNT]; //¼­º¸ ÃÊ±âÀ§Ä¡¸¦ ±â·Ï
 
 extern double Axis1Point[MAX_GROUP_COUNT][3];
 extern double Axis2Point[MAX_GROUP_COUNT][3];
@@ -1341,10 +1341,10 @@ extern double Axis9Point[MAX_GROUP_COUNT][3];
 extern double AuxiliaryRobotFingerPoint[MAX_GROUP_COUNT][3];
 
 
-extern double Axis5ToAxis2Point[3];	//5ë²ˆì¶• ê¸°ì¤€ìœ¼ë¡œ 2ë²ˆì¶•ê³¼ê±°ë¦¬ë¥¼ ê³„ì‚°í•œë‹¤
-extern double Axis5ToAxis4Point[3];	//5ë²ˆì¶• ê¸°ì¤€ìœ¼ë¡œ 4ë²ˆì¶•ê³¼ê±°ë¦¬ë¥¼ ê³„ì‚°í•œë‹¤
-extern double Axis5ToAxis6Point[3];	//5ë²ˆì¶• ê¸°ì¤€ìœ¼ë¡œ 6ë²ˆì¶•ê³¼ê±°ë¦¬ë¥¼ ê³„ì‚°í•œë‹¤
-extern double Axis5ToAxis7Point[3];	//5ë²ˆì¶• ê¸°ì¤€ìœ¼ë¡œ 7ë²ˆì¶•ì˜ ê±°ë¦¬ë¥¼ ê³„ì‚°í•œë‹¤
+extern double Axis5ToAxis2Point[3];	//5¹øÃà ±âÁØÀ¸·Î 2¹øÃà°ú°Å¸®¸¦ °è»êÇÑ´Ù
+extern double Axis5ToAxis4Point[3];	//5¹øÃà ±âÁØÀ¸·Î 4¹øÃà°ú°Å¸®¸¦ °è»êÇÑ´Ù
+extern double Axis5ToAxis6Point[3];	//5¹øÃà ±âÁØÀ¸·Î 6¹øÃà°ú°Å¸®¸¦ °è»êÇÑ´Ù
+extern double Axis5ToAxis7Point[3];	//5¹øÃà ±âÁØÀ¸·Î 7¹øÃàÀÇ °Å¸®¸¦ °è»êÇÑ´Ù
 
 extern double ToolCoordinateAngle[MAX_GROUP_COUNT][3];
 extern double ToolCoordinateMove[MAX_GROUP_COUNT][3];
@@ -1353,55 +1353,55 @@ extern double RobotCoordinateMove[MAX_GROUP_COUNT][3];
 
 extern double ContinuousInterpolationDatNew[MAX_GROUP_COUNT][3];
 
-extern double Axis5ToAxis2Distance; //5ì¶•ì—ì„œ2ì¶•ê¹Œì§€ì˜ ì‚¬ì„ ê±°ë¦¬
-extern double Axis2Axis5LineToArm2Angle; //Arm3Length ì´ë³€ì˜ ì•ì—ìˆëŠ”ê°ì„ êµ¬í•¨
-extern double BaseToAxis5Angle; //ë°”ë‹¦ë©´ê³¼ 5ì¶•í•€ì˜ ì‚¬ì„  ê°ë„
-extern double Arm2ToArm3Angle; //2ì¶•ì•”ê³¼ 3ì¶•ì•” ì‚¬ì´ì˜ê°ë„
+extern double Axis5ToAxis2Distance; //5Ãà¿¡¼­2Ãà±îÁöÀÇ »ç¼±°Å¸®
+extern double Axis2Axis5LineToArm2Angle; //Arm3Length ÀÌº¯ÀÇ ¾Õ¿¡ÀÖ´Â°¢À» ±¸ÇÔ
+extern double BaseToAxis5Angle; //¹Ù´Û¸é°ú 5ÃàÇÉÀÇ »ç¼± °¢µµ
+extern double Arm2ToArm3Angle; //2Ãà¾Ï°ú 3Ãà¾Ï »çÀÌÀÇ°¢µµ
 
-extern char BandRadiusPositionFindState[BENDING_ROBOT_COUNT]; //ë°´ë”©ë¡¤ëŸ¬ ë°˜ê²½ì˜ ìœ„ì¹˜ë¥¼ ì°¾ì„ë•Œ
-extern char WorkTogether; //ë¡œë³´íŠ¸ A B ê°™ì´ë™ì‘
-extern char MovementrDirection; //ë¡œë³´íŠ¸ A B ë™ì‘ë°©í–¥
+extern char BandRadiusPositionFindState[BENDING_ROBOT_COUNT]; //¹êµù·Ñ·¯ ¹İ°æÀÇ À§Ä¡¸¦ Ã£À»¶§
+extern char WorkTogether; //·Îº¸Æ® A B °°ÀÌµ¿ÀÛ
+extern char MovementrDirection; //·Îº¸Æ® A B µ¿ÀÛ¹æÇâ
 //extern char BendAndRoller;
 extern int EncoderStartData[MAX_GROUP_COUNT];
 
 extern double WireLen;
 //extern double AuxiliaryRobotWirePoint[MAX_GROUP_COUNT][2][3];
 
-extern char AuxiliaryRobotFingerState[MAX_GROUP_COUNT]; //0ì¼ë•Œ í•‘ê±°ì˜ í´ë¨í”„ 1ì¼ë•Œ í•‘ê±°ì˜ ë¡¤ëŸ¬ìœ„ì¹˜
-extern double AuxiliaryRobotMove[MAX_GROUP_COUNT]; //CMD_MSBP ì—ì„œ ë³´ì¡°ë¡œë³´íŠ¸ ì´ë™ì¼ë•Œ
+extern char AuxiliaryRobotFingerState[MAX_GROUP_COUNT]; //0ÀÏ¶§ ÇÎ°ÅÀÇ Å¬·¥ÇÁ 1ÀÏ¶§ ÇÎ°ÅÀÇ ·Ñ·¯À§Ä¡
+extern double AuxiliaryRobotMove[MAX_GROUP_COUNT]; //CMD_MSBP ¿¡¼­ º¸Á¶·Îº¸Æ® ÀÌµ¿ÀÏ¶§
 extern double AuxiliaryRobotMoveScale[MAX_GROUP_COUNT];
-extern double FeedingLikeABandingRobot[MAX_GROUP_COUNT]; // //CMD_ARTRM ì—ì„œ ë°´ë”©ë¡œë³´íŠ¸ì™€ ê°™ì´ í”¼ë”©
-extern double FeedingLikeABandingRobotScale[MAX_GROUP_COUNT]; // //CMD_ARTRM ì—ì„œ ë°´ë”©ë¡œë³´íŠ¸ì™€ ê°™ì´ í”¼ë”©
-extern double AuxiliaryRobotFeed[MAX_GROUP_COUNT]; // //CMD_ARTRM ì—ì„œ ë³´ì¡°ë¡œë³´íŠ¸ ì´ë™ì¼ë•Œ
-extern double AuxiliaryRobotFeedScale[MAX_GROUP_COUNT]; // //CMD_ARTRM ì—ì„œ ë³´ì¡°ë¡œë³´íŠ¸ ì´ë™ì¼ë•Œ
-extern double AuxiliaryRobotFeedingWhenChangingTools[MAX_GROUP_COUNT]; //CMD_CBP ì—ì„œ íˆ´ë³€ê²½ì‹œ ë³´ì¡°ë¡œë³´íŠ¸ í”¼ë”©
-extern double AuxiliaryRobotFeedingWhenChangingToolsScale[MAX_GROUP_COUNT]; //CMD_CBP ì—ì„œ íˆ´ë³€ê²½ì‹œ ë³´ì¡°ë¡œë³´íŠ¸ í”¼ë”©
+extern double FeedingLikeABandingRobot[MAX_GROUP_COUNT]; // //CMD_ARTRM ¿¡¼­ ¹êµù·Îº¸Æ®¿Í °°ÀÌ ÇÇµù
+extern double FeedingLikeABandingRobotScale[MAX_GROUP_COUNT]; // //CMD_ARTRM ¿¡¼­ ¹êµù·Îº¸Æ®¿Í °°ÀÌ ÇÇµù
+extern double AuxiliaryRobotFeed[MAX_GROUP_COUNT]; // //CMD_ARTRM ¿¡¼­ º¸Á¶·Îº¸Æ® ÀÌµ¿ÀÏ¶§
+extern double AuxiliaryRobotFeedScale[MAX_GROUP_COUNT]; // //CMD_ARTRM ¿¡¼­ º¸Á¶·Îº¸Æ® ÀÌµ¿ÀÏ¶§
+extern double AuxiliaryRobotFeedingWhenChangingTools[MAX_GROUP_COUNT]; //CMD_CBP ¿¡¼­ Åøº¯°æ½Ã º¸Á¶·Îº¸Æ® ÇÇµù
+extern double AuxiliaryRobotFeedingWhenChangingToolsScale[MAX_GROUP_COUNT]; //CMD_CBP ¿¡¼­ Åøº¯°æ½Ã º¸Á¶·Îº¸Æ® ÇÇµù
 
-extern double AuxiliaryRobotFeedingWhenBending[MAX_GROUP_COUNT]; //ë°´ë”©ì¤‘ í”¼ë”©ì–‘ë§Œí¼ ë³´ì¡°ë¡œë³´íŠ¸ë„ ì´ë™í•œë‹¤
-extern double AuxiliaryRobotFeedingWhenBendingScale[MAX_GROUP_COUNT]; //ë°´ë”©ì¤‘ í”¼ë”©ì–‘ë§Œí¼ ë³´ì¡°ë¡œë³´íŠ¸ë„ ì´ë™í•œë‹¤
-extern double AuxiliaryRobotRotationWhenBendingScale[MAX_GROUP_COUNT]; //ë°´ë”©ì¤‘ ë³´ì¡°ë¡œë³´íŠ¸ì˜ Zì¶• íšŒì „ì´ ìˆì„ë•Œ ë³´ì¡°ë¡œë³´íŠ¸ì˜ íšŒì „ì—°ì‚°
+extern double AuxiliaryRobotFeedingWhenBending[MAX_GROUP_COUNT]; //¹êµùÁß ÇÇµù¾ç¸¸Å­ º¸Á¶·Îº¸Æ®µµ ÀÌµ¿ÇÑ´Ù
+extern double AuxiliaryRobotFeedingWhenBendingScale[MAX_GROUP_COUNT]; //¹êµùÁß ÇÇµù¾ç¸¸Å­ º¸Á¶·Îº¸Æ®µµ ÀÌµ¿ÇÑ´Ù
+extern double AuxiliaryRobotRotationWhenBendingScale[MAX_GROUP_COUNT]; //¹êµùÁß º¸Á¶·Îº¸Æ®ÀÇ ZÃà È¸ÀüÀÌ ÀÖÀ»¶§ º¸Á¶·Îº¸Æ®ÀÇ È¸Àü¿¬»ê
 
-extern char FeedingOperationStatusWithOpponentRobot[MAX_GROUP_COUNT]; //ìƒëŒ€ë¡œë´‡ê³¼ í•¨ê»˜ í”¼ë”© ë™ì‘ìƒíƒœ
-extern char RotateingOperationStatusWithOpponentRobot[MAX_GROUP_COUNT]; //ìƒëŒ€ë¡œë´‡ê³¼ í•¨ê»˜ íšŒì „ ë™ì‘ìƒíƒœ
-extern char OperatesWithAuxiliaryRobot[MAX_GROUP_COUNT]; //ë³´ì¡°ë¡œë´‡ê³¼ í•¨ê»˜ ë™ì‘
-extern char OperatesWithOpponentAuxiliaryRobot[MAX_GROUP_COUNT]; //ìƒëŒ€ë³´ì¡°ë¡œë´‡ê³¼ í•¨ê»˜ ë™ì‘
+extern char FeedingOperationStatusWithOpponentRobot[MAX_GROUP_COUNT]; //»ó´ë·Îº¿°ú ÇÔ²² ÇÇµù µ¿ÀÛ»óÅÂ
+extern char RotateingOperationStatusWithOpponentRobot[MAX_GROUP_COUNT]; //»ó´ë·Îº¿°ú ÇÔ²² È¸Àü µ¿ÀÛ»óÅÂ
+extern char OperatesWithAuxiliaryRobot[MAX_GROUP_COUNT]; //º¸Á¶·Îº¿°ú ÇÔ²² µ¿ÀÛ
+extern char OperatesWithOpponentAuxiliaryRobot[MAX_GROUP_COUNT]; //»ó´ëº¸Á¶·Îº¿°ú ÇÔ²² µ¿ÀÛ
 
-extern char AssistantRobotOperationStatus[MAX_GROUP_COUNT]; //ì‚¬ìš©ì ì¢Œí‘œì´ë™ ëª…ë ¹ì—ì„œ ë³´ì¡°ë¡œë´‡ ë™ì‘ìƒíƒœ
-extern double UserCoordinatesRobotRotate[BENDING_ROBOT_COUNT];  //ì‚¬ìš©ì ì¢Œí‘œì´ë™ ëª…ë ¹ì—ì„œ ë¡œë´‡íšŒì „
+extern char AssistantRobotOperationStatus[MAX_GROUP_COUNT]; //»ç¿ëÀÚ ÁÂÇ¥ÀÌµ¿ ¸í·É¿¡¼­ º¸Á¶·Îº¿ µ¿ÀÛ»óÅÂ
+extern double UserCoordinatesRobotRotate[BENDING_ROBOT_COUNT];  //»ç¿ëÀÚ ÁÂÇ¥ÀÌµ¿ ¸í·É¿¡¼­ ·Îº¿È¸Àü
 
-//extern char AuxiliaryRobotUse[MAX_GROUP_COUNT]; //ë³´ì¡°ë¡œë´‡ ì‚¬ìš©ìƒíƒœ
-//extern char WhenTheRobotBendsAuxiliaryRobotSynchronousOperationStatus[MAX_GROUP_COUNT]; //ë¡œë³´íŠ¸ê°€ ë°´ë”©í• ë•Œ ë³´ì¡°ë¡œë³´íŠ¸ ë™ê¸°ë™ì‘
-extern char AuxiliaryRobotFeedingStatusWhenTheRobotIsFeedingDuringBanding[MAX_GROUP_COUNT]; //ë°´ë”©ì¤‘ ë¡œë³´íŠ¸ê°€ í”¼ë”©í• ë•Œ ë³´ì¡°ë¡œë³´íŠ¸ í”¼ë”©ìƒíƒœ
+//extern char AuxiliaryRobotUse[MAX_GROUP_COUNT]; //º¸Á¶·Îº¿ »ç¿ë»óÅÂ
+//extern char WhenTheRobotBendsAuxiliaryRobotSynchronousOperationStatus[MAX_GROUP_COUNT]; //·Îº¸Æ®°¡ ¹êµùÇÒ¶§ º¸Á¶·Îº¸Æ® µ¿±âµ¿ÀÛ
+extern char AuxiliaryRobotFeedingStatusWhenTheRobotIsFeedingDuringBanding[MAX_GROUP_COUNT]; //¹êµùÁß ·Îº¸Æ®°¡ ÇÇµùÇÒ¶§ º¸Á¶·Îº¸Æ® ÇÇµù»óÅÂ
 
-extern char FirstCommand_CMD_CBP[MAX_GROUP_COUNT]; //CMD_CBPì„ ì²«ìŒ ì‚¬ìš©ì¼ë•Œ
+extern char FirstCommand_CMD_CBP[MAX_GROUP_COUNT]; //CMD_CBPÀ» Ã¹À½ »ç¿ëÀÏ¶§
 
-extern char RelativeRobotMovementIn_CMD_FEED_Command[MAX_GROUP_COUNT]; //CMD_FEED ì—ì„œ  ìƒëŒ€ë¡œë³´íŠ¸ í”¼ë”©
-extern char AuxiliaryRobotMovementIn_CMD_FEED_Command[MAX_GROUP_COUNT]; //CMD_FEED ì—ì„œ  ë³´ì¡°ë¡œë³´íŠ¸í”¼ë”©
-extern char AuxiliaryRelativeRobotMovementIn_CMD_FEED_Command[MAX_GROUP_COUNT]; //CMD_FEED ì—ì„œ  ìƒëŒ€ë³´ì¡°ë¡œë³´íŠ¸í”¼ë”©
+extern char RelativeRobotMovementIn_CMD_FEED_Command[MAX_GROUP_COUNT]; //CMD_FEED ¿¡¼­  »ó´ë·Îº¸Æ® ÇÇµù
+extern char AuxiliaryRobotMovementIn_CMD_FEED_Command[MAX_GROUP_COUNT]; //CMD_FEED ¿¡¼­  º¸Á¶·Îº¸Æ®ÇÇµù
+extern char AuxiliaryRelativeRobotMovementIn_CMD_FEED_Command[MAX_GROUP_COUNT]; //CMD_FEED ¿¡¼­  »ó´ëº¸Á¶·Îº¸Æ®ÇÇµù
 
-extern char OnlyAuxiliaryRobotFeedingMoves[MAX_GROUP_COUNT]; //CMD_ARFEED ë³´ì¡°ë¡œë´‡ì˜ í•‘ê±°ëŠ” ì´ë™í•˜ì§€ ì•Šê³  í”¼ë”©ë§Œ ì´ë™
-extern char RelativeAuxiliaryRobotMovementIn_CMD_ARFEED_command[MAX_GROUP_COUNT]; //CMD_ARFEED ëª…ë ¹ì—ì„œ ìƒëŒ€ ë³´ì¡° ë¡œë´‡ ì´ë™
-//extern char RobotX_AisxRotationIn_CMD_TAKE_OUT_Command[MAX_GROUP_COUNT]; //CMD_TAKE_OUT ì—ì„œ  ë¡œë³´íŠ¸Xì¶•íšŒì „
+extern char OnlyAuxiliaryRobotFeedingMoves[MAX_GROUP_COUNT]; //CMD_ARFEED º¸Á¶·Îº¿ÀÇ ÇÎ°Å´Â ÀÌµ¿ÇÏÁö ¾Ê°í ÇÇµù¸¸ ÀÌµ¿
+extern char RelativeAuxiliaryRobotMovementIn_CMD_ARFEED_command[MAX_GROUP_COUNT]; //CMD_ARFEED ¸í·É¿¡¼­ »ó´ë º¸Á¶ ·Îº¿ ÀÌµ¿
+//extern char RobotX_AisxRotationIn_CMD_TAKE_OUT_Command[MAX_GROUP_COUNT]; //CMD_TAKE_OUT ¿¡¼­  ·Îº¸Æ®XÃàÈ¸Àü
 
 extern double BendServoLeftPosition[2];
 extern double BendServoRightPosition[2];
@@ -1442,8 +1442,8 @@ extern float testbuf[30];
 extern float SaveAisxbuf[2][5][7];
 extern float OpenAisxbuf[2][5][7];
 
-//ì „ì›ì„ ì²˜ìŒ íˆ¬ì…ë˜ì—ˆì„ë•Œë‚˜ í”„ë¡œê·¸ë¨ì´ ë³€ê²½ ë˜ì—ˆì„ë•Œë‚˜ í”„ë¡œê·¸ë¨ì„ pcë¡œë¶€í„° ë‹¤ìš´ ë°›ì•˜ì„ë•Œ mpgë¡œ í•œì‹¸ì´í´ ë™ì‘ ì´í›„ë¶€í„° ìë™ë™ì‘ì´ ë˜ê²Œí•œë‹¤
-//ì²˜ìŒ ë™ì‘í• ë•Œ ëª¨í„°ì˜ ìœ„ì¹˜ë¥¼ ì €ì¥í•˜ì—¬  ë‹¤ìŒë¶€í„° ëª¨í„°ì˜ ìœ„ì¹˜ë¥¼ ì €ì¥ëœê²ƒê³¼ ë¹„êµí•œë‹¤
+//Àü¿øÀ» Ã³À½ ÅõÀÔµÇ¾úÀ»¶§³ª ÇÁ·Î±×·¥ÀÌ º¯°æ µÇ¾úÀ»¶§³ª ÇÁ·Î±×·¥À» pc·ÎºÎÅÍ ´Ù¿î ¹Ş¾ÒÀ»¶§ mpg·Î ÇÑ½ÎÀÌÅ¬ µ¿ÀÛ ÀÌÈÄºÎÅÍ ÀÚµ¿µ¿ÀÛÀÌ µÇ°ÔÇÑ´Ù
+//Ã³À½ µ¿ÀÛÇÒ¶§ ¸ğÅÍÀÇ À§Ä¡¸¦ ÀúÀåÇÏ¿©  ´ÙÀ½ºÎÅÍ ¸ğÅÍÀÇ À§Ä¡¸¦ ÀúÀåµÈ°Í°ú ºñ±³ÇÑ´Ù
 extern char PositionCompState;
 extern int FrbLineMem[2][2];
 extern int InsideLineMem[2][2];
@@ -1469,12 +1469,12 @@ extern float MpgSpeed, MpgSpeedOld, CurrentSpeed, MpgSpeedDistance;
 extern int MpgEncoderOld;
 extern int MpgCw, MpgCcw;
 
-extern char WorkCountIncreases; //ì‘ì—…ì¹´ìš´í„° 1ì¦ê°€
+extern char WorkCountIncreases; //ÀÛ¾÷Ä«¿îÅÍ 1Áõ°¡
 extern char WorkCompleteAlarm;
 
 
-extern double RotationAngleWhenBendingRobotMovesToThePipePosition[4]; //ë°´ë”©ë¡œë´‡ íŒŒì´í”„ ìœ„ì¹˜ë¡œ ì´ë™ì‹œ íšŒì „ê°ë„
-extern char RotationAngleWhenBendingRobotMovesToThePipePositionState[4]; //ë°´ë”©ë¡œë´‡ íŒŒì´í”„ ìœ„ì¹˜ë¡œ ì´ë™ì‹œ íšŒì „ê°ë„ ìƒíƒœ
+extern double RotationAngleWhenBendingRobotMovesToThePipePosition[4]; //¹êµù·Îº¿ ÆÄÀÌÇÁ À§Ä¡·Î ÀÌµ¿½Ã È¸Àü°¢µµ
+extern char RotationAngleWhenBendingRobotMovesToThePipePositionState[4]; //¹êµù·Îº¿ ÆÄÀÌÇÁ À§Ä¡·Î ÀÌµ¿½Ã È¸Àü°¢µµ »óÅÂ
 
 extern char TakeOutSensorCheckState;
 
@@ -1491,10 +1491,10 @@ extern char SupplyAreaSensorStop;
 #endif /* SRC_USER_KMAIN_H_ */
 
 /*
-pcì™€ ë¹„êµí• ê²ƒ
+pc¿Í ºñ±³ÇÒ°Í
 
-extern double InitPositionBuf[MAX_SERVO_MOTOR_COUNT]; //ì„œë³´ ì´ˆê¸°ìœ„ì¹˜ë¥¼ ê¸°ë¡
-char MovementrDirection; //ë¡œë³´íŠ¸ A B ë™ì‘ë°©í–¥
+extern double InitPositionBuf[MAX_SERVO_MOTOR_COUNT]; //¼­º¸ ÃÊ±âÀ§Ä¡¸¦ ±â·Ï
+char MovementrDirection; //·Îº¸Æ® A B µ¿ÀÛ¹æÇâ
 char BendAndRoller;
 char GroupMoveFeedState[2][5];
 char GroupMoveFeedStateMem[2][2][5];

@@ -1,14 +1,14 @@
-//ë²„ì ¼ë³€ê²½
+//¹öÁ¯º¯°æ
 //
 
 //
-//1. ëœì¼€ì´ë¸”ì„ ë¶„ë¦¬í•œë‹¤
-//2. ì „ì›ì„ ë„£ëŠ”ë‹¤
-//3. íŒŒë¼ë©”íƒ€ì— ë“¤ì–´ê°€ì„œ íŒŒë¼ë©”íƒ€ë¥¼ ì´ˆê°€í™”í›„ ì €ì¥í•œë‹¤
-//4. ì „ì›ì„ ì°¨ë‹¨í•œë‹¤
-//5. ëœì¼€ì´ë¸”ì„ ì—°ê²°
-//6. ì „ì›ì„ ë„£ëŠ”ë‹¤
-//7. íŒŒë¼ë©”íƒ€ -> ì„œë³´íŒŒë¼ë©”íƒ€ -> ì›ì ì„¤ì •ì— ë“¤ì–´ê°€ì„œ ì›ì ì„ ì„¤ì •í•œë‹¤
+//1. ·£ÄÉÀÌºíÀ» ºĞ¸®ÇÑ´Ù
+//2. Àü¿øÀ» ³Ö´Â´Ù
+//3. ÆÄ¶ó¸ŞÅ¸¿¡ µé¾î°¡¼­ ÆÄ¶ó¸ŞÅ¸¸¦ ÃÊ°¡È­ÈÄ ÀúÀåÇÑ´Ù
+//4. Àü¿øÀ» Â÷´ÜÇÑ´Ù
+//5. ·£ÄÉÀÌºíÀ» ¿¬°á
+//6. Àü¿øÀ» ³Ö´Â´Ù
+//7. ÆÄ¶ó¸ŞÅ¸ -> ¼­º¸ÆÄ¶ó¸ŞÅ¸ -> ¿øÁ¡¼³Á¤¿¡ µé¾î°¡¼­ ¿øÁ¡À» ¼³Á¤ÇÑ´Ù
 
 /* USER CODE BEGIN Header */
 /**
@@ -222,8 +222,8 @@ __weak void ec_sample_status_check(void) {}
  #define GetSw1()            !HAL_GPIO_ReadPin(SW1_PORT, SW1_BIT)
  */
 
-#define hUART           huart1  //huart1  //prinfì¶œë ¥ì„ uart1
-//#define hUART           huart2  //huart1  //prinfì¶œë ¥ì„ uart1ì—ì„œ uart2ë¡œ ë³€ê²½
+#define hUART           huart1  //huart1  //prinfÃâ·ÂÀ» uart1
+//#define hUART           huart2  //huart1  //prinfÃâ·ÂÀ» uart1¿¡¼­ uart2·Î º¯°æ
 
 //extern struct netif gnetif; /* Removed: LwIP not used. EtherCAT (SOEM) owns the Ethernet MAC exclusively. */
 /* Private user code ---------------------------------------------------------*/
@@ -336,17 +336,17 @@ void uart1_rx_dma_handler() {
 	int i;
 
 	rx_size = 0;
-	//dma ë²„í¼ ì‚¬ì´ì¦ˆ				//ë“¤ì–´ì˜¨ ë°ì´íƒ€ê°€  (4096ì—ì„œ ë°ì´íƒ€ê°€ ë“¤ì–´ì˜¬ë•Œë§ˆë‹¤ ê°ì†Œí•œë‹¤)
+	//dma ¹öÆÛ »çÀÌÁî				//µé¾î¿Â µ¥ÀÌÅ¸°¡  (4096¿¡¼­ µ¥ÀÌÅ¸°¡ µé¾î¿Ã¶§¸¶´Ù °¨¼ÒÇÑ´Ù)
 	pos = get_uart1_dma_data_length() - get_uart1_dma_total_size();
 
-	if (pos != old_pos) //ë°ì´íƒ€ê°€ ìˆì„ë•Œ
+	if (pos != old_pos) //µ¥ÀÌÅ¸°¡ ÀÖÀ»¶§
 			{
-		if (pos > old_pos) //ë“¤ì–´ì˜¨ ë°ì´íƒ€ê°€ dma ë²„í¼ ì‚¬ì´ì¦ˆë³´ë‹¤ ì‘ì„ë•Œ  (4096ì—ì„œ ë°ì´íƒ€ê°€ ë“¤ì–´ì˜¬ë•Œë§ˆë‹¤ ê°ì†Œí•œë‹¤)
+		if (pos > old_pos) //µé¾î¿Â µ¥ÀÌÅ¸°¡ dma ¹öÆÛ »çÀÌÁîº¸´Ù ÀÛÀ»¶§  (4096¿¡¼­ µ¥ÀÌÅ¸°¡ µé¾î¿Ã¶§¸¶´Ù °¨¼ÒÇÑ´Ù)
 				{
-			memcpy(rx_buf, &uart1_rx_dma_buf[old_pos], pos - old_pos); //ë“¤ì–´ì˜¨ê°¯ìˆ˜ë§í¼ ë³µì‚¬í•œë‹¤
+			memcpy(rx_buf, &uart1_rx_dma_buf[old_pos], pos - old_pos); //µé¾î¿Â°¹¼ö¸¹Å­ º¹»çÇÑ´Ù
 
 			rx_size = pos - old_pos;
-		} else //ë“¤ì–´ì˜¨ ë°ì´íƒ€ê°€ dma ë²„í¼ ì‚¬ì´ì¦ˆì™€ ê°™ì„ë•Œ
+		} else //µé¾î¿Â µ¥ÀÌÅ¸°¡ dma ¹öÆÛ »çÀÌÁî¿Í °°À»¶§
 		{
 			memcpy(rx_buf, &uart1_rx_dma_buf[old_pos],
 					get_uart1_dma_data_length() - old_pos);
@@ -449,7 +449,7 @@ static void MX_DMA_Init(void) {
 
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart) {
 #if _USE_UART_DMA
-	if (huart->Instance == huart2.Instance) //í„°ì¹˜íŒ¨ë„
+	if (huart->Instance == huart2.Instance) //ÅÍÄ¡ÆĞ³Î
 			{
 		if (gUartBuf2[0] == 0x55)
 			TouchIndex = 0;
@@ -468,7 +468,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart) {
 		UART_INT_START1();
 	}
 
-	else if(huart->Instance == huart3.Instance) //ESP32ì™€ í†µì‹ 
+	else if(huart->Instance == huart3.Instance) //ESP32¿Í Åë½Å
 	{
 //		//rxbuf3[0] = gUartBuf3[0];
 //		if(gUartBuf3[0] == 0x55)
@@ -528,8 +528,8 @@ void RTC_CalendarShow(uint8_t *showtime, uint8_t *showdate) {
 #endif
 
 //float Convert_Temperature(uint32_t raw_adc) {
-//    uint16_t *ts_cal1 = (uint16_t*)0x1FF1E820; // 30Â°C
-//    uint16_t *ts_cal2 = (uint16_t*)0x1FF1E840; // 110Â°C
+//    uint16_t *ts_cal1 = (uint16_t*)0x1FF1E820; // 30¡ÆC
+//    uint16_t *ts_cal2 = (uint16_t*)0x1FF1E840; // 110¡ÆC
 //    float temperature = ((float)(raw_adc - *ts_cal1)) * (110.0f - 30.0f) / (*ts_cal2 - *ts_cal1) + 30.0f;
 //    return temperature;
 //}
@@ -546,7 +546,7 @@ void TimeDisplay(void) {
 
 //    uint32_t raw = Get_IN_Temperture();
 //    float temp = Convert_Temperature(raw);
-//	sprintf(str, "TMP %.2f Â°C  ",  temp);
+//	sprintf(str, "TMP %.2f ¡ÆC  ",  temp);
 
 	//CycleTime /= 1000;
 	CycleTimeMin = CycleTime / 60;
@@ -821,12 +821,12 @@ void DIO2_write(uint32_t addr, iodata_t wd) {
 }
 
 char DistanceCheckState = 0;
-// ì  ë˜ëŠ” ë²¡í„° êµ¬ì¡°ì²´
+// Á¡ ¶Ç´Â º¤ÅÍ ±¸Á¶Ã¼
 typedef struct {
 	float x, y;
 } Vector2;
 
-// ì‚¬ê°í˜• êµ¬ì¡°ì²´ (4ê°œì˜ ê¼­ì§“ì )
+// »ç°¢Çü ±¸Á¶Ã¼ (4°³ÀÇ ²ÀÁşÁ¡)
 typedef struct {
 	Vector2 vertices[4];
 } Rectangle1;
@@ -836,24 +836,24 @@ typedef struct {
 //#include <math.h>
 
 
-// ë‘ ë²¡í„°ì˜ ë‚´ì 
+// µÎ º¤ÅÍÀÇ ³»Àû
 float dot_product(Vector2 a, Vector2 b) {
 	return a.x * b.x + a.y * b.y;
 }
 
-// ë‘ ì  ì‚¬ì´ì˜ ë²¡í„°ë¥¼ êµ¬í•˜ê³  ìˆ˜ì§ì¸ ë²•ì„  ë²¡í„°(ì¶•) ë°˜í™˜
+// µÎ Á¡ »çÀÌÀÇ º¤ÅÍ¸¦ ±¸ÇÏ°í ¼öÁ÷ÀÎ ¹ı¼± º¤ÅÍ(Ãà) ¹İÈ¯
 Vector2 get_normal_axis(Vector2 p1, Vector2 p2) {
 	Vector2 edge = { p2.x - p1.x, p2.y - p1.y };
-	// ìˆ˜ì§ ë²¡í„° (-y, x)
+	// ¼öÁ÷ º¤ÅÍ (-y, x)
 	Vector2 normal = { -edge.y, edge.x };
-	// ì •ê·œí™” (ê¸¸ì´ë¥¼ 1ë¡œ ë§Œë“¦)
+	// Á¤±ÔÈ­ (±æÀÌ¸¦ 1·Î ¸¸µê)
 	float length = sqrtf(normal.x * normal.x + normal.y * normal.y);
 	normal.x /= length;
 	normal.y /= length;
 	return normal;
 }
 
-// ì‚¬ê°í˜•ì„ íŠ¹ì • ì¶•ì— íˆ¬ì˜í–ˆì„ ë•Œì˜ ìµœì†Œ/ìµœëŒ€ê°’ ê³„ì‚°
+// »ç°¢ÇüÀ» Æ¯Á¤ Ãà¿¡ Åõ¿µÇßÀ» ¶§ÀÇ ÃÖ¼Ò/ÃÖ´ë°ª °è»ê
 void project_rectangle(Rectangle1 rect, Vector2 axis, float* min, float* max) {
 	float dot = dot_product(rect.vertices[0], axis);
 	*min = *max = dot;
@@ -865,29 +865,29 @@ void project_rectangle(Rectangle1 rect, Vector2 axis, float* min, float* max) {
 	}
 }
 
-// ë‘ ì‚¬ê°í˜•ì˜ ì¶©ëŒ ì—¬ë¶€ í™•ì¸
+// µÎ »ç°¢ÇüÀÇ Ãæµ¹ ¿©ºÎ È®ÀÎ
 char is_rect_overlapping(Rectangle1 r1, Rectangle1 r2) {
 	Rectangle1* rects[2] = { &r1, &r2 };
 
 	for (int r = 0; r < 2; r++) {
 		for (int i = 0; i < 4; i++) {
-			// 1. í˜„ì¬ ì‚¬ê°í˜•ì˜ ë³€ì„ ê¸°ì¤€ìœ¼ë¡œ ìˆ˜ì§ì¸ íˆ¬ì˜ì¶• ìƒì„±
+			// 1. ÇöÀç »ç°¢ÇüÀÇ º¯À» ±âÁØÀ¸·Î ¼öÁ÷ÀÎ Åõ¿µÃà »ı¼º
 			Vector2 p1 = rects[r]->vertices[i];
 			Vector2 p2 = rects[r]->vertices[(i + 1) % 4];
 			Vector2 axis = get_normal_axis(p1, p2);
 
-			// 2. ë‘ ì‚¬ê°í˜•ì„ ì¶•ì— íˆ¬ì˜
+			// 2. µÎ »ç°¢ÇüÀ» Ãà¿¡ Åõ¿µ
 			float min1, max1, min2, max2;
 			project_rectangle(r1, axis, &min1, &max1);
 			project_rectangle(r2, axis, &min2, &max2);
 
-			// 3. íˆ¬ì˜ëœ êµ¬ê°„ì´ ê²¹ì¹˜ì§€ ì•Šìœ¼ë©´ 'ë¶„ë¦¬ì¶•'ì´ ì¡´ì¬í•˜ëŠ” ê²ƒì´ë¯€ë¡œ ì¶©ëŒ X
+			// 3. Åõ¿µµÈ ±¸°£ÀÌ °ãÄ¡Áö ¾ÊÀ¸¸é 'ºĞ¸®Ãà'ÀÌ Á¸ÀçÇÏ´Â °ÍÀÌ¹Ç·Î Ãæµ¹ X
 			if (max1 < min2 || max2 < min1) {
 				return 0;
 			}
 		}
 	}
-	// ëª¨ë“  ì¶•ì—ì„œ ê²¹ì¹œë‹¤ë©´ ì¶©ëŒí•¨
+	// ¸ğµç Ãà¿¡¼­ °ãÄ£´Ù¸é Ãæµ¹ÇÔ
 	return 1;
 }
 
@@ -953,7 +953,7 @@ void WriteObjectSize(void)
 int sss=0;
 
 #pragma pack(push, 1)
-typedef struct {               // typedefë¥¼ ë¶™ì—¬ 'íƒ€ì…'ìœ¼ë¡œ ì •ì˜
+typedef struct {               // typedef¸¦ ºÙ¿© 'Å¸ÀÔ'À¸·Î Á¤ÀÇ
     unsigned char dest_mac[6];
     unsigned char src_mac[6];
     unsigned short ethercat_type;
@@ -961,10 +961,10 @@ typedef struct {               // typedefë¥¼ ë¶™ì—¬ 'íƒ€ì…'ìœ¼ë¡œ ì •ì˜
     unsigned int Mpg;
     unsigned int cnt;
     //unsigned char padding[28];
-} FastPacketOut_t;            // íƒ€ì… ì´ë¦„
+} FastPacketOut_t;            // Å¸ÀÔ ÀÌ¸§
 #pragma pack(pop)
 
-// ì‹¤ì œ ë©”ëª¨ë¦¬ë¥¼ ì°¨ì§€í•˜ëŠ” 'ë³€ìˆ˜'ë¥¼ ë§Œë“­ë‹ˆë‹¤.
+// ½ÇÁ¦ ¸Ş¸ğ¸®¸¦ Â÷ÁöÇÏ´Â 'º¯¼ö'¸¦ ¸¸µì´Ï´Ù.
 FastPacketOut_t my_packet;
 
 const unsigned short BIT16REV[16] = { 0x8000, 0x4000, 0x2000, 0x1000, 0x0800, 0x0400, 0x0200, 0x0100, 0x0080, 0x0040, 0x0020, 0x0010, 0x0008, 0x0004, 0x0002, 0x0001 };
@@ -1280,7 +1280,7 @@ int main(void) {
  * @brief System Clock Configuration
  * @retval None
  */
-void SystemClock_Config() {  //í¬ë¦¬ìŠ¤íƒˆ 25mhz
+void SystemClock_Config() {  //Å©¸®½ºÅ» 25mhz
 
 	RCC_OscInitTypeDef RCC_OscInitStruct = { 0 };
 	RCC_ClkInitTypeDef RCC_ClkInitStruct = { 0 };
@@ -1349,7 +1349,7 @@ void SystemClock_Config() {  //í¬ë¦¬ìŠ¤íƒˆ 25mhz
 }
 
 
-//void SystemClock_Config()  //í¬ë¦¬ìŠ¤íƒˆ 8mhz
+//void SystemClock_Config()  //Å©¸®½ºÅ» 8mhz
 //{
 ////8Mhz
 //  RCC_OscInitTypeDef RCC_OscInitStruct = {0};
@@ -1864,8 +1864,8 @@ static void MX_TIM2_Init(void) {
 	htim2.Init.Period = 4294967295;
 	htim2.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
 	htim2.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
-	//sConfig.EncoderMode = TIM_ENCODERMODE_TI1;  //2ì±„ë°°
-	sConfig.EncoderMode = TIM_ENCODERMODE_TI12;  //4ì±„ë°°
+	//sConfig.EncoderMode = TIM_ENCODERMODE_TI1;  //2Ã¤¹è
+	sConfig.EncoderMode = TIM_ENCODERMODE_TI12;  //4Ã¤¹è
 	sConfig.IC1Polarity = TIM_ICPOLARITY_RISING;
 	sConfig.IC1Selection = TIM_ICSELECTION_DIRECTTI;
 	sConfig.IC1Prescaler = TIM_ICPSC_DIV1;
@@ -1912,8 +1912,8 @@ static void MX_TIM3_Init(void) {
 	htim3.Init.Period = 65535;
 	htim3.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
 	htim3.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
-	//sConfig.EncoderMode = TIM_ENCODERMODE_TI1;  //2ì±„ë°°
-	sConfig.EncoderMode = TIM_ENCODERMODE_TI12;  //4ì±„ë°°
+	//sConfig.EncoderMode = TIM_ENCODERMODE_TI1;  //2Ã¤¹è
+	sConfig.EncoderMode = TIM_ENCODERMODE_TI12;  //4Ã¤¹è
 	sConfig.IC1Polarity = TIM_ICPOLARITY_RISING;
 	sConfig.IC1Selection = TIM_ICSELECTION_DIRECTTI;
 	sConfig.IC1Prescaler = TIM_ICPSC_DIV1;

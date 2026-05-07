@@ -77,9 +77,9 @@
 #define Delay(x)								HAL_Delay(x)
 
 
-// S25FL164K   64MBIT == 8MBYTE            //1 Meg Bits x 16 Bits x 4 Banks (64-MBIT) SYNCHRONOUS DYNAMIC RAM     >   (8MBYTE) = ìµœëŒ€ 0x7A1200
-#define LCD_FRAME_BUFFER_LAYER0          (LCD_FRAME_BUFFER)           // 0x000000 - 0x180000  = 0x180000 (1572864)     (1024*768)*2 BYTE    ì¹¼ë¼ëŠ”16ë¹„íŠ¸ì´ë‹¤
-//#define LCD_FRAME_BUFFER_LAYER1          (LCD_FRAME_BUFFER+0x180000)  // 0x180000 - 0x300000  = 0x180000 (1572864)     (1024*768)*2 BYTE    ì¹¼ë¼ëŠ”16ë¹„íŠ¸ì´ë‹¤
+// S25FL164K   64MBIT == 8MBYTE            //1 Meg Bits x 16 Bits x 4 Banks (64-MBIT) SYNCHRONOUS DYNAMIC RAM     >   (8MBYTE) = ÃÖ´ë 0x7A1200
+#define LCD_FRAME_BUFFER_LAYER0          (LCD_FRAME_BUFFER)           // 0x000000 - 0x180000  = 0x180000 (1572864)     (1024*768)*2 BYTE    Ä®¶ó´Â16ºñÆ®ÀÌ´Ù
+//#define LCD_FRAME_BUFFER_LAYER1          (LCD_FRAME_BUFFER+0x180000)  // 0x180000 - 0x300000  = 0x180000 (1572864)     (1024*768)*2 BYTE    Ä®¶ó´Â16ºñÆ®ÀÌ´Ù
 
 #define STEP_POSITION          (LCD_FRAME_BUFFER+0x180000)  // 0x180000 - 0x300000  = 0x180000 (1572864)
 
@@ -95,8 +95,8 @@
 #define MESSAGE_BUFFER1                  (LCD_FRAME_BUFFER+0x689C40)  // 0x689C40 -  0x719C40  = 0x90000 (589824)
 
 
-//#define FILE_NAME_BUFFER                (LCD_FRAME_BUFFER+0x5D0000)    // 0x5D0000 - 0x5D9C40  = 0x9C40 (40000)     //1000 * 40 = 40000      //1000ê°œíŒŒì¼  //íŒŒì¼ëª…ê¸°ìž¥ì€ ìµœëŒ€40ë¬¸ìžë¡œí•œë‹¤
-#define FILE_NAME_BUFFER                (LCD_FRAME_BUFFER+0x719C40)    // 0x719C40 - 0x723880  = 0x9C40 (40000)     //1000 * 40 = 40000      //1000ê°œíŒŒì¼  //íŒŒì¼ëª…ê¸°ìž¥ì€ ìµœëŒ€40ë¬¸ìžë¡œí•œë‹¤
+//#define FILE_NAME_BUFFER                (LCD_FRAME_BUFFER+0x5D0000)    // 0x5D0000 - 0x5D9C40  = 0x9C40 (40000)     //1000 * 40 = 40000      //1000°³ÆÄÀÏ  //ÆÄÀÏ¸í±âÀåÀº ÃÖ´ë40¹®ÀÚ·ÎÇÑ´Ù
+#define FILE_NAME_BUFFER                (LCD_FRAME_BUFFER+0x719C40)    // 0x719C40 - 0x723880  = 0x9C40 (40000)     //1000 * 40 = 40000      //1000°³ÆÄÀÏ  //ÆÄÀÏ¸í±âÀåÀº ÃÖ´ë40¹®ÀÚ·ÎÇÑ´Ù
 
 //#define GRAPHIC_PHOTO                   (LCD_FRAME_BUFFER+0x5D9C40)    // 0x5D9C40 - 0x689C40  = B0000 (720896)
 //#define LOGO_PHOTO                      (LCD_FRAME_BUFFER+0x689C40)    // 0x689C40 - 0x7A1200 = 1175C0 (1144256)
@@ -190,7 +190,7 @@ define LCD_BACK_LIGHT_PORT			GPIOF
 #define S25_CS_L()						cbi(S25_CS_PORT, S25_CS_BIT)//HAL_GPIO_WritePin(S25_CS_PORT, S25_CS_BIT, GPIO_PIN_RESET)
 #define S25_CS_H()						sbi(S25_CS_PORT, S25_CS_BIT)//HAL_GPIO_WritePin(S25_CS_PORT, S25_CS_BIT, GPIO_PIN_SET)
 
-// S25 ï¿½Ã·ï¿½ï¿½ï¿½ï¿½Þ¸ï¿½ 2
+// S25 ?¡À?????? 2
 #define S25_CS_PORT						GPIOB
 #define S25_CS_BIT2						BIT10
 //#define S25_HOLD_PORT2
