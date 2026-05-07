@@ -1,0 +1,20 @@
+# STM32CubeIDE / Eclipse
+Debug/
+Release/
+*.launch
+.metadata/
+*.o
+*.elf
+*.bin
+*.hex
+*.map
+*.su
+*.d
+*.cyclo
+*.bak
+*~
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/

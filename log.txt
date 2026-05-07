@@ -1,0 +1,12 @@
+[CACHE] D-Cache DISABLED for EtherCAT stability
+
+STM32 EtherCAT Master - RAW MAC/DMA (Expert Mode)
+
+[PHY] Polling PHY Link Status...
+[PHY] Detected PHY at address 1
+[PHY] Triggered Auto-Negotiation...
+[PHY] Link is UP! (BMSR = 0x786D)
+[PHY] HAL_ETH_Start() called. DMA TX/RX enabled.
+[PHY] MAC forced to 100M Full-Duplex.
+No slaves found.
+[DEBUG] MAC TX Status: TxCount=17, TxFail=0, HAL_Status=0, ETH_State=0x00, ETH_Error=0x00000000
