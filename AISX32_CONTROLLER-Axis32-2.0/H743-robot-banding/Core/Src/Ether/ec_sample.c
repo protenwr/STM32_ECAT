@@ -101,8 +101,8 @@ void smart_auto_pdo_config(uint16_t slave) {
      * RxPDO payload = 11 bytes: (Matched with slave default CoE map)
      * TxPDO payload = 20 bytes: (Matched with slave default CoE map)
      */
-    uint16_t rx_bytes = 11;
-    uint16_t tx_bytes = 27;
+    uint16_t rx_bytes = 13;
+    uint16_t tx_bytes = 12;
     uint16_t cfgadr   = ec_slave[slave].configadr;
 
     /* Disable SM2/SM3 activate bits first */
@@ -128,28 +128,50 @@ void smart_auto_pdo_config(uint16_t slave) {
     printf("[SM_FIX] SM2=0x1800/%d SM3=0x1C00/%d written to HW\r\n", rx_bytes, tx_bytes);
     osal_usleep(20000); // SM 설정 안정화 대기
 
-    /* --- [CRITICAL PDO ASSIGNMENT] ---
-     * Many LS drives reject Mode 8 (CSP) if mapped to the generic 0x1600.
-     * We MUST assign 0x1601 (CSP specific RxPDO).
-     */
+    /* --- [CRITICAL PDO ASSIGNMENT - Zynq Original Custom Map] --- */
     uint8_t zero = 0;
-    uint8_t one = 1;
-    uint16_t rx_pdo = 0x1601;
-    uint16_t tx_pdo = 0x1A00;
-    
+    uint8_t cnt = 0;
+    uint32_t entry = 0;
+    uint16_t pdo_ptr = 0;
+
     // Clear assignments first
-    ecx_SDOwrite(&ctx, slave, 0x1C12, 0, FALSE, sizeof(zero), &zero, EC_TIMEOUTRXM);
-    ecx_SDOwrite(&ctx, slave, 0x1C13, 0, FALSE, sizeof(zero), &zero, EC_TIMEOUTRXM);
-    
-    // Assign 0x1601 to 0x1C12 (RxPDO)
-    ecx_SDOwrite(&ctx, slave, 0x1C12, 1, FALSE, sizeof(rx_pdo), &rx_pdo, EC_TIMEOUTRXM);
-    ecx_SDOwrite(&ctx, slave, 0x1C12, 0, FALSE, sizeof(one), &one, EC_TIMEOUTRXM);
-    
-    // Assign 0x1A00 to 0x1C13 (TxPDO)
-    ecx_SDOwrite(&ctx, slave, 0x1C13, 1, FALSE, sizeof(tx_pdo), &tx_pdo, EC_TIMEOUTRXM);
-    ecx_SDOwrite(&ctx, slave, 0x1C13, 0, FALSE, sizeof(one), &one, EC_TIMEOUTRXM);
-    
-    printf("[PDO_CFG] Assigned 0x1601 to 0x1C12 and 0x1A00 to 0x1C13\r\n");
+    sdo_write_log(slave, 0x1C12, 0, 1, &zero);
+    sdo_write_log(slave, 0x1C13, 0, 1, &zero);
+
+    // --- Configure 0x1601 (RxPDO) - 13 bytes ---
+    pdo_ptr = 0x1601;
+    sdo_write_log(slave, pdo_ptr, 0, 1, &zero);
+    entry = 0x60400010; sdo_write_log(slave, pdo_ptr, 1, 4, &entry);
+    entry = 0x607A0020; sdo_write_log(slave, pdo_ptr, 2, 4, &entry);
+    entry = 0x60710010; sdo_write_log(slave, pdo_ptr, 3, 4, &entry);
+    entry = 0x60FF0020; sdo_write_log(slave, pdo_ptr, 4, 4, &entry);
+    entry = 0x60600008; sdo_write_log(slave, pdo_ptr, 5, 4, &entry);
+    cnt = 5; sdo_write_log(slave, pdo_ptr, 0, 1, &cnt);
+
+    // --- Configure 0x1A01 (TxPDO) - 12 bytes ---
+    pdo_ptr = 0x1A01;
+    sdo_write_log(slave, pdo_ptr, 0, 1, &zero);
+    entry = 0x60410010; sdo_write_log(slave, pdo_ptr, 1, 4, &entry);
+    entry = 0x60640020; sdo_write_log(slave, pdo_ptr, 2, 4, &entry);
+    entry = 0x60770010; sdo_write_log(slave, pdo_ptr, 3, 4, &entry);
+    entry = 0x606C0020; sdo_write_log(slave, pdo_ptr, 4, 4, &entry);
+    cnt = 4; sdo_write_log(slave, pdo_ptr, 0, 1, &cnt);
+
+    // --- Assign PDOs to SyncManagers ---
+    pdo_ptr = 0x1601; cnt = 1;
+    sdo_write_log(slave, 0x1C12, 1, 2, &pdo_ptr);
+    sdo_write_log(slave, 0x1C12, 0, 1, &cnt);
+
+    pdo_ptr = 0x1A01; cnt = 1;
+    sdo_write_log(slave, 0x1C13, 1, 2, &pdo_ptr);
+    sdo_write_log(slave, 0x1C13, 0, 1, &cnt);
+
+    // Set mode to 8
+    uint8_t op_mode = 8;
+    sdo_write_log(slave, 0x6060, 0, 1, &op_mode);
+
+    printf("[PDO_CFG] Custom Zynq PDO Map 0x1601/0x1A01 Configured & Assigned
+");
     osal_usleep(50000);
 
     // --- [DC SYNC CoE ] ---

@@ -7,44 +7,39 @@
 extern "C" {
 #endif
 
-// --- [ìƒìˆ˜ ì •ì˜: ê¸°ì¡´ pdo.hì—ì„œ ê³„ìŠ¹] ---
+// --- [»ó¼ö Á¤ÀÇ: ±âÁ¸ pdo.h °è½Â] ---
 #define TRUE                1
 #define FALSE               0
 
-// ë©”ì¹´í”¼ì˜¨(LS Mecapion) ê´€ë ¨ ë²¤ë” ID
+// LS Mecapion ID
 // #define LSMECAPION_VENDER					0x00007595
-// #define LSMECAPION_PRODUCT_L7NH_ID			0x00010001  // NEW SERVO (L7N ì‹œë¦¬ì¦ˆ)
+// #define LSMECAPION_PRODUCT_L7NH_ID			0x00010001  // NEW SERVO (L7N ½Ã¸®Áî)
 // #define LSMECAPION_PRODUCT_IX7NH_ID			0x00010005  
 
-// --- [ë°ì´í„° êµ¬ì¡°ì²´ ì •ì˜] ---
+// --- [µ¥ÀÌÅÍ ±¸Á¶Ã¼ Á¤ÀÇ] ---
 
-// 1. ì¶œë ¥ ë§µí•‘ (Master -> Slave): 0x1601 (11 bytes)
+// 1. Ãâ·Â ¸ÅÇÎ (Master -> Slave): 0x1601 (13 bytes) [cite: Zynq Original]
 typedef struct __attribute__((packed)) {
-    uint16_t controlword;      // 0x6040 (2 bytes)
-    int32_t  target_pos;       // 0x607A (4 bytes)
-    int8_t   mode_op;          // 0x6060 (1 byte)
-    uint32_t digital_outputs;  // 0x60FE (4 bytes)
-} Slave_Out_Map;               // Total: 11 bytes
+    uint16_t controlword;     // 0x6040 (2)
+    int32_t  target_pos;      // 0x607A (4)
+    int16_t  target_torque;   // 0x6071 (2)
+    int32_t  target_vel;      // 0x60FF (4)
+    int8_t   mode_op;         // 0x6060 (1)
+} Slave_Out_Map;              // 13 bytes
 
-// 2. ì…ë ¥ ë§µí•‘ (Slave -> Master): 0x1A00 (27 bytes)
+// 2. ÀÔ·Â ¸ÅÇÎ (Slave -> Master): 0x1A01 (12 bytes) [cite: Zynq Original]
 typedef struct __attribute__((packed)) {
-    uint16_t statusword;       // 0x6041 (2 bytes)
-    int16_t  actual_torque;    // 0x6077 (2 bytes)
-    int32_t  actual_pos;       // 0x6064 (4 bytes)
-    int32_t  following_error;  // 0x60F4 (4 bytes)
-    uint32_t digital_inputs;   // 0x60FD (4 bytes)
-    int8_t   mode_disp;        // 0x6061 (1 byte)
-    uint16_t v_2601;           // 0x2601 (2 bytes)
-    uint16_t v_2600;           // 0x2600 (2 bytes)
-    uint16_t touch_probe_stat; // 0x60B9 (2 bytes)
-    int32_t  touch_probe_pos;  // 0x60BA (4 bytes)
-} Slave_In_Map;                // Total: 27 bytes
+    uint16_t statusword;      // 0x6041 (2)
+    int32_t  actual_pos;      // 0x6064 (4)
+    int16_t  actual_torque;   // 0x6077 (2)
+    int32_t  actual_vel;      // 0x606C (4)
+} Slave_In_Map;               // 12 bytes
 
 
-// --- [ì™¸ë¶€ ì°¸ì¡° ë³€ìˆ˜ ì„ ì–¸] ---
+// --- [¿ÜºÎ ÂüÁ¶ º¯¼ö ¼±¾ğ] ---
 
-// [ì—ëŸ¬ í•´ê²° í•µì‹¬] ë°°ì—´ í¬ê¸° ì§€ì •ì(64)ë¥¼ ì œê±°í•˜ì—¬ main.cì˜ ì •ì˜(17)ì™€ ì¶©ëŒì„ ë°©ì§€í•¨ [cite: 2026-02-21]
-// ì´ë ‡ê²Œ ë¹„ì›Œë‘ë©´ ì»´íŒŒì¼ëŸ¬ê°€ ë§í¬ ë‹¨ê³„ì—ì„œ ì‹¤ì œ main.oì˜ ë°°ì—´ í¬ê¸°ë¥¼ ì°¸ì¡°í•©ë‹ˆë‹¤.
+// ¹è¿­ Å©±â ¼ıÀÚ(64)¸¦ Á¦°ÅÇÏ¿© main.cÀÇ Á¤ÀÇ(17)¿Í Ãæµ¹À» ¹æÁöÇÔ [cite: 2026-02-21]
+// ÄÄÆÄÀÏ·¯°¡ ¸µÅ© ´Ü°è¿¡¼­ ½ÇÁ¦ main.oÀÇ ¹è¿­ Å©±â¸¦ ÂüÁ¶ÇÕ´Ï´Ù.
 extern Slave_Out_Map *output_pt[];
 extern Slave_In_Map  *input_pt[];
 
